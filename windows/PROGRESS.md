@@ -475,3 +475,15 @@ Only the preflight and the Ctrl+C handling of `run_benchmarks.py` changed. No me
 - Ctrl+C now shuts the VM and container down cleanly, up to 120 s each. It never forces: a hung VM is reported as still running.
 - `START_OFFICIAL_RUN.bat` waits until the apps are closed, waits 5 more minutes, starts `--run` and keeps the window open.
 - Tested: the real app check with apps open, the refusal and the Ctrl+C logic with simulated processes, the parser tests (4 of 4), and a copy of the `.bat` with a dummy script. Not tested: a real Ctrl+C on a running VM.
+
+### windows-20261231-154401: not official, disturbed at the start, process stopped by the user's request
+
+The user decided this without seeing any result. All files are kept, with a `NOT-OFFICIAL.txt` label.
+
+- Started by the user at 15:44:00 with VS Code, Claude Code, Edge and Chrome open, before the new app check existed.
+- **Disturbed:** at 15:44:16 and 15:44:24, during VM start 1, Claude queried VirtualBox, Docker and the process list without knowing that the run had started. Until 15:48 Claude also edited files, ran tests and made a commit, because the run was believed to have stopped.
+- The user's Ctrl+C did not reach the process. At 15:49:30 Claude stopped it at the user's request: PID 7332 (checked to be `run_benchmarks.py --run`) and its child `ab.exe`, nothing else. The run was in round 1, VM trial 1, so the data is partial and `INCOMPLETE.txt` still has its first text.
+- VM start 1 failed: no correct page in 180 s, then a clean shutdown. VM start 2: 21.505 s.
+- Afterwards the VM shut down cleanly 2 s after the request. No forced power-off, so the page, hash and disk check was not repeated.
+
+Next: the user closes all apps and starts `START_OFFICIAL_RUN.bat`. The official run has not started.

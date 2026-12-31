@@ -1,0 +1,8 @@
+study_id,host_id,run,environment,metric,concurrency,value,unit,method,trial,status
+windows-20261231-154401,windows-i7-10700,1,VirtualBox,startup_time,,21.505306,s,Start command to HTTP 200 with the correct page; successful start,1,ok
+windows-20261231-154401,windows-i7-10700,1,VirtualBox,idle_memory_host_delta,,1238.273438,MiB,Windows free physical memory before start minus after 20 s idle; medians of 5 samples; not PSS,1,ok
+windows-20261231-154401,windows-i7-10700,1,VirtualBox,disk_vdi_file_length,,4655.000000,MiB,VDI file length,1,ok
+windows-20261231-154401,windows-i7-10700,1,VirtualBox,cpu_throughput,,666.620000,events/s,"sysbench CPU, 2 threads, prime 20000, 10 s",1,ok
+windows-20261231-154401,windows-i7-10700,1,VirtualBox,web_throughput,10,3452.810000,requests/s,"ApacheBench 2.3 on Windows, 5000 requests, no keep-alive",1,ok
+windows-20261231-154401,windows-i7-10700,1,VirtualBox,web_mean_latency,10,2.896000,ms,"ApacheBench 2.3 on Windows, 5000 requests, no keep-alive",1,ok
+windows-20261231-154401,windows-i7-10700,1,VirtualBox,web_p95_latency,10,4.000000,ms,"ApacheBench 2.3 on Windows, 5000 requests, no keep-alive",1,ok

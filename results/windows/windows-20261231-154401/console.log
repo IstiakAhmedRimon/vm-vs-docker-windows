@@ -1,0 +1,26 @@
+15:44:01 ok   ApacheBench at D:\tools\apache-ab\ab.exe
+15:44:01 ok   web/index.html hash
+15:44:01 ok   web/nginx.conf hash
+15:44:01 ok   no other running containers []
+15:44:01 ok   no other running VMs
+15:44:01 ok   VM is powered off
+15:44:01 ok   container is stopped
+15:44:01 ok   VM settings equal the baseline
+15:44:01 ok   container limits: 2 CPU, 2 GiB, no extra swap, no restart, no mounts
+15:44:03 ok   ports 8080 and 8081 are free []
+15:44:03 ok   C: free 34.6 GiB (at least 25)
+15:44:04 ok   timer kicker is not running
+15:44:04 note: open apps that can disturb a run: ['code.exe', 'claude.exe', 'msedge.exe', 'chrome.exe']
+15:44:05 PREFLIGHT PASSED
+15:44:05 === round 1: VirtualBox, trial 1 ===
+15:47:13 VirtualBox start 1: FAILURE, no correct page in 180 s
+15:47:42 VirtualBox stopped cleanly after: no correct page in 180 s
+15:48:32 VirtualBox start 2: success, 21.505 s
+15:48:32   startup_time: 21.505 s
+15:48:58   idle_memory_host_delta: 1238.273 MiB
+15:48:59   disk_vdi_file_length: 4655.000 MiB
+15:49:09   clock drift during sysbench: +0.009%
+15:49:09   cpu_throughput: 666.620 events/s
+15:49:13   web_throughput @10: 3452.810 requests/s
+15:49:13   web_mean_latency @10: 2.896 ms
+15:49:13   web_p95_latency @10: 4.000 ms

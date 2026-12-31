@@ -1,0 +1,3 @@
+study_id,run,trial,environment,attempt,time,result,seconds,start_command_s,note
+windows-20261231-154401,1,1,VirtualBox,1,2026-12-31T15:44:13.299869+06:00,failure,,4.772,no correct page in 180 s
+windows-20261231-154401,1,1,VirtualBox,2,2026-12-31T15:48:10.879787+06:00,success,21.505306,4.747,

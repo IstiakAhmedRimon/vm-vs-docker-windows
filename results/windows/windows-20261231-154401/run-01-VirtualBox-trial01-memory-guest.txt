@@ -1,0 +1,7 @@
+$ ssh -p 2222 -i C:\Users\<USER>\.ssh\vm_benchmark_win -o BatchMode=yes -o ConnectTimeout=10 -o StrictHostKeyChecking=yes -o ServerAliveInterval=10 -o ServerAliveCountMax=6 -o UserKnownHostsFile=C:/Users/<USER>/.ssh/known_hosts_vm_benchmark ubuntu@127.0.0.1 "free -m; uptime"
+               total        used        free      shared  buff/cache   available
+Mem:            1967         316        1554           0         242        1651
+Swap:              0           0           0
+ 09:48:57 up 0 min,  1 user,  load average: 0.28, 0.06, 0.02
+
+exit=0
