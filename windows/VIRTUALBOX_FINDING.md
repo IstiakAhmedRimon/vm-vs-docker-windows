@@ -69,9 +69,10 @@ Diagnostic counts only. They are not in the table above and are **separate from 
 | Check after the forced power-off, 15:27 | 1 | 0 | 1, 134 s timer lag, then clean shutdown | `stopped-run-20261231-150912/` |
 | Verification start 1 of at most 3, 15:43 | 1 | 1 | 0 | `vm-verify-20261231/` |
 | Stopped run, not official, 15:44 | 2 | 1 | 1, then clean shutdown | `results/windows/windows-20261231-154401/` |
-| **Total** | **9** | **5** | **4** | |
+| Start for screenshots, 15:56 | 1 | 1 | 0 | `screenshot-session-20261231/` |
+| **Total** | **10** | **6** | **4** | |
 
-- The last five rows are after the update to build 26300.10253: 7 boots, 3 good, 4 hung. Before it, the baseline had 15 boots, 10 good, 5 hung. The counts are too small to say that the update changed anything.
+- The last six rows are after the update to build 26300.10253: 8 boots, 4 good, 4 hung. Before it, the baseline had 15 boots, 10 good, 5 hung. The counts are too small to say that the update changed anything.
 - The hung boots at 14:53 and 15:09 stood at `Loading essential drivers` (problem 1). No screenshot was taken at 15:27.
 - One VM start of the 13:41 run was interrupted by Ctrl+C and is not counted.
 

@@ -487,3 +487,9 @@ The user decided this without seeing any result. All files are kept, with a `NOT
 - Afterwards the VM shut down cleanly 2 s after the request. No forced power-off, so the page, hash and disk check was not repeated.
 
 Next: the user closes all apps and starts `START_OFFICIAL_RUN.bat`. The official run has not started.
+
+### Screenshots (15:53 to 15:57, not a benchmark)
+
+11 images in `screenshots/windows/`, listed in its README. One container start and one VM start (page after 20.9 s), both stopped cleanly, no hang. Screenshots of official logs and results are missing, because no official run exists yet: there is no `windows-*` folder with a `COMPLETE.txt`.
+
+Next: the official run (`START_OFFICIAL_RUN.bat`), then its validation, then screenshots 06 and 07.

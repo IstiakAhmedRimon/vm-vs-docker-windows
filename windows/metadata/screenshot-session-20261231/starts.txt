@@ -1,0 +1,2 @@
+2026-12-31T15:56:06 start 1: page after 20.9 s (for screenshots, not a result)
+clean shutdown after 2 s: VMState="poweroff"
