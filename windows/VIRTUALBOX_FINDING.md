@@ -1,43 +1,69 @@
 # Finding: VirtualBox beside WSL 2 is unstable on this PC
 
-Status on 31 December 2026. Everything here is a diagnostic, not a benchmark result.
+Status on 31 December 2026. The numbers here are diagnostics or pilot values, not official results.
 
 ## Summary
 
-With WSL 2 on, VirtualBox 7.2.24 cannot use the CPU's virtualization (VT-x) directly and runs on the Windows hypervisor instead (`NEM` in `VBox.log`). On this PC that makes the Linux VM stall under CPU load and often hang while booting. The Docker container has started normally every time so far; the pause test was run in WSL Ubuntu, not in the container.
+With WSL 2 on, VirtualBox 7.2.24 cannot use the CPU's virtualization (VT-x) directly and runs on the Windows hypervisor instead (`NEM` in `VBox.log`). On this PC the Linux VM then has two separate problems: a timer stall and an early boot freeze. No fix that was tried passed. The Docker container has started normally every time so far.
 
 ## Setup
 
 Windows 11 Pro build 26300, Intel i7-10700, WSL 3.0.5, Docker Desktop 4.102.0, VirtualBox 7.2.24 r175303. VM: Ubuntu 24.04.5, kernel 6.8.0-163, 2 vCPU, 2048 MiB. VBS and Memory Integrity are on and stay on.
 
-## What was measured
+## Problem 1: timer stall
+
+When a program keeps the VM's CPU busy, timers mostly stop and other work in the VM waits. During boot the same thing can leave the VM stuck at `Loading essential drivers`.
 
 | Observation | Value | Evidence (in `windows/metadata/` unless a full path is given) |
 |---|---|---|
 | Longest pause of a small task during sysbench | 8.9 to 9.7 s in 10 s runs | `clock-check-sysbench-20261231-111817.txt` |
 | Same busy-loop test in WSL Ubuntu | 0.054 s | `stall-diagnosis.txt` |
-| VM clock against Windows clock, baseline settings | worst drift 0.0269% | `clock-check-*.txt` |
-| Boot hangs in the setting trials, baseline settings | 3 of 5 boots | `stall-trials/` |
-| Other paravirt providers, x2APIC off | none passed | `stall-trials/summary.jsonl` |
-| Third vCPU left free for timers | 6 clean boots, then boot 7 froze | `third-vcpu-test/` |
-| Pilot web test, VM at 10 / 50 / 100 | 3643 / 139 / 152 requests/s, 0 failed; 60 s timer lag in `VBox.log` | `results/windows/pilot-20261231-124014/` |
-| Host-side timer workaround | helped, then the VM froze on boot 4 | `kicker-test/` |
+| VM clock against Windows clock | worst drift 0.0269%, so the clock itself is good | `clock-check-*.txt` |
+| Stuck boots | one recovered after about 210 s, others still stuck after 5 minutes | `stall-trials/` |
+| Sysbench in pilot 2 | one of two threads did all 6224 events, the other 0 | `results/windows/pilot-20261231-131719/` |
+| VM web speed at 10 / 50 / 100, pilot 1 | 3643 / 139 / 152 requests/s | `results/windows/pilot-20261231-124014/` |
+| VM web speed at 10 / 50 / 100, pilot 2 | 3816 / 141 / 155 requests/s | `results/windows/pilot-20261231-131719/` |
 
-A hung boot stops at `Loading essential drivers`. One recovered after about 210 s; others were still stuck after more than 5 minutes.
+Likely cause: the open VirtualBox issue 1003, https://github.com/VirtualBox/virtualbox/issues/1003. VirtualBox runs all timers on the last vCPU, and on the Windows hypervisor that vCPU can stay in guest code. The match is strong, and attaching the timer kicker released a stuck boot in 5.4 s, but there is no fixed build here to prove it. The slow web runs and the idle sysbench thread probably come from this problem too; that was not tested.
 
-## Likely cause
+## Problem 2: early boot freeze
 
-The symptoms match the open VirtualBox issue 1003: https://github.com/VirtualBox/virtualbox/issues/1003. VirtualBox runs all timers on the last vCPU, and on the Windows hypervisor that vCPU can stay in guest code so the timers stop. The match is strong, but the cause was not proven here by a fixed build. A second problem is separate from this. Kicker boot 4 and third-vCPU boot 7 froze at the same two kernel code addresses (after removing the kernel's random offset), with interrupts off on vCPU 0. The kicker was not running in the second case, so it did not cause this freeze. The cause is unknown.
+Cause unknown. The VM stops for good around the end of boot, and clean shutdown has no effect. Seen twice:
 
-VirtualBox 7.1.18 has the same timer code, so it was not tried.
+- **Timer kicker, boot 4:** the page was served once, then the VM froze.
+- **Third vCPU, boot 7:** services were starting, the page never came, and the screen stayed the same for about 4 minutes.
+
+In both cases vCPU 0 stood at one address with interrupts off, and both vCPUs were at the same kernel code addresses after removing the kernel's random offset. The kicker was not running the second time, so it is not the cause. It has not been seen in a baseline boot so far.
+
+## Every fix tried
+
+A boot counts as hung when the page or SSH did not come in time or the VM froze.
+
+| Setting | Boots | Good | Hung or frozen | Longest pause under load | Result |
+|---|---|---|---|---|---|
+| Baseline (2 vCPU, paravirt `default`, x2APIC on) | 13 | 8 | 5, problem 1 | 9.7 s | kept, unstable |
+| Paravirt `hyperv` | 2 | 0 | 2, problem 1 | not reached | FAIL |
+| Paravirt `none` | 2 | 0 | 2, problem 1 | not reached | FAIL |
+| Paravirt `legacy` (same as `none` here) | 1 | 0 | 1, problem 1 | not reached | FAIL |
+| Paravirt `minimal` | 2 | 1 | 1, problem 1 | 10.036 s, drift 11.78% | FAIL |
+| x2APIC off | 1 | 1 | 0 | 9.987 s | FAIL |
+| Timer kicker on Windows, baseline VM | 4 | 3 | 1, problem 2 | not reached | FAIL |
+| 3 vCPUs, 2 usable (`nr_cpus=2`) | 7 | 6 | 1, problem 2 | not reached | FAIL |
+
+- **Baseline count:** the 13 boots recorded from 11:22 to pilot 2: setting trials 5 (3 hung), two boots where the first kicker version never attached (1 hung), script check, pilot 1, a start from the VirtualBox window (hung), the boot before the vCPU change, final check, pilot 2. Boots before 11:22 were not counted systematically.
+- One more good boot had 2 vCPUs with `nr_cpus=2` still set, between the test and its removal. It is not in the table.
+- The counts are small and were not collected under one fixed procedure, so they do not rank the settings. The official run logs its own failure rate.
+- **Not tried:** VirtualBox 7.1.18 has the same timer code. A CPU affinity workaround would leave the VM with one usable CPU. A Hyper-V VM would change the study.
+
+Evidence: `stall-trials/`, `kicker-test/`, `third-vcpu-test/`, `final-baseline/`, `forced-poweroffs.txt`.
 
 ## Decision
 
-The user keeps the original plan: VirtualBox, WSL 2 and Docker Desktop, with baseline VM settings. No Hyper-V VM, no VirtualBox 7.1, no timer workaround. A later test with 3 configured vCPUs and 2 usable ones failed as well, so 2 vCPUs stay.
+The user keeps the original plan with final settings: VirtualBox 7.2.24, WSL 2, Docker Desktop, 2 vCPUs, no `nr_cpus`, no kicker.
 
 ## What this means for the results
 
 - Failed starts are counted and reported next to the startup time. The startup mean alone would make the VM look better than it is.
-- Sysbench throughput uses a clock that was checked in every run, but other work in the VM may stall while it runs.
+- **VM sysbench can vary a lot.** The two pilots gave 1214.68 and 622.24 events/s, both valid by the rules. The per-thread line in each raw log shows whether one thread was blocked. Report the spread, not only the mean.
 - Web results may include stalls. Slow runs are kept.
 - This describes one PC and one VirtualBox version. It does not show that VirtualBox or virtual machines are unstable in general.
