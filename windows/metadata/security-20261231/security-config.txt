@@ -1,0 +1,487 @@
+Security configuration, read-only inspection, 2026-12-31T17:31:38+06:00
+Done after the official run windows-20261231-160907. Username and computer name are redacted.
+Namespace numbers belong to one kernel only and must not be compared between the VM and the container.
+A command that failed is shown with its error; that means unavailable, not 'off'.
+
+==========================================================================================
+1. WINDOWS HOST
+==========================================================================================
+
+$ powershell -NoProfile -Command "$o = Get-CimInstance Win32_OperatingSystem; $r = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'; \"$($o.Caption) build $($r.CurrentBuild).$($r.UBR)\""
+Microsoft Windows 11 Pro build 26300.10253
+[exit 0]
+
+$ powershell -NoProfile -Command "Get-CimInstance -Namespace root\Microsoft\Windows\DeviceGuard Win32_DeviceGuard | Select-Object VirtualizationBasedSecurityStatus,SecurityServicesConfigured,SecurityServicesRunning | Format-List"
+VirtualizationBasedSecurityStatus : 2
+SecurityServicesConfigured        : {2}
+SecurityServicesRunning           : {2}
+[exit 0]
+
+$ Windows features (InstallState 1 = enabled, 2 = disabled)
+Name                              InstallState
+----                              ------------
+VirtualMachinePlatform                       1
+Microsoft-Windows-Subsystem-Linux            1
+HypervisorPlatform                           1
+Microsoft-Hyper-V-All                        2
+[exit 0]
+
+$ powershell -NoProfile -Command "Get-NetFirewallProfile | Select-Object Name,Enabled | Format-Table -AutoSize"
+Name    Enabled
+----    -------
+Domain     True
+Private    True
+Public     True
+[exit 0]
+
+$ wsl --version
+WSL version: 3.0.5.0
+Kernel version: 6.18.58.1-1
+WSLg version: 1.0.79
+MSRDC version: 1.2.7391
+Direct3D version: 1.611.1-81528511
+DXCore version: 10.0.26100.1-240331-1435.ge-release
+Windows version: 10.0.26300.10253
+[exit 0]
+
+$ wsl --list --verbose
+NAME              STATE           VERSION
+* Ubuntu            Running         2
+  docker-desktop    Running         2
+[exit 0]
+
+$ wsl -d docker-desktop uname -r
+6.18.58.1-microsoft-standard-WSL2
+[exit 0]
+
+==========================================================================================
+2. DOCKER ENGINE AND CONTAINER (benchmark-container-win)
+==========================================================================================
+
+$ docker version --format "{{.Server.Platform.Name}}, Engine {{.Server.Version}}, kernel {{.Server.KernelVersion}}"
+Docker Desktop 4.102.0 (247973), Engine 29.10.1, kernel 6.18.58.1-microsoft-standard-WSL2
+[exit 0]
+
+$ docker info --format "SecurityOptions={{json .SecurityOptions}} CgroupVersion={{.CgroupVersion}} CgroupDriver={{.CgroupDriver}} Runtime={{.DefaultRuntime}}"
+SecurityOptions=["name=seccomp,profile=builtin","name=cgroupns"] CgroupVersion=2 CgroupDriver=cgroupfs Runtime=runc
+[exit 0]
+
+$ docker inspect --format "Privileged={{.HostConfig.Privileged}} AppArmor={{.AppArmorProfile}} SecurityOpt={{json .HostConfig.SecurityOpt}} CapAdd={{json .HostConfig.CapAdd}} CapDrop={{json .HostConfig.CapDrop}} CgroupNamespace={{.HostConfig.CgroupnsMode}} PidMode={{json .HostConfig.PidMode}} IpcMode={{.HostConfig.IpcMode}} UsernsMode={{json .HostConfig.UsernsMode}} NetworkMode={{.HostConfig.NetworkMode}} ReadonlyRootfs={{.HostConfig.ReadonlyRootfs}} User={{json .Config.User}} Mounts={{json .Mounts}} Ports={{json .HostConfig.PortBindings}} NanoCpus={{.HostConfig.NanoCpus}} Memory={{.HostConfig.Memory}} MemorySwap={{.HostConfig.MemorySwap}} PidsLimit={{json .HostConfig.PidsLimit}}" benchmark-container-win
+Privileged=false AppArmor= SecurityOpt=null CapAdd=null CapDrop=null CgroupNamespace=private PidMode="" IpcMode=private UsernsMode="" NetworkMode=bridge ReadonlyRootfs=false User="" Mounts=[] Ports={"80/tcp":[{"HostIp":"127.0.0.1","HostPort":"8080"}]} NanoCpus=2000000000 Memory=2147483648 MemorySwap=2147483648 PidsLimit=null
+[exit 0]
+
+$ docker exec benchmark-container-win sh -c "uname -r"
+6.18.58.1-microsoft-standard-WSL2
+[exit 0]
+
+$ docker exec benchmark-container-win sh -c "cat /etc/os-release"
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+[exit 0]
+
+$ docker exec benchmark-container-win sh -c "lscpu"
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           39 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  16
+On-line CPU(s) list:                     0-15
+Vendor ID:                               GenuineIntel
+Model name:                              Intel(R) Core(TM) i7-10700 CPU @ 2.90GHz
+CPU family:                              6
+Model:                                   165
+Thread(s) per core:                      2
+Core(s) per socket:                      8
+Socket(s):                               1
+Stepping:                                5
+BogoMIPS:                                5808.02
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm arch_perfmon rep_good nopl xtopology cpuid tsc_known_freq pni pclmulqdq vmx ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow ept vpid ept_ad fsgsbase bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt xsaveopt xsavec xgetbv1 xsaves vnmi md_clear flush_l1d arch_capabilities
+Virtualization:                          VT-x
+Hypervisor vendor:                       Microsoft
+Virtualization type:                     full
+L1d cache:                               256 KiB (8 instances)
+L1i cache:                               256 KiB (8 instances)
+L2 cache:                                2 MiB (8 instances)
+L3 cache:                                16 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-15
+Vulnerability Gather data sampling:      Unknown: Dependent on hypervisor status
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Mitigation; Aligned branch/return thunks
+Vulnerability Itlb multihit:             KVM: Mitigation: Split huge pages
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Vulnerable: Clear CPU buffers attempted, no microcode; SMT Host state unknown
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Mitigation; Enhanced IBRS
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI SW loop, KVM SW loop
+Vulnerability Srbds:                     Unknown: Dependent on hypervisor status
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+[exit 0]
+
+$ docker exec benchmark-container-win sh -c "id"
+uid=0(root) gid=0(root) groups=0(root)
+[exit 0]
+
+$ docker exec benchmark-container-win sh -c "ls -l /proc/self/ns"
+total 0
+lrwxrwxrwx 1 root root 0 Dec 31 11:31 cgroup -> cgroup:[4026532400]
+lrwxrwxrwx 1 root root 0 Dec 31 11:31 ipc -> ipc:[4026532398]
+lrwxrwxrwx 1 root root 0 Dec 31 11:31 mnt -> mnt:[4026532396]
+lrwxrwxrwx 1 root root 0 Dec 31 11:31 net -> net:[4026532401]
+lrwxrwxrwx 1 root root 0 Dec 31 11:31 pid -> pid:[4026532399]
+lrwxrwxrwx 1 root root 0 Dec 31 11:31 pid_for_children -> pid:[4026532399]
+lrwxrwxrwx 1 root root 0 Dec 31 11:31 time -> time:[4026532472]
+lrwxrwxrwx 1 root root 0 Dec 31 11:31 time_for_children -> time:[4026532472]
+lrwxrwxrwx 1 root root 0 Dec 31 11:31 user -> user:[4026531837]
+lrwxrwxrwx 1 root root 0 Dec 31 11:31 uts -> uts:[4026532397]
+[exit 0]
+
+$ docker exec benchmark-container-win sh -c "grep -E '^(Cap|Seccomp|NoNewPrivs)' /proc/1/status"
+CapInh:	0000000000000000
+CapPrm:	00000000a80425fb
+CapEff:	00000000a80425fb
+CapBnd:	00000000a80425fb
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+Seccomp:	2
+Seccomp_filters:	2
+[exit 0]
+
+$ docker exec benchmark-container-win sh -c "cat /proc/1/attr/current"
+kernel 
+[exit 0]
+
+$ docker exec benchmark-container-win sh -c "cat /sys/module/apparmor/parameters/enabled"
+N
+[exit 0]
+
+$ docker exec benchmark-container-win sh -c "cat /sys/kernel/security/lsm"
+cat: /sys/kernel/security/lsm: No such file or directory
+[exit 1]
+
+$ docker exec benchmark-container-win sh -c "cat /proc/1/comm"
+nginx
+[exit 0]
+
+$ docker exec benchmark-container-win sh -c "for p in /proc/[0-9]*; do echo "$(stat -c %U $p) $(cat $p/comm)"; done | grep -E 'nginx|sshd|systemd$' | sort | uniq -c"
+1 root nginx
+      2 www-data nginx
+[exit 0]
+
+==========================================================================================
+3. VIRTUALBOX VM (benchmark-vbox)
+==========================================================================================
+
+$ "C:\Program Files\Oracle\VirtualBox\VBoxManage.exe" --version
+7.2.24r175303
+[exit 0]
+
+$ "C:\Program Files\Oracle\VirtualBox\VBoxManage.exe" showvminfo benchmark-vbox --machinereadable
+name="benchmark-vbox"
+encryption="disabled"
+groups="/"
+platformArchitecture="x86"
+ostype="Ubuntu (64-bit)"
+UUID="486ef372-c34c-4b89-af83-f207f360f20f"
+CfgFile="C:\\Users\\<USER>\\VirtualBox VMs\\benchmark-vbox\\benchmark-vbox.vbox"
+SnapFldr="C:\\Users\\<USER>\\VirtualBox VMs\\benchmark-vbox\\Snapshots"
+LogFldr="C:\\Users\\<USER>\\VirtualBox VMs\\benchmark-vbox\\Logs"
+hardwareuuid="486ef372-c34c-4b89-af83-f207f360f20f"
+memory=2048
+pagefusion="off"
+vram=16
+cpuexecutioncap=100
+cpu-profile="host"
+chipset="piix3"
+firmware="BIOS"
+cpus=2
+hpet="off"
+pae="off"
+longmode="on"
+triplefaultreset="off"
+apic="on"
+x2apic="on"
+nested-hw-virt="off"
+hwvirtex="on"
+nestedpaging="on"
+largepages="on"
+vtxvpid="on"
+vtxux="on"
+virtvmsavevmload="on"
+cpuid-portability-level=0
+bootmenu="messageandmenu"
+boot1="disk"
+boot2="dvd"
+boot3="none"
+boot4="none"
+acpi="on"
+ioapic="on"
+biosapic="apic"
+biossystemtimeoffset=0
+NvramFile="C:\\Users\\<USER>\\VirtualBox VMs\\benchmark-vbox\\benchmark-vbox.nvram"
+rtcuseutc="on"
+iommu="none"
+paravirtprovider="default"
+effparavirtprovider="kvm"
+VMState="poweroff"
+VMStateChangeTime="2026-12-31T10:55:24.000000000"
+graphicscontroller="vmsvga"
+monitorcount=1
+accelerate3d="off"
+teleporterenabled="off"
+teleporterport=0
+teleporteraddress=""
+teleporterpassword=""
+tracing-enabled="off"
+tracing-allow-vm-access="off"
+tracing-config=""
+autostart-enabled="off"
+autostart-delay=0
+defaultfrontend=""
+vmprocpriority="default"
+storagecontrollername0="SATA"
+storagecontrollertype0="IntelAhci"
+storagecontrollerinstance0="0"
+storagecontrollermaxportcount0="30"
+storagecontrollerportcount0="3"
+storagecontrollerbootable0="on"
+"SATA-0-0"="C:\\Users\\<USER>\\VirtualBox VMs\\benchmark-vbox\\benchmark-vbox.vdi"
+"SATA-ImageUUID-0-0"="80ef3f59-6598-4271-a9fb-07726f9645ba"
+"SATA-hot-pluggable-0-0"="off"
+"SATA-nonrotational-0-0"="off"
+"SATA-discard-0-0"="off"
+"SATA-1-0"="none"
+"SATA-2-0"="none"
+natnet1="nat"
+macaddress1="080027234FF4"
+cableconnected1="on"
+nic1="nat"
+nictype1="82540EM"
+nicspeed1="0"
+mtu="0"
+sockSnd="64"
+sockRcv="64"
+tcpWndSnd="64"
+tcpWndRcv="64"
+localhostReachable="1"
+forwardBroadcast="0"
+enableTFTP="0"
+Forwarding(0)="ssh,tcp,127.0.0.1,2222,,22"
+Forwarding(1)="web,tcp,127.0.0.1,8081,,80"
+nic2="none"
+nic3="none"
+nic4="none"
+nic5="none"
+nic6="none"
+nic7="none"
+nic8="none"
+hidpointing="ps2mouse"
+hidkeyboard="ps2kbd"
+uart1="off"
+uart2="off"
+uart3="off"
+uart4="off"
+lpt1="off"
+lpt2="off"
+audio="none"
+audio_out="off"
+audio_in="off"
+clipboard="disabled"
+clipboard_file_transfers="off"
+draganddrop="disabled"
+vrde="off"
+usb="off"
+ehci="off"
+xhci="off"
+recording_started="off"
+recording_enabled="off"
+recording_screens=1
+ rec_screen0
+rec_screen_enabled="on"
+rec_screen_id=0
+rec_screen_video_enabled="on"
+rec_screen_audio_enabled="off"
+rec_screen_dest="File"
+rec_screen_dest_filename="C:\\Users\\<USER>\\VirtualBox VMs\\benchmark-vbox\\benchmark-vbox-screen0.webm"
+rec_screen_opts="ac_profile=med"
+rec_screen_video_res_xy="1024x768"
+rec_screen_video_rate_kbps=512
+rec_screen_video_fps=25
+GuestMemoryBalloon=0
+[exit 0]
+
+$ VBox.log lines about the execution backend
+00:00:00.916618 HM: HMR3Init: Attempting fall back to NEM: VT-x is not available
+00:00:01.039268 NEM: Created partition 000001ee6617a8d0. APIC emulation mode: VirtualBox
+[exit 0]
+
+$ ssh benchmark-vbox "uname -r"
+6.8.0-163-generic
+[exit 0]
+
+$ ssh benchmark-vbox "cat /etc/os-release"
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+[exit 0]
+
+$ ssh benchmark-vbox "lscpu"
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           39 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  2
+On-line CPU(s) list:                     0,1
+Vendor ID:                               GenuineIntel
+Model name:                              Intel(R) Core(TM) i7-10700 CPU @ 2.90GHz
+CPU family:                              6
+Model:                                   165
+Thread(s) per core:                      1
+Core(s) per socket:                      2
+Socket(s):                               1
+Stepping:                                5
+BogoMIPS:                                5808.02
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ibrs_enhanced fsgsbase bmi1 avx2 bmi2 invpcid rdseed adx clflushopt arat md_clear flush_l1d arch_capabilities
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+L1d cache:                               64 KiB (2 instances)
+L1i cache:                               64 KiB (2 instances)
+L2 cache:                                512 KiB (2 instances)
+L3 cache:                                32 MiB (2 instances)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0,1
+Vulnerability Gather data sampling:      Unknown: Dependent on hypervisor status
+Vulnerability Indirect target selection: Mitigation; Aligned branch/return thunks
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Vulnerable: Clear CPU buffers attempted, no microcode; SMT Host state unknown
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Mitigation; Enhanced IBRS
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Vulnerable
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; PBRSB-eIBRS SW sequence; BHI SW loop, KVM SW loop
+Vulnerability Srbds:                     Unknown: Dependent on hypervisor status
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+[exit 0]
+
+$ ssh benchmark-vbox "id"
+uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),101(lxd)
+[exit 0]
+
+$ ssh benchmark-vbox "ls -l /proc/self/ns"
+total 0
+lrwxrwxrwx 1 ubuntu ubuntu 0 Dec 31 11:32 cgroup -> cgroup:[4026531835]
+lrwxrwxrwx 1 ubuntu ubuntu 0 Dec 31 11:32 ipc -> ipc:[4026531839]
+lrwxrwxrwx 1 ubuntu ubuntu 0 Dec 31 11:32 mnt -> mnt:[4026531841]
+lrwxrwxrwx 1 ubuntu ubuntu 0 Dec 31 11:32 net -> net:[4026531840]
+lrwxrwxrwx 1 ubuntu ubuntu 0 Dec 31 11:32 pid -> pid:[4026531836]
+lrwxrwxrwx 1 ubuntu ubuntu 0 Dec 31 11:32 pid_for_children -> pid:[4026531836]
+lrwxrwxrwx 1 ubuntu ubuntu 0 Dec 31 11:32 time -> time:[4026531834]
+lrwxrwxrwx 1 ubuntu ubuntu 0 Dec 31 11:32 time_for_children -> time:[4026531834]
+lrwxrwxrwx 1 ubuntu ubuntu 0 Dec 31 11:32 user -> user:[4026531837]
+lrwxrwxrwx 1 ubuntu ubuntu 0 Dec 31 11:32 uts -> uts:[4026531838]
+[exit 0]
+
+$ ssh benchmark-vbox "grep -E '^(Cap|Seccomp|NoNewPrivs)' /proc/1/status"
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+Seccomp:	0
+Seccomp_filters:	0
+[exit 0]
+
+$ ssh benchmark-vbox "cat /proc/1/attr/current"
+unconfined
+[exit 0]
+
+$ ssh benchmark-vbox "cat /sys/module/apparmor/parameters/enabled"
+Y
+[exit 0]
+
+$ ssh benchmark-vbox "cat /sys/kernel/security/lsm"
+lockdown,capability,landlock,yama,apparmor
+[exit 0]
+
+$ ssh benchmark-vbox "cat /proc/1/comm"
+systemd
+[exit 0]
+
+$ ssh benchmark-vbox "for p in /proc/[0-9]*; do echo "$(stat -c %U $p) $(cat $p/comm)"; done | grep -E 'nginx|sshd|systemd$' | sort | uniq -c"
+1 root nginx
+      2 root sshd
+      1 root systemd
+      1 ubuntu sshd
+      1 ubuntu systemd
+      2 www-data nginx
+[exit 0]
+
+$ ssh benchmark-vbox "systemd-detect-virt"
+oracle
+[exit 0]
+
+$ ssh benchmark-vbox "systemctl is-active ssh nginx apparmor ufw"
+active
+active
+active
+active
+[exit 0]
+
+$ ssh benchmark-vbox "ss -tln"
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      4096      127.0.0.54:53        0.0.0.0:*          
+LISTEN 0      4096         0.0.0.0:22        0.0.0.0:*          
+LISTEN 0      4096   127.0.0.53%lo:53        0.0.0.0:*          
+LISTEN 0      511          0.0.0.0:80        0.0.0.0:*          
+LISTEN 0      4096            [::]:22           [::]:*
+[exit 0]
+
+$ ssh benchmark-vbox "grep -rhiE '^ *(PasswordAuthentication|PermitRootLogin)' /etc/ssh/sshd_config /etc/ssh/sshd_config.d"
+grep: /etc/ssh/sshd_config.d/50-cloud-init.conf: Permission denied
+[exit 2]
+
+$ ssh benchmark-vbox "lsmod | grep -i vbox"
+vboxguest              57344  0
+[exit 0]
+
+$ ssh benchmark-vbox "sudo -n true"
+sudo: a password is required
+[exit 1]
+
+VM settings equal the saved baseline after the inspection: True

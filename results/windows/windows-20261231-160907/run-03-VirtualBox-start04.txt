@@ -1,0 +1,7 @@
+started=2026-12-31T16:21:25.043108+06:00
+start_command_s=4.778863
+result=failure
+seconds_to_correct_page=None
+expected_sha256=7a303135d547283065657909a776bdc3bde0564c189147a931e397fc8a43fd9b
+note=no correct page in 180 s
+windows_free_mib_before=[10404.9296875, 10405.1953125, 10412.91015625, 10412.6953125, 10420.99609375]

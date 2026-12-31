@@ -1,0 +1,25 @@
+Windows activity during windows-20261231-160907 (16:09:07 to 16:57:06, UTC+6). Read-only check on 31 December 2026, about 17:30.
+
+APPS AT THE START
+- auto_official_run.ps1 found open at 16:03:34: chrome, claude, Code, msedge, Notion, Notion Calendar, Slack.
+  After closing them it listed none of these as still open (16:04:07). The preflight at 16:09:10 also found none.
+- That check only knows those apps. These other programs were started before 16:09:07 and were still alive at about 17:30,
+  so they were open during the whole run: Docker Desktop (needed), WhatsApp, Copilot app, WPS Office background processes,
+  NeatDM (download manager), Phone Link, Windows Terminal, msedgewebview2 (12), Realtek and NVIDIA helpers, Windows shell.
+- Programs that started and ended during the run cannot be listed; no process log was kept.
+
+WINDOWS UPDATE
+- WindowsUpdateClient, BITS and Setup logs: no event from 15:55 to 17:00.
+- Updates are paused until 2027-01-07 (registry); IsContinuousInnovationOptedIn = 0. No restart (last boot 14:44:01).
+- Microsoft Store: the task InstallService\ScanForUpdates ran at 16:44:12. No app installation event was found.
+
+DEFENDER
+- Two events only, both 16:44:16: a health report (1150, 1151). No update event and no scan event.
+- Signature version 1.469.52.0, last updated 07:54:36. Last quick scan 30 December, 23:04 to 23:10.
+- Real-time protection was on, as always.
+
+OTHER BACKGROUND WORK
+- 16:37:36 scheduled tasks (PITRTask, Autochk Proxy, Work Folders) and a volume shadow copy at 16:37:37:
+  during Docker round 4, in the idle wait and before its CPU and web tests.
+- 16:46:30 WPS Office update task: during VM start 10. That start failed, but so did starts 8 and 9 before it.
+- 16:09:31 to 16:09:36 three short Windows tasks: during VM start 1, which succeeded.

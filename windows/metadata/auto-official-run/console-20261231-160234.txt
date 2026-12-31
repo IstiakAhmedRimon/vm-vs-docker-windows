@@ -1,0 +1,244 @@
+PowerShell 7.7.1
+16:02:34 [auto] Priority: Normal
+16:02:34 [auto] Waiting 60 s. Do not use the PC until FINISHED or STOPPED.
+16:03:34 [auto] Open: chrome, claude, Code, msedge, Notion, Notion Calendar, Slack
+16:03:34 [auto] Close request sent to 2 windows
+16:04:04 [auto] Force closing: chrome, msedge, Notion, Notion Calendar, Slack
+16:04:07 [auto] Still open:
+16:04:07 [auto] Waiting 300 s so Windows can settle.
+16:09:07 [auto] Starting run_benchmarks.py --run, one time only.
+No blocking app is open.
+16:09:07 ok   ApacheBench at D:\tools\apache-ab\ab.exe
+16:09:07 ok   web/index.html hash
+16:09:07 ok   web/nginx.conf hash
+16:09:07 ok   no other running containers []
+16:09:07 ok   no other running VMs
+16:09:07 ok   VM is powered off
+16:09:07 ok   container is stopped
+16:09:07 ok   VM settings equal the baseline
+16:09:07 ok   container limits: 2 CPU, 2 GiB, no extra swap, no restart, no mounts
+16:09:09 ok   ports 8080 and 8081 are free []
+16:09:09 ok   C: free 34.6 GiB (at least 25)
+16:09:10 ok   timer kicker is not running
+16:09:10 note: open apps that can disturb a run: none
+16:09:11 PREFLIGHT PASSED
+16:09:11 === round 1: VirtualBox, trial 1 ===
+16:09:40 VirtualBox start 1: success, 21.341 s
+16:09:40   startup_time: 21.341 s
+16:10:07   idle_memory_host_delta: 712.895 MiB
+16:10:08   disk_vdi_file_length: 4674.000 MiB
+16:10:18   clock drift during sysbench: -0.038%
+16:10:18   cpu_throughput: 1243.500 events/s
+16:10:22   web_throughput @10: 3800.150 requests/s
+16:10:22   web_mean_latency @10: 2.631 ms
+16:10:22   web_p95_latency @10: 4.000 ms
+16:11:02   web_throughput @50: 134.430 requests/s
+16:11:02   web_mean_latency @50: 371.933 ms
+16:11:02   web_p95_latency @50: 518.000 ms
+16:11:38   web_throughput @100: 148.740 requests/s
+16:11:38   web_mean_latency @100: 672.314 ms
+16:11:38   web_p95_latency @100: 1028.000 ms
+16:11:43 VirtualBox trial 1: VALID
+16:12:03 === round 1: DockerDesktop, trial 1 ===
+16:12:12 DockerDesktop start 1: success, 0.354 s
+16:12:12   startup_time: 0.354 s
+16:12:37   idle_memory_host_delta: 8.523 MiB
+16:12:39   disk_image_plus_rw: 140.002 MiB
+16:12:49   clock drift during sysbench: +0.031%
+16:12:49   cpu_throughput: 1135.310 events/s
+16:12:53   web_throughput @10: 4474.550 requests/s
+16:12:53   web_mean_latency @10: 2.235 ms
+16:12:53   web_p95_latency @10: 4.000 ms
+16:12:56   web_throughput @50: 4541.850 requests/s
+16:12:57   web_mean_latency @50: 11.009 ms
+16:12:57   web_p95_latency @50: 13.000 ms
+16:13:00   web_throughput @100: 4524.560 requests/s
+16:13:00   web_mean_latency @100: 22.102 ms
+16:13:00   web_p95_latency @100: 24.000 ms
+16:13:02 DockerDesktop trial 1: VALID
+16:13:22 === round 2: DockerDesktop, trial 2 ===
+16:13:30 DockerDesktop start 2: success, 0.304 s
+16:13:30   startup_time: 0.304 s
+16:13:56   idle_memory_host_delta: -20.352 MiB
+16:13:57   disk_image_plus_rw: 140.002 MiB
+16:14:07   clock drift during sysbench: +0.013%
+16:14:07   cpu_throughput: 1168.170 events/s
+16:14:11   web_throughput @10: 4520.840 requests/s
+16:14:11   web_mean_latency @10: 2.212 ms
+16:14:11   web_p95_latency @10: 4.000 ms
+16:14:15   web_throughput @50: 4556.070 requests/s
+16:14:15   web_mean_latency @50: 10.974 ms
+16:14:15   web_p95_latency @50: 13.000 ms
+16:14:19   web_throughput @100: 4482.090 requests/s
+16:14:19   web_mean_latency @100: 22.311 ms
+16:14:19   web_p95_latency @100: 24.000 ms
+16:14:20 DockerDesktop trial 2: VALID
+16:14:40 === round 2: VirtualBox, trial 2 ===
+16:15:09 VirtualBox start 2: success, 20.493 s
+16:15:09   startup_time: 20.493 s
+16:15:36   idle_memory_host_delta: 868.633 MiB
+16:15:37   disk_vdi_file_length: 4674.000 MiB
+16:15:47   clock drift during sysbench: +0.026%
+16:15:47   cpu_throughput: 623.570 events/s
+16:15:52   web_throughput @10: 3732.210 requests/s
+16:15:52   web_mean_latency @10: 2.679 ms
+16:15:52   web_p95_latency @10: 4.000 ms
+16:16:29   web_throughput @50: 146.580 requests/s
+16:16:29   web_mean_latency @50: 341.118 ms
+16:16:29   web_p95_latency @50: 517.000 ms
+16:17:05   web_throughput @100: 146.660 requests/s
+16:17:05   web_mean_latency @100: 681.866 ms
+16:17:05   web_p95_latency @100: 1027.000 ms
+16:17:11 VirtualBox trial 2: VALID
+16:17:31 === round 3: VirtualBox, trial 3 ===
+16:20:39 VirtualBox start 3: FAILURE, no correct page in 180 s
+16:20:56 VirtualBox stopped cleanly after: no correct page in 180 s
+16:24:25 VirtualBox start 4: FAILURE, no correct page in 180 s
+16:24:55 FORCED OFF VirtualBox only: no correct page in 180 s
+16:28:24 VirtualBox start 5: FAILURE, no correct page in 180 s
+16:28:54 FORCED OFF VirtualBox only: no correct page in 180 s
+16:32:23 VirtualBox start 6: FAILURE, no correct page in 180 s
+16:32:52 VirtualBox stopped cleanly after: no correct page in 180 s
+16:33:42 VirtualBox start 7: success, 20.832 s
+16:33:42   startup_time: 20.832 s
+16:34:08   idle_memory_host_delta: 715.840 MiB
+16:34:09   disk_vdi_file_length: 4697.000 MiB
+16:34:20   clock drift during sysbench: +0.058%
+16:34:20   cpu_throughput: 1249.620 events/s
+16:34:24   web_throughput @10: 3718.420 requests/s
+16:34:24   web_mean_latency @10: 2.689 ms
+16:34:24   web_p95_latency @10: 4.000 ms
+16:35:02   web_throughput @50: 140.340 requests/s
+16:35:02   web_mean_latency @50: 356.271 ms
+16:35:02   web_p95_latency @50: 517.000 ms
+16:35:34   web_throughput @100: 169.080 requests/s
+16:35:34   web_mean_latency @100: 591.446 ms
+16:35:34   web_p95_latency @100: 1027.000 ms
+16:35:39 VirtualBox trial 3: VALID
+16:35:59 === round 3: DockerDesktop, trial 3 ===
+16:36:08 DockerDesktop start 3: success, 0.617 s
+16:36:08   startup_time: 0.617 s
+16:36:34   idle_memory_host_delta: 70.941 MiB
+16:36:35   disk_image_plus_rw: 140.002 MiB
+16:36:45   clock drift during sysbench: +0.018%
+16:36:45   cpu_throughput: 1188.390 events/s
+16:36:49   web_throughput @10: 4496.050 requests/s
+16:36:49   web_mean_latency @10: 2.224 ms
+16:36:49   web_p95_latency @10: 3.000 ms
+16:36:53   web_throughput @50: 4550.240 requests/s
+16:36:53   web_mean_latency @50: 10.988 ms
+16:36:53   web_p95_latency @50: 13.000 ms
+16:36:56   web_throughput @100: 4555.610 requests/s
+16:36:56   web_mean_latency @100: 21.951 ms
+16:36:56   web_p95_latency @100: 24.000 ms
+16:36:58 DockerDesktop trial 3: VALID
+16:37:18 === round 4: DockerDesktop, trial 4 ===
+16:37:27 DockerDesktop start 4: success, 0.282 s
+16:37:27   startup_time: 0.282 s
+16:37:52   idle_memory_host_delta: 55.543 MiB
+16:37:53   disk_image_plus_rw: 140.002 MiB
+16:38:03   clock drift during sysbench: +0.001%
+16:38:03   cpu_throughput: 1203.330 events/s
+16:38:07   web_throughput @10: 4574.040 requests/s
+16:38:07   web_mean_latency @10: 2.186 ms
+16:38:07   web_p95_latency @10: 4.000 ms
+16:38:11   web_throughput @50: 4561.810 requests/s
+16:38:11   web_mean_latency @50: 10.961 ms
+16:38:11   web_p95_latency @50: 13.000 ms
+16:38:15   web_throughput @100: 4529.560 requests/s
+16:38:15   web_mean_latency @100: 22.077 ms
+16:38:15   web_p95_latency @100: 24.000 ms
+16:38:16 DockerDesktop trial 4: VALID
+16:38:36 === round 4: VirtualBox, trial 4 ===
+16:41:45 VirtualBox start 8: FAILURE, no correct page in 180 s
+16:42:02 VirtualBox stopped cleanly after: no correct page in 180 s
+16:45:30 VirtualBox start 9: FAILURE, no correct page in 180 s
+16:45:49 VirtualBox stopped cleanly after: no correct page in 180 s
+16:49:18 VirtualBox start 10: FAILURE, no correct page in 180 s
+16:49:47 VirtualBox stopped cleanly after: no correct page in 180 s
+16:50:37 VirtualBox start 11: success, 21.903 s
+16:50:37   startup_time: 21.903 s
+16:51:04   idle_memory_host_delta: 732.391 MiB
+16:51:04   disk_vdi_file_length: 4714.000 MiB
+16:51:15   clock drift during sysbench: -0.068%
+16:51:15   cpu_throughput: 653.550 events/s
+16:51:19   web_throughput @10: 3732.810 requests/s
+16:51:19   web_mean_latency @10: 2.679 ms
+16:51:19   web_p95_latency @10: 4.000 ms
+16:51:55   web_throughput @50: 146.700 requests/s
+16:51:55   web_mean_latency @50: 340.821 ms
+16:51:55   web_p95_latency @50: 516.000 ms
+16:52:30   web_throughput @100: 153.860 requests/s
+16:52:30   web_mean_latency @100: 649.961 ms
+16:52:30   web_p95_latency @100: 1026.000 ms
+16:52:36 VirtualBox trial 4: VALID
+16:52:56 === round 5: VirtualBox, trial 5 ===
+16:53:25 VirtualBox start 12: success, 20.649 s
+16:53:25   startup_time: 20.649 s
+16:53:51   idle_memory_host_delta: 793.445 MiB
+16:53:52   disk_vdi_file_length: 4731.000 MiB
+16:54:03   clock drift during sysbench: -0.022%
+16:54:03   cpu_throughput: 682.210 events/s
+16:54:06   web_throughput @10: 3935.670 requests/s
+16:54:06   web_mean_latency @10: 2.541 ms
+16:54:06   web_p95_latency @10: 4.000 ms
+16:54:44   web_throughput @50: 143.000 requests/s
+16:54:44   web_mean_latency @50: 349.639 ms
+16:54:44   web_p95_latency @50: 513.000 ms
+16:55:22   web_throughput @100: 141.220 requests/s
+16:55:22   web_mean_latency @100: 708.129 ms
+16:55:22   web_p95_latency @100: 1021.000 ms
+16:55:27 VirtualBox trial 5: VALID
+16:55:47 === round 5: DockerDesktop, trial 5 ===
+16:55:56 DockerDesktop start 5: success, 0.644 s
+16:55:56   startup_time: 0.644 s
+16:56:21   idle_memory_host_delta: 63.480 MiB
+16:56:23   disk_image_plus_rw: 140.002 MiB
+16:56:33   clock drift during sysbench: +0.058%
+16:56:33   cpu_throughput: 1103.660 events/s
+16:56:37   web_throughput @10: 4482.140 requests/s
+16:56:37   web_mean_latency @10: 2.231 ms
+16:56:37   web_p95_latency @10: 4.000 ms
+16:56:40   web_throughput @50: 4475.880 requests/s
+16:56:40   web_mean_latency @50: 11.171 ms
+16:56:41   web_p95_latency @50: 14.000 ms
+16:56:44   web_throughput @100: 4566.860 requests/s
+16:56:44   web_mean_latency @100: 21.897 ms
+16:56:44   web_p95_latency @100: 24.000 ms
+16:56:46 DockerDesktop trial 5: VALID
+16:57:06 FINISHED
+16:57:06 minutes: 48.0
+windows-20261231-160907 summary
+VirtualBox: starts=12 failed=7 failure_rate=58.3% valid_trials=5 invalid_trials=0
+DockerDesktop: starts=5 failed=0 failure_rate=0.0% valid_trials=5 invalid_trials=0
+cpu_throughput DockerDesktop: n=5 missing=0 mean=1159.7720 sd=40.4158
+cpu_throughput VirtualBox: n=5 missing=0 mean=890.4900 sd=325.7138
+disk_image_plus_rw DockerDesktop: n=5 missing=0 mean=140.0020 sd=0.0000
+disk_vdi_file_length VirtualBox: n=5 missing=0 mean=4698.0000 sd=24.9900
+idle_memory_host_delta DockerDesktop: n=5 missing=0 mean=35.6273 sd=39.6477
+idle_memory_host_delta VirtualBox: n=5 missing=0 mean=764.6406 sd=66.6020
+startup_time DockerDesktop: n=5 missing=0 mean=0.4401 sd=0.1757
+startup_time VirtualBox: n=5 missing=0 mean=21.0436 sd=0.5768
+web_mean_latency @10 DockerDesktop: n=5 missing=0 mean=2.2176 sd=0.0197
+web_mean_latency @10 VirtualBox: n=5 missing=0 mean=2.6438 sd=0.0618
+web_mean_latency @50 DockerDesktop: n=5 missing=0 mean=11.0206 sd=0.0859
+web_mean_latency @50 VirtualBox: n=5 missing=0 mean=351.9564 sd=12.8891
+web_mean_latency @100 DockerDesktop: n=5 missing=0 mean=22.0676 sd=0.1606
+web_mean_latency @100 VirtualBox: n=5 missing=0 mean=660.7432 sd=43.9995
+web_p95_latency @10 DockerDesktop: n=5 missing=0 mean=3.8000 sd=0.4472
+web_p95_latency @10 VirtualBox: n=5 missing=0 mean=4.0000 sd=0.0000
+web_p95_latency @50 DockerDesktop: n=5 missing=0 mean=13.2000 sd=0.4472
+web_p95_latency @50 VirtualBox: n=5 missing=0 mean=516.2000 sd=1.9235
+web_p95_latency @100 DockerDesktop: n=5 missing=0 mean=24.0000 sd=0.0000
+web_p95_latency @100 VirtualBox: n=5 missing=0 mean=1025.8000 sd=2.7749
+web_throughput @10 DockerDesktop: n=5 missing=0 mean=4509.5240 sd=40.1403
+web_throughput @10 VirtualBox: n=5 missing=0 mean=3783.8520 sd=90.6475
+web_throughput @50 DockerDesktop: n=5 missing=0 mean=4537.1700 sd=35.0483
+web_throughput @50 VirtualBox: n=5 missing=0 mean=142.2100 sd=5.0967
+web_throughput @100 DockerDesktop: n=5 missing=0 mean=4531.7360 sd=32.8809
+web_throughput @100 VirtualBox: n=5 missing=0 mean=151.9120 sd=10.6125
+output: D:\vm-vs-docker-windows\results\windows\windows-20261231-160907
+16:57:06 [auto] Exit code 0 (0 finished, 1 stopped or error, 3 start limit, 4 refused because an app is open). No rerun.
+
+16:57:07 [auto] Screenshot: True 1033x871 D:\vm-vs-docker-windows\screenshots\windows\07a-official-run-window-20261231-160234.png
+16:57:07 [auto] Done. This window stays open.

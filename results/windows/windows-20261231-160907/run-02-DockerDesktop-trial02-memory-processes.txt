@@ -1,0 +1,9 @@
+$ powershell -NoProfile -Command "Get-Process VBoxHeadless,VBoxSVC,vmmemWSL,vmmem -ErrorAction SilentlyContinue | Select-Object Id,ProcessName,WorkingSet64,PrivateMemorySize64 | ConvertTo-Json"
+{
+    "Id":  23912,
+    "ProcessName":  "vmmemWSL",
+    "WorkingSet64":  383250432,
+    "PrivateMemorySize64":  1923067904
+}
+
+exit=1

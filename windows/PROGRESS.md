@@ -504,3 +504,74 @@ The user approved starting the official run without anyone at the PC. `windows/s
 - Tested before: a dry run through a scheduled task that was removed while running, and the closing step on two harmless programs.
 
 The outcome is not known at the time of this entry.
+
+### windows-20261231-160907: OFFICIAL, finished
+
+Started automatically at 16:09:07 and finished at 16:57:06 (48.0 minutes, exit code 0). No raw file was changed afterwards: all 167 files had the same SHA-256 before and after the work below.
+
+## Phase 7: validation (31 December 2026)
+
+Status: **PASSED, waiting for the user's approval.** `windows/scripts/validate_run.py` has its own parser and recalculates every value from the raw logs.
+
+| Check | Result |
+|---|---|
+| Core values | 130 of 130, none missing; all match the raw logs (largest difference 5.0e-07, rounding) |
+| Measured `ab` logs | 30 of 30: 5000 complete, 0 failed, 0 non-2xx, length 3480 |
+| Warm-up logs | 10 of 10 clean |
+| Trials | 10 valid, 0 invalid, order as planned |
+| Clock drift during sysbench | worst 0.0685%, limit 1% |
+| Starts | VM 12, of which **7 failed (58.3%)**; Docker 5, none failed |
+
+Mean and sample SD, n = 5:
+
+| Metric | VM | Docker |
+|---|---|---|
+| Startup, s (successful starts only) | 21.044 (0.577) | 0.440 (0.176) |
+| Windows free-memory change, MiB | 764.6 (66.6) | 35.6 (39.6) |
+| Disk, MiB (different methods) | 4698.0 (25.0) | 140.0 (0.0) |
+| Sysbench, events/s | 890.49 (325.71) | 1159.77 (40.42) |
+| Web at 10 / 50 / 100, req/s | 3783.85 / 142.21 / 151.91 | 4509.52 / 4537.17 / 4531.74 |
+| Mean latency at 10 / 50 / 100, ms | 2.644 / 351.956 / 660.743 | 2.218 / 11.021 / 22.068 |
+| p95 latency at 10 / 50 / 100, ms | 4.0 / 516.2 / 1025.8 | 3.8 / 13.2 / 24.0 |
+
+- **13 stalled runs are flagged and kept,** all in the VM: sysbench in rounds 2, 4 and 5 (uneven threads) and all ten web runs at 50 and 100 (p95 of 500 ms or more). The flag limits were chosen after the run and only label data.
+- **VM sysbench has two groups:** 1243.50 and 1249.62 events/s without a stall, 623.57 to 682.21 with one. The mean of 890.49 describes neither. Without a stall the VM was slightly faster than the container.
+- All 7 failed starts stopped at `Loading essential drivers`. Five ended with a clean shutdown and two were forced off by the fixed rule (`forced-off.csv` in the run folder).
+- In VM trials 1 and 5 the guest's wall clock lost about half of the sysbench time against Windows (-51.7% and -49.6%). The uptime clock, which the fixed rule uses, was fine. The cause was not tested.
+- One Docker memory value is negative (-20.35 MiB) and the Docker SD is larger than its mean, so this metric cannot show the container's memory reliably.
+
+Windows during the run (`windows-activity.txt`):
+
+- Chrome, Claude, VS Code, Edge, Notion and Slack were open at 16:03 and were closed before the start. **The script only checks these apps.** WhatsApp, Copilot, WPS Office helpers, NeatDM and Phone Link stayed open in the background, so "open apps: none" in the log is not the whole picture.
+- No Windows Update event, no Defender update or scan event, no restart. Defender wrote one health report at 16:44:16 and real-time protection was on.
+- Small background tasks ran, among them a shadow copy during Docker round 4, a Store update scan at 16:44 and a WPS update task during VM start 10.
+
+Evidence: `windows/metadata/official-validation-20261231-160907/`.
+
+## Phase 8: security inspection (31 December 2026, 17:31)
+
+Status: **done, waiting for the user's approval.** Read-only, after the official run (`windows/scripts/security_inspect.py`). One container start and one VM start (page after 21.0 s), both diagnostic and stopped cleanly. No hang, no forced power-off. VM settings still equal the baseline.
+
+| Item | VM | Container |
+|---|---|---|
+| Kernel | own kernel, 6.8.0-163-generic | shared WSL 2 kernel, 6.18.58.1 |
+| Capabilities of process 1 | all (systemd, inside the VM) | the reduced set `a80425fb`, not privileged |
+| Seccomp of process 1 | off | on, Docker's built-in profile |
+| AppArmor | on in the VM | off in the WSL 2 kernel |
+| User namespace | - | no remapping; the Nginx master runs as root, the workers as `www-data` |
+| Reachable from Windows | 127.0.0.1:8081 and 127.0.0.1:2222 | 127.0.0.1:8080 |
+| Sharing with Windows | no shared folders, clipboard, drag-and-drop or USB | no mounts |
+
+- Not available: the SSH password setting (the file needs sudo; password login was disabled at installation) and the LSM list in the container.
+- This is configuration, not proof that one is safer. No attack was tried.
+
+Evidence: `windows/metadata/security-20261231/security-config.txt`.
+
+### Screenshots, backup and package
+
+- Screenshots 06 and 07 come from the official run only. All images were opened and checked.
+- Backup: `D:\results-backup\windows-20261231-160907`, 167 files, all hashes equal to the original.
+- `D:\send-to-claude.zip` holds the official folder, `security-config.txt`, this file, `VIRTUALBOX_FINDING.md` and `screenshots/windows/`.
+- VM and container are off.
+
+**Still open:** the teacher has not been told about the Ubuntu image; VM automatic updates are still off (`vm-updates.sh on` when no more VM work is needed); the Linux `raw_results.csv` is needed for Phase 9.

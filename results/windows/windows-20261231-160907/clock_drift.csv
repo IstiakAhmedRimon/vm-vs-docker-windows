@@ -1,0 +1,11 @@
+trial,environment,windows_s,guest_s,drift_pct,drift_wall_clock_pct,error_bound_ms,sysbench_total_s,command_windows_s
+run-01-VirtualBox-trial01,VirtualBox,10.2839,10.2800,-0.0376,-51.7224,15.9,10.0028,10.2425
+run-01-DockerDesktop-trial01,DockerDesktop,10.1368,10.1400,0.0312,-0.0007,12.1,10.0009,10.1292
+run-02-DockerDesktop-trial02,DockerDesktop,10.1087,10.1100,0.0132,-0.0000,11.8,10.0018,10.0935
+run-02-VirtualBox-trial02,VirtualBox,10.4673,10.4700,0.0261,0.0005,15.8,10.0027,10.4197
+run-03-VirtualBox-trial03,VirtualBox,10.2841,10.2900,0.0576,-0.0026,15.7,10.001,10.2331
+run-03-DockerDesktop-trial03,DockerDesktop,10.1582,10.1600,0.0181,-0.0035,12.3,10.0013,10.1428
+run-04-DockerDesktop-trial04,DockerDesktop,10.0999,10.1000,0.0007,-0.0005,11.9,10.0012,10.0895
+run-04-VirtualBox-trial04,VirtualBox,10.2570,10.2500,-0.0685,0.0031,15.7,10.0011,10.2320
+run-05-VirtualBox-trial05,VirtualBox,10.3023,10.3000,-0.0220,-49.6341,16.1,10.0014,10.2596
+run-05-DockerDesktop-trial05,DockerDesktop,10.1541,10.1600,0.0580,-0.0009,11.9,10.0019,10.1421

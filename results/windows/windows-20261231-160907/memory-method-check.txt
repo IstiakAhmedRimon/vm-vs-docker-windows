@@ -1,0 +1,2 @@
+Win32_OperatingSystem.FreePhysicalMemory=10347.3 MiB
+GlobalMemoryStatusEx available=10373.6 MiB

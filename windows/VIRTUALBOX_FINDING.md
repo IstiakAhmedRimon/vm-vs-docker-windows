@@ -1,6 +1,6 @@
 # Finding: VirtualBox beside WSL 2 is unstable on this PC
 
-Status on 31 December 2026. The numbers here are diagnostics or pilot values, not official results.
+Status on 31 December 2026. The numbers here are diagnostics or pilot values, except in the section "Official run".
 
 ## Summary
 
@@ -75,6 +75,23 @@ Diagnostic counts only. They are not in the table above and are **separate from 
 - The last six rows are after the update to build 26300.10253: 8 boots, 4 good, 4 hung. Before it, the baseline had 15 boots, 10 good, 5 hung. The counts are too small to say that the update changed anything.
 - The hung boots at 14:53 and 15:09 stood at `Loading essential drivers` (problem 1). No screenshot was taken at 15:27.
 - One VM start of the 13:41 run was interrupted by Ctrl+C and is not counted.
+
+One more diagnostic start for the security inspection at 17:31, after the official run, was good. It is not in the table.
+
+## Official run (`windows-20261231-160907`)
+
+| | VM | Docker |
+|---|---|---|
+| Starts | 12 | 5 |
+| Failed | 7 (58.3%) | 0 |
+| Forced off | 2 | 0 |
+| Stalled sysbench runs | 3 of 5 | 0 of 5 |
+| Stalled web runs at 50 and 100 | 10 of 10 | 0 of 10 |
+
+- All 7 failed starts stopped at `Loading essential drivers` (problem 1). They came in two groups: starts 3 to 6 and starts 8 to 10. Problem 2 did not appear.
+- Sysbench without a stall gave 1243.50 and 1249.62 events/s, with a stall 623.57 to 682.21.
+- At 50 and 100 clients the median request took 509 to 522 ms. At 10 clients it took 2 to 3 ms.
+- No request failed and all 5 VM trials are valid by the fixed rules.
 
 ## Decision
 

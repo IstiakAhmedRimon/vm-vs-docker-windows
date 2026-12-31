@@ -1,0 +1,2 @@
+image_bytes=146733105
+writable_layer_bytes=69632

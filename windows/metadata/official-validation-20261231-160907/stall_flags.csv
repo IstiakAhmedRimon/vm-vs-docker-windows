@@ -1,0 +1,14 @@
+test,environment,run,concurrency,reason
+cpu,VirtualBox,2,,per-thread events 3119 +/- 2602
+cpu,VirtualBox,4,,per-thread events 3268 +/- 2974
+cpu,VirtualBox,5,,per-thread events 3412 +/- 2827
+web,VirtualBox,1,50,"p50 511 ms, p95 518 ms"
+web,VirtualBox,1,100,"p50 522 ms, p95 1028 ms"
+web,VirtualBox,2,50,"p50 509 ms, p95 517 ms"
+web,VirtualBox,2,100,"p50 522 ms, p95 1027 ms"
+web,VirtualBox,3,50,"p50 510 ms, p95 517 ms"
+web,VirtualBox,3,100,"p50 521 ms, p95 1027 ms"
+web,VirtualBox,4,50,"p50 510 ms, p95 516 ms"
+web,VirtualBox,4,100,"p50 521 ms, p95 1026 ms"
+web,VirtualBox,5,50,"p50 509 ms, p95 513 ms"
+web,VirtualBox,5,100,"p50 518 ms, p95 1021 ms"

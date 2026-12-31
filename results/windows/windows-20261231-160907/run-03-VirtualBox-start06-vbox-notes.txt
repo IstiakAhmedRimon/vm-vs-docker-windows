@@ -1,0 +1,4 @@
+00:00:00.883289 HM: HMR3Init: Attempting fall back to NEM: VT-x is not available
+00:00:01.004483 NEM: Created partition 0000026078e58de0. APIC emulation mode: VirtualBox
+00:00:01.057943 EMR3Init: fIemExecutesAll=false fGuruOnTripleFault=true
+00:00:01.634830 VMEmt: Halt method global1 (5)

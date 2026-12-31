@@ -1,0 +1,1656 @@
+00:00:00.469208 VirtualBox VM 7.2.24 r175303 win.amd64 (Dec 14 2026 20:32:28) release log
+00:00:00.469209 Log opened 2026-12-31T10:17:43.165867700Z
+00:00:00.469210 Build Type: release
+00:00:00.469212 OS Product: Windows 11
+00:00:00.469390 OS Release: 10.0.26300.10253
+00:00:00.469391 OS Service Pack: 
+00:00:00.540837 DMI Product Name: Z490M
+00:00:00.543594 DMI Product Version: -CF
+00:00:00.543599 Firmware type: UEFI
+00:00:00.543869 Secure Boot: Enabled
+00:00:00.543876 Host RAM: 16294MB (15.9GB) total, 10212MB (9.9GB) available
+00:00:00.543878 Executable: C:\Program Files\Oracle\VirtualBox\VBoxHeadless.exe
+00:00:00.543878 Process ID: 21432
+00:00:00.543879 Package type: WINDOWS_64BITS_GENERIC
+00:00:00.543879 Windows Features:
+00:00:00.543879   Core Isolation (Memory Integrity): ENABLED
+00:00:00.544664 Installed Extension Packs:
+00:00:00.544676   None installed!
+00:00:00.545095 Console: Machine state changed to 'Starting'
+00:00:00.607300 SUP: seg #0: R   0x00000000 LB 0x00001000
+00:00:00.607313 SUP: seg #1: R X 0x00001000 LB 0x0022c000
+00:00:00.607317 SUP: seg #2: R   0x0022d000 LB 0x00054000
+00:00:00.607320 SUP: seg #3: RW  0x00281000 LB 0x00013000
+00:00:00.607323 SUP: seg #4: R   0x00294000 LB 0x00015000
+00:00:00.607326 SUP: seg #5: RW  0x002a9000 LB 0x00004000
+00:00:00.607329 SUP: seg #6: R   0x002ad000 LB 0x00007000
+00:00:00.607332 SUP: seg #7: R X 0x002b4000 LB 0x00002000
+00:00:00.607334 SUP: seg #8: R   0x002b6000 LB 0x00007000
+00:00:00.609337 SUP: Loaded VMMR0.r0 (C:\Program Files\Oracle\VirtualBox/VMMR0.r0) at 0xXXXXXXXXXXXXXXXX - ModuleInit at XXXXXXXXXXXXXXXX and ModuleTerm at XXXXXXXXXXXXXXXX using the native ring-0 loader
+00:00:00.609352 SUP: VMMR0EntryEx located at XXXXXXXXXXXXXXXX and VMMR0EntryFast at XXXXXXXXXXXXXXXX
+00:00:00.609355 SUP: windbg> .reload /f C:\Program Files\Oracle\VirtualBox/VMMR0.r0=0xXXXXXXXXXXXXXXXX
+00:00:00.612824 Guest architecture: x86
+00:00:00.612861 Guest OS type: 'Ubuntu_64'
+00:00:00.613425 fHMForced=true - No raw-mode support in this build!
+00:00:00.613435 Using execution engine 1
+00:00:00.616174 File system of 'C:\Users\<USER>\VirtualBox VMs\benchmark-vbox\Snapshots' (snapshots) is ntfs
+00:00:00.616182 File system of 'C:\Users\<USER>\VirtualBox VMs\benchmark-vbox\benchmark-vbox.vdi' is ntfs
+00:00:00.764171 Shared Clipboard: Initialized OLE
+00:00:00.764209 Shared Clipboard: Service loaded
+00:00:00.764215 Shared Clipboard: Mode: Off
+00:00:00.764257 Shared Clipboard: Service running in headless mode
+00:00:00.774443 Drag and drop service loaded
+00:00:00.774450 Drag and drop mode: Off
+00:00:00.884232 ************************* CFGM dump *************************
+00:00:00.884237 [/] (level 0)
+00:00:00.884239   CpuExecutionCap   <integer> = 0x0000000000000064 (100)
+00:00:00.884240   EnablePAE         <integer> = 0x0000000000000001 (1)
+00:00:00.884241   HMEnabled         <integer> = 0x0000000000000001 (1)
+00:00:00.884241   MemBalloonSize    <integer> = 0x0000000000000000 (0, 0 B)
+00:00:00.884245   Name              <string>  = "benchmark-vbox" (cb=15)
+00:00:00.884246   NumCPUs           <integer> = 0x0000000000000002 (2)
+00:00:00.884246   PageFusionAllowed <integer> = 0x0000000000000000 (0)
+00:00:00.884247   RamHoleSize       <integer> = 0x0000000020000000 (536 870 912, 512.0 MiB)
+00:00:00.884248   RamSize           <integer> = 0x0000000080000000 (2 147 483 648, 2.0 GiB)
+00:00:00.884249   TimerMillies      <integer> = 0x000000000000000a (10)
+00:00:00.884250   UUID              <bytes>   = "72 f3 6e 48 4c c3 89 4b af 83 f2 07 f3 60 f2 0f" (cb=16)
+00:00:00.884251 
+00:00:00.884252 [/CPUM/] (level 1)
+00:00:00.884252   Enable64bit        <integer> = 0x0000000000000001 (1)
+00:00:00.884253   GuestCpuName       <string>  = "host" (cb=5)
+00:00:00.884253   NestedHWVirt       <integer> = 0x0000000000000000 (0)
+00:00:00.884253   PortableCpuIdLevel <integer> = 0x0000000000000000 (0)
+00:00:00.884254   SpecCtrl           <integer> = 0x0000000000000000 (0)
+00:00:00.884254 
+00:00:00.884254 [/CPUM/IsaExts/] (level 2)
+00:00:00.884255 
+00:00:00.884255 [/DBGC/] (level 1)
+00:00:00.884256   GlobalInitScript <string>  = "C:\Users\<USER>\.VirtualBox/dbgc-init" (cb=37)
+00:00:00.884256   HistoryFile      <string>  = "C:\Users\<USER>\.VirtualBox/dbgc-history" (cb=40)
+00:00:00.884257   LocalInitScript  <string>  = "C:\Users\<USER>\VirtualBox VMs\benchmark-vbox/dbgc-init" (cb=55)
+00:00:00.884257 
+00:00:00.884257 [/DBGF/] (level 1)
+00:00:00.884258   Path <string>  = "C:\Users\<USER>\VirtualBox VMs\benchmark-vbox/debug/;C:\Users\<USER>\VirtualBox VMs\benchmark-vbox/;cache*C:\Users\<USER>\VirtualBox VMs\benchmark-vbox/dbgcache/;C:\Users\<USER>\" (cb=175)
+00:00:00.884258 
+00:00:00.884259 [/Devices/] (level 1)
+00:00:00.884259 
+00:00:00.884259 [/Devices/3c501/] (level 2)
+00:00:00.884260 
+00:00:00.884260 [/Devices/8237A/] (level 2)
+00:00:00.884261 
+00:00:00.884261 [/Devices/8237A/0/] (level 3)
+00:00:00.884261   Trusted <integer> = 0x0000000000000001 (1)
+00:00:00.884262 
+00:00:00.884262 [/Devices/GIMDev/] (level 2)
+00:00:00.884262 
+00:00:00.884263 [/Devices/GIMDev/0/] (level 3)
+00:00:00.884263   Trusted <integer> = 0x0000000000000001 (1)
+00:00:00.884264 
+00:00:00.884264 [/Devices/VMMDev/] (level 2)
+00:00:00.884264 
+00:00:00.884264 [/Devices/VMMDev/0/] (level 3)
+00:00:00.884265   PCIBusNo      <integer> = 0x0000000000000000 (0)
+00:00:00.884265   PCIDeviceNo   <integer> = 0x0000000000000004 (4)
+00:00:00.884266   PCIFunctionNo <integer> = 0x0000000000000000 (0)
+00:00:00.884266   Trusted       <integer> = 0x0000000000000001 (1)
+00:00:00.884266 
+00:00:00.884267 [/Devices/VMMDev/0/Config/] (level 4)
+00:00:00.884267   GuestCoreDumpDir <string>  = "C:\Users\<USER>\VirtualBox VMs\benchmark-vbox\Snapshots" (cb=55)
+00:00:00.884268 
+00:00:00.884268 [/Devices/VMMDev/0/LUN#0/] (level 4)
+00:00:00.884268   Driver <string>  = "HGCM" (cb=5)
+00:00:00.884269 
+00:00:00.884269 [/Devices/VMMDev/0/LUN#0/Config/] (level 5)
+00:00:00.884270 
+00:00:00.884270 [/Devices/VMMDev/0/LUN#999/] (level 4)
+00:00:00.884270   Driver <string>  = "MainStatus" (cb=11)
+00:00:00.884271 
+00:00:00.884271 [/Devices/VMMDev/0/LUN#999/Config/] (level 5)
+00:00:00.884271   First                <integer> = 0x0000000000000000 (0)
+00:00:00.884272   HasMediumAttachments <integer> = 0x0000000000000000 (0)
+00:00:00.884272   Last                 <integer> = 0x0000000000000000 (0)
+00:00:00.884273   iLedSet              <integer> = 0x0000000000000003 (3)
+00:00:00.884273 
+00:00:00.884273 [/Devices/acpi/] (level 2)
+00:00:00.884274 
+00:00:00.884274 [/Devices/acpi/0/] (level 3)
+00:00:00.884275   PCIBusNo      <integer> = 0x0000000000000000 (0)
+00:00:00.884275   PCIDeviceNo   <integer> = 0x0000000000000007 (7)
+00:00:00.884276   PCIFunctionNo <integer> = 0x0000000000000000 (0)
+00:00:00.884276   Trusted       <integer> = 0x0000000000000001 (1)
+00:00:00.884276 
+00:00:00.884277 [/Devices/acpi/0/Config/] (level 4)
+00:00:00.884278   CpuHotPlug          <integer> = 0x0000000000000000 (0)
+00:00:00.884278   FdcEnabled          <integer> = 0x0000000000000000 (0)
+00:00:00.884279   HostBusPciAddress   <integer> = 0x0000000000000000 (0)
+00:00:00.884279   HpetEnabled         <integer> = 0x0000000000000000 (0)
+00:00:00.884280   IOAPIC              <integer> = 0x0000000000000001 (1)
+00:00:00.884280   IocPciAddress       <integer> = 0x0000000000010000 (65 536)
+00:00:00.884281   NumCPUs             <integer> = 0x0000000000000002 (2)
+00:00:00.884281   Parallel0IoPortBase <integer> = 0x0000000000000000 (0)
+00:00:00.884282   Parallel0Irq        <integer> = 0x0000000000000000 (0)
+00:00:00.884282   Parallel1IoPortBase <integer> = 0x0000000000000000 (0)
+00:00:00.884282   Parallel1Irq        <integer> = 0x0000000000000000 (0)
+00:00:00.884283   Serial0IoPortBase   <integer> = 0x0000000000000000 (0)
+00:00:00.884283   Serial0Irq          <integer> = 0x0000000000000000 (0)
+00:00:00.884284   Serial1IoPortBase   <integer> = 0x0000000000000000 (0)
+00:00:00.884284   Serial1Irq          <integer> = 0x0000000000000000 (0)
+00:00:00.884284   ShowCpu             <integer> = 0x0000000000000001 (1)
+00:00:00.884285   ShowRtc             <integer> = 0x0000000000000000 (0)
+00:00:00.884285   SmcEnabled          <integer> = 0x0000000000000000 (0)
+00:00:00.884286 
+00:00:00.884286 [/Devices/acpi/0/LUN#0/] (level 4)
+00:00:00.884286   Driver <string>  = "ACPIHost" (cb=9)
+00:00:00.884287 
+00:00:00.884287 [/Devices/acpi/0/LUN#0/Config/] (level 5)
+00:00:00.884287 
+00:00:00.884288 [/Devices/acpi/0/LUN#1/] (level 4)
+00:00:00.884288   Driver <string>  = "ACPICpu" (cb=8)
+00:00:00.884288 
+00:00:00.884289 [/Devices/acpi/0/LUN#1/Config/] (level 5)
+00:00:00.884289 
+00:00:00.884289 [/Devices/ahci/] (level 2)
+00:00:00.884290 
+00:00:00.884290 [/Devices/ahci/0/] (level 3)
+00:00:00.884291   PCIBusNo      <integer> = 0x0000000000000000 (0)
+00:00:00.884291   PCIDeviceNo   <integer> = 0x000000000000000d (13)
+00:00:00.884291   PCIFunctionNo <integer> = 0x0000000000000000 (0)
+00:00:00.884292   Trusted       <integer> = 0x0000000000000001 (1)
+00:00:00.884292 
+00:00:00.884292 [/Devices/ahci/0/Config/] (level 4)
+00:00:00.884293   Bootable  <integer> = 0x0000000000000001 (1)
+00:00:00.884293   PortCount <integer> = 0x0000000000000003 (3)
+00:00:00.884294 
+00:00:00.884294 [/Devices/ahci/0/Config/Port0/] (level 5)
+00:00:00.884295   Hotpluggable <integer> = 0x0000000000000000 (0)
+00:00:00.884295 
+00:00:00.884295 [/Devices/ahci/0/LUN#0/] (level 4)
+00:00:00.884296   Driver <string>  = "VD" (cb=3)
+00:00:00.884296 
+00:00:00.884296 [/Devices/ahci/0/LUN#0/Config/] (level 5)
+00:00:00.884297   BlockCache <integer> = 0x0000000000000001 (1)
+00:00:00.884298   Format     <string>  = "VDI" (cb=4)
+00:00:00.884298   Mountable  <integer> = 0x0000000000000000 (0)
+00:00:00.884299   Path       <string>  = "C:\Users\<USER>\VirtualBox VMs\benchmark-vbox\benchmark-vbox.vdi" (cb=64)
+00:00:00.884299   Type       <string>  = "HardDisk" (cb=9)
+00:00:00.884299   UseNewIo   <integer> = 0x0000000000000001 (1)
+00:00:00.884300 
+00:00:00.884300 [/Devices/ahci/0/LUN#0/Config/VDConfig/] (level 6)
+00:00:00.884301   AllocationBlockSize <string>  = "1048576" (cb=8)
+00:00:00.884301 
+00:00:00.884301 [/Devices/ahci/0/LUN#999/] (level 4)
+00:00:00.884302   Driver <string>  = "MainStatus" (cb=11)
+00:00:00.884302 
+00:00:00.884302 [/Devices/ahci/0/LUN#999/Config/] (level 5)
+00:00:00.884303   DeviceInstance       <string>  = "ahci/0" (cb=7)
+00:00:00.884303   First                <integer> = 0x0000000000000000 (0)
+00:00:00.884304   HasMediumAttachments <integer> = 0x0000000000000001 (1)
+00:00:00.884304   Last                 <integer> = 0x0000000000000002 (2)
+00:00:00.884305   iLedSet              <integer> = 0x0000000000000001 (1)
+00:00:00.884305 
+00:00:00.884305 [/Devices/apic/] (level 2)
+00:00:00.884306 
+00:00:00.884306 [/Devices/apic/0/] (level 3)
+00:00:00.884307   Trusted <integer> = 0x0000000000000001 (1)
+00:00:00.884307 
+00:00:00.884307 [/Devices/apic/0/Config/] (level 4)
+00:00:00.884308   IOAPIC  <integer> = 0x0000000000000001 (1)
+00:00:00.884309   Mode    <integer> = 0x0000000000000003 (3)
+00:00:00.884309   NumCPUs <integer> = 0x0000000000000002 (2)
+00:00:00.884309 
+00:00:00.884309 [/Devices/dp8390/] (level 2)
+00:00:00.884310 
+00:00:00.884310 [/Devices/e1000/] (level 2)
+00:00:00.884310 
+00:00:00.884311 [/Devices/e1000/0/] (level 3)
+00:00:00.884311   PCIBusNo      <integer> = 0x0000000000000000 (0)
+00:00:00.884312   PCIDeviceNo   <integer> = 0x0000000000000003 (3)
+00:00:00.884312   PCIFunctionNo <integer> = 0x0000000000000000 (0)
+00:00:00.884312   Trusted       <integer> = 0x0000000000000001 (1)
+00:00:00.884313 
+00:00:00.884313 [/Devices/e1000/0/Config/] (level 4)
+00:00:00.884313   AdapterType    <integer> = 0x0000000000000000 (0)
+00:00:00.884314   CableConnected <integer> = 0x0000000000000001 (1)
+00:00:00.884314   LineSpeed      <integer> = 0x0000000000000000 (0)
+00:00:00.884315   MAC            <bytes>   = "08 00 27 23 4f f4" (cb=6)
+00:00:00.884315 
+00:00:00.884316 [/Devices/e1000/0/LUN#0/] (level 4)
+00:00:00.884316   Driver <string>  = "NAT" (cb=4)
+00:00:00.884316 
+00:00:00.884317 [/Devices/e1000/0/LUN#0/Config/] (level 5)
+00:00:00.884317   AliasMode          <integer> = 0x0000000000000000 (0)
+00:00:00.884318   DNSProxy           <integer> = 0x0000000000000000 (0)
+00:00:00.884318   EnableTFTP         <integer> = 0x0000000000000000 (0)
+00:00:00.884319   ForwardBroadcast   <integer> = 0x0000000000000000 (0)
+00:00:00.884319   LocalhostReachable <integer> = 0x0000000000000001 (1)
+00:00:00.884319   Network            <string>  = "10.0.2.0/24" (cb=12)
+00:00:00.884320   PassDomain         <integer> = 0x0000000000000001 (1)
+00:00:00.884320   UseHostResolver    <integer> = 0x0000000000000000 (0)
+00:00:00.884321 
+00:00:00.884321 [/Devices/e1000/0/LUN#0/Config/PortForwarding/] (level 6)
+00:00:00.884322 
+00:00:00.884322 [/Devices/e1000/0/LUN#0/Config/PortForwarding/0/] (level 7)
+00:00:00.884323   BindIP    <string>  = "127.0.0.1" (cb=10)
+00:00:00.884323   GuestPort <integer> = 0x0000000000000016 (22)
+00:00:00.884323   HostPort  <integer> = 0x00000000000008ae (2 222)
+00:00:00.884324   Name      <string>  = "ssh" (cb=4)
+00:00:00.884324   Protocol  <string>  = "TCP" (cb=4)
+00:00:00.884325 
+00:00:00.884325 [/Devices/e1000/0/LUN#0/Config/PortForwarding/1/] (level 7)
+00:00:00.884326   BindIP    <string>  = "127.0.0.1" (cb=10)
+00:00:00.884326   GuestPort <integer> = 0x0000000000000050 (80)
+00:00:00.884326   HostPort  <integer> = 0x0000000000001f91 (8 081)
+00:00:00.884327   Name      <string>  = "web" (cb=4)
+00:00:00.884327   Protocol  <string>  = "TCP" (cb=4)
+00:00:00.884327 
+00:00:00.884328 [/Devices/e1000/0/LUN#999/] (level 4)
+00:00:00.884328   Driver <string>  = "MainStatus" (cb=11)
+00:00:00.884329 
+00:00:00.884329 [/Devices/e1000/0/LUN#999/Config/] (level 5)
+00:00:00.884329   First                <integer> = 0x0000000000000000 (0)
+00:00:00.884330   HasMediumAttachments <integer> = 0x0000000000000000 (0)
+00:00:00.884330   Last                 <integer> = 0x0000000000000000 (0)
+00:00:00.884331   iLedSet              <integer> = 0x0000000000000002 (2)
+00:00:00.884331 
+00:00:00.884331 [/Devices/i8254/] (level 2)
+00:00:00.884332 
+00:00:00.884332 [/Devices/i8254/0/] (level 3)
+00:00:00.884332 
+00:00:00.884333 [/Devices/i8254/0/Config/] (level 4)
+00:00:00.884333 
+00:00:00.884333 [/Devices/i8259/] (level 2)
+00:00:00.884334 
+00:00:00.884334 [/Devices/i8259/0/] (level 3)
+00:00:00.884334   Trusted <integer> = 0x0000000000000001 (1)
+00:00:00.884335 
+00:00:00.884335 [/Devices/i8259/0/Config/] (level 4)
+00:00:00.884335 
+00:00:00.884336 [/Devices/ioapic/] (level 2)
+00:00:00.884336 
+00:00:00.884336 [/Devices/ioapic/0/] (level 3)
+00:00:00.884337   Trusted <integer> = 0x0000000000000001 (1)
+00:00:00.884337 
+00:00:00.884337 [/Devices/ioapic/0/Config/] (level 4)
+00:00:00.884338   NumCPUs <integer> = 0x0000000000000002 (2)
+00:00:00.884338 
+00:00:00.884338 [/Devices/mc146818/] (level 2)
+00:00:00.884339 
+00:00:00.884339 [/Devices/mc146818/0/] (level 3)
+00:00:00.884339 
+00:00:00.884340 [/Devices/mc146818/0/Config/] (level 4)
+00:00:00.884340   UseUTC <integer> = 0x0000000000000001 (1)
+00:00:00.884341 
+00:00:00.884341 [/Devices/parallel/] (level 2)
+00:00:00.884341 
+00:00:00.884341 [/Devices/pcarch/] (level 2)
+00:00:00.884342 
+00:00:00.884342 [/Devices/pcarch/0/] (level 3)
+00:00:00.884342   Trusted <integer> = 0x0000000000000001 (1)
+00:00:00.884343 
+00:00:00.884343 [/Devices/pcarch/0/Config/] (level 4)
+00:00:00.884344 
+00:00:00.884344 [/Devices/pcbios/] (level 2)
+00:00:00.884344 
+00:00:00.884344 [/Devices/pcbios/0/] (level 3)
+00:00:00.884345   Trusted <integer> = 0x0000000000000001 (1)
+00:00:00.884345 
+00:00:00.884345 [/Devices/pcbios/0/Config/] (level 4)
+00:00:00.884346   APIC               <integer> = 0x0000000000000001 (1)
+00:00:00.884347   BootDevice0        <string>  = "IDE" (cb=4)
+00:00:00.884347   BootDevice1        <string>  = "DVD" (cb=4)
+00:00:00.884348   BootDevice2        <string>  = "NONE" (cb=5)
+00:00:00.884348   BootDevice3        <string>  = "NONE" (cb=5)
+00:00:00.884348   DmiSystemSerial    <string>  = "VirtualBox-<DmiSystemUuid>" (cb=27)
+00:00:00.884349   FloppyDevice       <string>  = "i82078" (cb=7)
+00:00:00.884349   HardDiskDevice     <string>  = "piix3ide" (cb=9)
+00:00:00.884349   IOAPIC             <integer> = 0x0000000000000001 (1)
+00:00:00.884350   McfgBase           <integer> = 0x0000000000000000 (0)
+00:00:00.884350   McfgLength         <integer> = 0x0000000000000000 (0)
+00:00:00.884351   NumCPUs            <integer> = 0x0000000000000002 (2)
+00:00:00.884351   PXEDebug           <integer> = 0x0000000000000000 (0)
+00:00:00.884352   SataHardDiskDevice <string>  = "ahci" (cb=5)
+00:00:00.884352   SataLUN1           <integer> = 0x0000000000000000 (0)
+00:00:00.884352   UUID               <bytes>   = "72 f3 6e 48 4c c3 89 4b af 83 f2 07 f3 60 f2 0f" (cb=16)
+00:00:00.884354   UuidLe             <integer> = 0x0000000000000001 (1)
+00:00:00.884354 
+00:00:00.884354 [/Devices/pcbios/0/Config/NetBoot/] (level 5)
+00:00:00.884355 
+00:00:00.884355 [/Devices/pcbios/0/Config/NetBoot/0/] (level 6)
+00:00:00.884356   NIC           <integer> = 0x0000000000000000 (0)
+00:00:00.884356   PCIBusNo      <integer> = 0x0000000000000000 (0)
+00:00:00.884357   PCIDeviceNo   <integer> = 0x0000000000000003 (3)
+00:00:00.884357   PCIFunctionNo <integer> = 0x0000000000000000 (0)
+00:00:00.884357 
+00:00:00.884358 [/Devices/pci/] (level 2)
+00:00:00.884358 
+00:00:00.884358 [/Devices/pci/0/] (level 3)
+00:00:00.884359   Trusted <integer> = 0x0000000000000001 (1)
+00:00:00.884359 
+00:00:00.884359 [/Devices/pci/0/Config/] (level 4)
+00:00:00.884360   IOAPIC <integer> = 0x0000000000000001 (1)
+00:00:00.884360 
+00:00:00.884360 [/Devices/pcibridge/] (level 2)
+00:00:00.884361 
+00:00:00.884361 [/Devices/pckbd/] (level 2)
+00:00:00.884361 
+00:00:00.884362 [/Devices/pckbd/0/] (level 3)
+00:00:00.884362   Trusted <integer> = 0x0000000000000001 (1)
+00:00:00.884362 
+00:00:00.884363 [/Devices/pckbd/0/Config/] (level 4)
+00:00:00.884363 
+00:00:00.884363 [/Devices/pckbd/0/LUN#0/] (level 4)
+00:00:00.884364   Driver <string>  = "KeyboardQueue" (cb=14)
+00:00:00.884364 
+00:00:00.884364 [/Devices/pckbd/0/LUN#0/AttachedDriver/] (level 5)
+00:00:00.884365   Driver <string>  = "MainKeyboard" (cb=13)
+00:00:00.884365 
+00:00:00.884365 [/Devices/pckbd/0/LUN#0/Config/] (level 5)
+00:00:00.884366   QueueSize <integer> = 0x0000000000000040 (64, 64 B)
+00:00:00.884367 
+00:00:00.884367 [/Devices/pckbd/0/LUN#1/] (level 4)
+00:00:00.884367   Driver <string>  = "MouseQueue" (cb=11)
+00:00:00.884368 
+00:00:00.884368 [/Devices/pckbd/0/LUN#1/AttachedDriver/] (level 5)
+00:00:00.884369   Driver <string>  = "MainMouse" (cb=10)
+00:00:00.884369 
+00:00:00.884369 [/Devices/pckbd/0/LUN#1/Config/] (level 5)
+00:00:00.884370   QueueSize <integer> = 0x0000000000000080 (128, 128 B)
+00:00:00.884370 
+00:00:00.884370 [/Devices/pcnet/] (level 2)
+00:00:00.884371 
+00:00:00.884371 [/Devices/serial/] (level 2)
+00:00:00.884371 
+00:00:00.884371 [/Devices/vga/] (level 2)
+00:00:00.884372 
+00:00:00.884372 [/Devices/vga/0/] (level 3)
+00:00:00.884373   PCIBusNo      <integer> = 0x0000000000000000 (0)
+00:00:00.884373   PCIDeviceNo   <integer> = 0x0000000000000002 (2)
+00:00:00.884373   PCIFunctionNo <integer> = 0x0000000000000000 (0)
+00:00:00.884374   Trusted       <integer> = 0x0000000000000001 (1)
+00:00:00.884374 
+00:00:00.884374 [/Devices/vga/0/Config/] (level 4)
+00:00:00.884375   3DEnabled             <integer> = 0x0000000000000000 (0)
+00:00:00.884376   CustomVideoModes      <integer> = 0x0000000000000000 (0)
+00:00:00.884376   FadeIn                <integer> = 0x0000000000000001 (1)
+00:00:00.884377   FadeOut               <integer> = 0x0000000000000001 (1)
+00:00:00.884377   HeightReduction       <integer> = 0x0000000000000000 (0)
+00:00:00.884377   LogoFile              <string>  = "" (cb=1)
+00:00:00.884378   LogoTime              <integer> = 0x0000000000000000 (0)
+00:00:00.884378   MonitorCount          <integer> = 0x0000000000000001 (1)
+00:00:00.884379   ShowBootMenu          <integer> = 0x0000000000000002 (2)
+00:00:00.884379   VMSVGA3dEnabled       <integer> = 0x0000000000000000 (0)
+00:00:00.884380   VMSVGAEnabled         <integer> = 0x0000000000000001 (1)
+00:00:00.884380   VMSVGAPciBarLayout    <integer> = 0x0000000000000001 (1)
+00:00:00.884380   VMSVGAPciId           <integer> = 0x0000000000000001 (1)
+00:00:00.884381   VRamSize              <integer> = 0x0000000001000000 (16 777 216, 16.0 MiB)
+00:00:00.884382   VmSvga3               <integer> = 0x0000000000000000 (0)
+00:00:00.884382   VmSvgaExposeLegacyVga <integer> = 0x0000000000000001 (1)
+00:00:00.884383 
+00:00:00.884383 [/Devices/vga/0/LUN#0/] (level 4)
+00:00:00.884383   Driver <string>  = "MainDisplay" (cb=12)
+00:00:00.884384 
+00:00:00.884384 [/Devices/vga/0/LUN#0/Config/] (level 5)
+00:00:00.884384 
+00:00:00.884384 [/Devices/vga/0/LUN#999/] (level 4)
+00:00:00.884385   Driver <string>  = "MainStatus" (cb=11)
+00:00:00.884385 
+00:00:00.884385 [/Devices/vga/0/LUN#999/Config/] (level 5)
+00:00:00.884386   First                <integer> = 0x0000000000000000 (0)
+00:00:00.884387   HasMediumAttachments <integer> = 0x0000000000000000 (0)
+00:00:00.884387   Last                 <integer> = 0x0000000000000000 (0)
+00:00:00.884387   iLedSet              <integer> = 0x0000000000000000 (0)
+00:00:00.884388 
+00:00:00.884388 [/Devices/virtio-net/] (level 2)
+00:00:00.884388 
+00:00:00.884389 [/EM/] (level 1)
+00:00:00.884389   TripleFaultReset <integer> = 0x0000000000000000 (0)
+00:00:00.884389 
+00:00:00.884390 [/GCM/] (level 1)
+00:00:00.884390   MesaVmsvgaDrv <integer> = 0x0000000000000001 (1)
+00:00:00.884390 
+00:00:00.884391 [/GIM/] (level 1)
+00:00:00.884391   Provider <string>  = "KVM" (cb=4)
+00:00:00.884391 
+00:00:00.884391 [/HM/] (level 1)
+00:00:00.884393   64bitEnabled            <integer> = 0x0000000000000001 (1)
+00:00:00.884393   EnableLargePages        <integer> = 0x0000000000000001 (1)
+00:00:00.884394   EnableNestedPaging      <integer> = 0x0000000000000001 (1)
+00:00:00.884394   EnableUX                <integer> = 0x0000000000000001 (1)
+00:00:00.884394   EnableVPID              <integer> = 0x0000000000000001 (1)
+00:00:00.884395   Exclusive               <integer> = 0x0000000000000000 (0)
+00:00:00.884395   HMForced                <integer> = 0x0000000000000001 (1)
+00:00:00.884396   IBPBOnVMEntry           <integer> = 0x0000000000000000 (0)
+00:00:00.884396   IBPBOnVMExit            <integer> = 0x0000000000000000 (0)
+00:00:00.884397   L1DFlushOnSched         <integer> = 0x0000000000000001 (1)
+00:00:00.884397   L1DFlushOnVMEntry       <integer> = 0x0000000000000000 (0)
+00:00:00.884398   LovelyMesaDrvWorkaround <integer> = 0x0000000000000001 (1)
+00:00:00.884398   MDSClearOnSched         <integer> = 0x0000000000000001 (1)
+00:00:00.884398   MDSClearOnVMEntry       <integer> = 0x0000000000000000 (0)
+00:00:00.884399   SpecCtrlByHost          <integer> = 0x0000000000000000 (0)
+00:00:00.884399   SvmVirtVmsaveVmload     <integer> = 0x0000000000000000 (0)
+00:00:00.884400   UseNEMInstead           <integer> = 0x0000000000000000 (0)
+00:00:00.884400 
+00:00:00.884400 [/MM/] (level 1)
+00:00:00.884400   CanUseLargerHeap <integer> = 0x0000000000000000 (0)
+00:00:00.884401 
+00:00:00.884401 [/NEM/] (level 1)
+00:00:00.884401   Allow64BitGuests        <integer> = 0x0000000000000001 (1)
+00:00:00.884402   IBPBOnVMEntry           <integer> = 0x0000000000000000 (0)
+00:00:00.884402   IBPBOnVMExit            <integer> = 0x0000000000000000 (0)
+00:00:00.884403   L1DFlushOnSched         <integer> = 0x0000000000000001 (1)
+00:00:00.884403   L1DFlushOnVMEntry       <integer> = 0x0000000000000000 (0)
+00:00:00.884404   LovelyMesaDrvWorkaround <integer> = 0x0000000000000001 (1)
+00:00:00.884404   MDSClearOnSched         <integer> = 0x0000000000000001 (1)
+00:00:00.884404   MDSClearOnVMEntry       <integer> = 0x0000000000000000 (0)
+00:00:00.884405 
+00:00:00.884405 [/PDM/] (level 1)
+00:00:00.884405 
+00:00:00.884405 [/PDM/AsyncCompletion/] (level 2)
+00:00:00.884406 
+00:00:00.884406 [/PDM/AsyncCompletion/File/] (level 3)
+00:00:00.884407 
+00:00:00.884407 [/PDM/AsyncCompletion/File/BwGroups/] (level 4)
+00:00:00.884407 
+00:00:00.884408 [/PDM/BlkCache/] (level 2)
+00:00:00.884408   CacheSize <integer> = 0x0000000000500000 (5 242 880, 5.0 MiB)
+00:00:00.884409 
+00:00:00.884409 [/PDM/Devices/] (level 2)
+00:00:00.884409 
+00:00:00.884409 [/PDM/Drivers/] (level 2)
+00:00:00.884410 
+00:00:00.884410 [/PDM/Drivers/VBoxC/] (level 3)
+00:00:00.884411   Path <string>  = "VBoxC" (cb=6)
+00:00:00.884411 
+00:00:00.884411 [/PDM/NetworkShaper/] (level 2)
+00:00:00.884412 
+00:00:00.884412 [/PDM/NetworkShaper/BwGroups/] (level 3)
+00:00:00.884412 
+00:00:00.884412 [/TM/] (level 1)
+00:00:00.884413   UTCOffset <integer> = 0x0000000000000000 (0)
+00:00:00.884413 
+00:00:00.884413 ********************* End of CFGM dump **********************
+00:00:00.884495 HM: HMR3Init: Attempting fall back to NEM: VT-x is not available
+00:00:01.004128 NEM:  info: Found optional import WinHvPlatform.dll!WHvQueryGpaRangeDirtyBitmap.
+00:00:01.004140 NEM:  info: Found optional import WinHvPlatform.dll!WHvResumePartitionTime.
+00:00:01.004144 NEM:  info: Found optional import WinHvPlatform.dll!WHvSuspendPartitionTime.
+00:00:01.004147 NEM:  info: Found optional import WinHvPlatform.dll!WHvRequestInterrupt.
+00:00:01.004150 NEM:  info: Found optional import WinHvPlatform.dll!WHvGetVirtualProcessorXsaveState.
+00:00:01.004153 NEM:  info: Found optional import WinHvPlatform.dll!WHvSetVirtualProcessorXsaveState.
+00:00:01.004156 NEM:  info: Found optional import WinHvPlatform.dll!WHvGetVirtualProcessorState.
+00:00:01.004159 NEM:  info: Found optional import WinHvPlatform.dll!WHvSetVirtualProcessorState.
+00:00:01.004162 NEM:  info: Found optional import WinHvPlatform.dll!WHvGetVirtualProcessorInterruptControllerState.
+00:00:01.004165 NEM:  info: Found optional import WinHvPlatform.dll!WHvSetVirtualProcessorInterruptControllerState.
+00:00:01.004168 NEM:  info: Found optional import WinHvPlatform.dll!WHvGetVirtualProcessorInterruptControllerState2.
+00:00:01.004172 NEM:  info: Found optional import WinHvPlatform.dll!WHvSetVirtualProcessorInterruptControllerState2.
+00:00:01.004178 NEM:  info: Found optional import vid.dll!VidGetHvPartitionId.
+00:00:01.004181 NEM:  info: Found optional import vid.dll!VidGetPartitionProperty.
+00:00:01.004321 NEM: WHvCapabilityCodeHypervisorPresent is TRUE, so this might work...
+00:00:01.004329 NEM: WHvCapabilityCodeExtendedVmExits      = 0x0000000000007fff
+00:00:01.004333 NEM:                           X64CpuidExit: 1
+00:00:01.004336 NEM:                             X64MsrExit: 1
+00:00:01.004339 NEM:                          ExceptionExit: 1
+00:00:01.004342 NEM:                           X64RdtscExit: 1
+00:00:01.004345 NEM:                     X64ApicSmiExitTrap: 1
+00:00:01.004348 NEM:                          HypercallExit: 1
+00:00:01.004351 NEM:                X64ApicInitSipiExitTrap: 1
+00:00:01.004354 NEM:              X64ApicWriteLint0ExitTrap: 1
+00:00:01.004356 NEM:              X64ApicWriteLint1ExitTrap: 1
+00:00:01.004359 NEM:                X64ApicWriteSvrExitTrap: 1
+00:00:01.004362 NEM:                 UnknownSynicConnection: 1
+00:00:01.004365 NEM:              RetargetUnknownVpciDevice: 1
+00:00:01.004368 NEM:                X64ApicWriteLdrExitTrap: 1
+00:00:01.004371 NEM:                X64ApicWriteDfrExitTrap: 1
+00:00:01.004374 NEM:                     GpaAccessFaultExit: 1
+00:00:01.004379 NEM: WHvCapabilityCodeFeatures             = 0x00000000000002ff
+00:00:01.004382 NEM:                           PartialUnmap: 1
+00:00:01.004385 NEM:                     LocalApicEmulation: 1
+00:00:01.004388 NEM:                                  Xsave: 1
+00:00:01.004391 NEM:                      DirtyPageTracking: 1
+00:00:01.004394 NEM:                     SpeculationControl: 1
+00:00:01.004397 NEM:                         ApicRemoteRead: 1
+00:00:01.004399 NEM:                            IdleSuspend: 1
+00:00:01.004402 NEM:                VirtualPciDeviceSupport: 1
+00:00:01.004405 NEM:                           IommuSupport: 0
+00:00:01.004408 NEM:                         VpHotAddRemove: 1
+00:00:01.004411 NEM: WHvCapabilityCodeExceptionExitBitmap  = 0x00000000000f7dfb
+00:00:01.004414 NEM: WHvCapabilityCodeX64MsrExitBitmap     = 0x000000000000003f
+00:00:01.004420 NEM:                          UnhandledMsrs: 1
+00:00:01.004425 NEM:                            TscMsrWrite: 1
+00:00:01.004428 NEM:                             TscMsrRead: 1
+00:00:01.004430 NEM:                       ApicBaseMsrWrite: 1
+00:00:01.004433 NEM:                      MiscEnableMsrRead: 1
+00:00:01.004436 NEM:              McUpdatePatchLevelMsrRead: 1
+00:00:01.004439 NEM: WHvCapabilityCodeGpaRangePopulateFlags= 0x00000003
+00:00:01.004442 NEM:                               Prefetch: 1
+00:00:01.004445 NEM:                        AvoidHardFaults: 1
+00:00:01.004458 NEM: WHvCapabilityCodeSchedulerFeatures    = 0x0000000000000000
+00:00:01.004462 NEM:                             CpuReserve: 0
+00:00:01.004465 NEM:                                 CpuCap: 0
+00:00:01.004468 NEM:                              CpuWeight: 0
+00:00:01.004471 NEM:                             CpuGroupId: 0
+00:00:01.004474 NEM:                             DisableSmt: 0
+00:00:01.004482 NEM: WHvCapabilityCodeProcessorVendor      = 1 - Intel
+00:00:01.004493 NEM: WHvCapabilityCodeProcessorFeatures    = 0x1819f8cfe7f7859f
+00:00:01.004498 NEM:                            Sse3Support: 1
+00:00:01.004501 NEM:                        LahfSahfSupport: 1
+00:00:01.004504 NEM:                           Ssse3Support: 1
+00:00:01.004507 NEM:                          Sse4_1Support: 1
+00:00:01.004509 NEM:                          Sse4_2Support: 1
+00:00:01.004512 NEM:                           Sse4aSupport: 0
+00:00:01.004515 NEM:                             XopSupport: 0
+00:00:01.004518 NEM:                          PopCntSupport: 1
+00:00:01.004521 NEM:                      Cmpxchg16bSupport: 1
+00:00:01.004524 NEM:                       Altmovcr8Support: 0
+00:00:01.004527 NEM:                           LzcntSupport: 1
+00:00:01.004530 NEM:                     MisAlignSseSupport: 0
+00:00:01.004532 NEM:                          MmxExtSupport: 0
+00:00:01.004535 NEM:                        Amd3DNowSupport: 0
+00:00:01.004538 NEM:                ExtendedAmd3DNowSupport: 0
+00:00:01.004541 NEM:                         Page1GbSupport: 1
+00:00:01.004544 NEM:                             AesSupport: 1
+00:00:01.004547 NEM:                       PclmulqdqSupport: 1
+00:00:01.004550 NEM:                            PcidSupport: 1
+00:00:01.004553 NEM:                            Fma4Support: 0
+00:00:01.004555 NEM:                            F16CSupport: 1
+00:00:01.004558 NEM:                          RdRandSupport: 1
+00:00:01.004561 NEM:                        RdWrFsGsSupport: 1
+00:00:01.004564 NEM:                            SmepSupport: 1
+00:00:01.004567 NEM:              EnhancedFastStringSupport: 1
+00:00:01.004570 NEM:                            Bmi1Support: 1
+00:00:01.004572 NEM:                            Bmi2Support: 1
+00:00:01.004575 NEM:                              Reserved1: 0
+00:00:01.004578 NEM:                           MovbeSupport: 1
+00:00:01.004581 NEM:                          Npiep1Support: 1
+00:00:01.004584 NEM:                   DepX87FPUSaveSupport: 1
+00:00:01.004586 NEM:                          RdSeedSupport: 1
+00:00:01.004589 NEM:                             AdxSupport: 1
+00:00:01.004592 NEM:                   IntelPrefetchSupport: 1
+00:00:01.004595 NEM:                            SmapSupport: 1
+00:00:01.004598 NEM:                             HleSupport: 0
+00:00:01.004601 NEM:                             RtmSupport: 0
+00:00:01.004603 NEM:                          RdtscpSupport: 1
+00:00:01.004606 NEM:                      ClflushoptSupport: 1
+00:00:01.004609 NEM:                            ClwbSupport: 0
+00:00:01.004612 NEM:                             ShaSupport: 0
+00:00:01.004615 NEM:                X87PointersSavedSupport: 0
+00:00:01.004618 NEM:                         InvpcidSupport: 1
+00:00:01.004620 NEM:                            IbrsSupport: 1
+00:00:01.004623 NEM:                           StibpSupport: 1
+00:00:01.004626 NEM:                            IbpbSupport: 1
+00:00:01.004630 NEM:                              Reserved2: 1
+00:00:01.004634 NEM:                            SsbdSupport: 1
+00:00:01.004637 NEM:                 FastShortRepMovSupport: 0
+00:00:01.004640 NEM:                              Reserved3: 0
+00:00:01.004643 NEM:                                 RdclNo: 1
+00:00:01.004646 NEM:                         IbrsAllSupport: 1
+00:00:01.004649 NEM:                              Reserved4: 0
+00:00:01.004652 NEM:                                  SsbNo: 0
+00:00:01.004655 NEM:                                 RsbANo: 0
+00:00:01.004659 NEM:                              Reserved5: 0
+00:00:01.004662 NEM:                           RdPidSupport: 0
+00:00:01.004665 NEM:                            UmipSupport: 0
+00:00:01.004668 NEM:                           MdsNoSupport: 1
+00:00:01.004671 NEM:                         MdClearSupport: 1
+00:00:01.004674 NEM:                           TaaNoSupport: 0
+00:00:01.004677 NEM:                         TsxCtrlSupport: 0
+00:00:01.004680 NEM:                              Reserved6: 0
+00:00:01.004687 NEM: WHvCapabilityCodeProcessorClFlushSize = 2^8
+00:00:01.004694 NEM: WHvCapabilityCodeProcessorXsaveFeatures= 0x000000000000383f
+00:00:01.004697 NEM:                           XsaveSupport: 1
+00:00:01.004700 NEM:                        XsaveoptSupport: 1
+00:00:01.004703 NEM:                             AvxSupport: 1
+00:00:01.004706 NEM:                            Avx2Support: 1
+00:00:01.004709 NEM:                             FmaSupport: 1
+00:00:01.004712 NEM:                             MpxSupport: 1
+00:00:01.004715 NEM:                          Avx512Support: 0
+00:00:01.004718 NEM:                        Avx512DQSupport: 0
+00:00:01.004721 NEM:                        Avx512BWSupport: 0
+00:00:01.004724 NEM:                        Avx512VLSupport: 0
+00:00:01.004726 NEM:                       XsaveCompSupport: 1
+00:00:01.004729 NEM:                 XsaveSupervisorSupport: 1
+00:00:01.004732 NEM:                            Xcr1Support: 1
+00:00:01.004735 NEM:                    Avx512BitalgSupport: 0
+00:00:01.004738 NEM:                      Avx512IfmaSupport: 0
+00:00:01.004740 NEM:                      Avx512VBmiSupport: 0
+00:00:01.004743 NEM:                     Avx512VBmi2Support: 0
+00:00:01.004746 NEM:                      Avx512VnniSupport: 0
+00:00:01.004749 NEM:                            GfniSupport: 0
+00:00:01.004752 NEM:                            VaesSupport: 0
+00:00:01.004754 NEM:                 Avx512VPopcntdqSupport: 0
+00:00:01.004757 NEM:                      VpclmulqdqSupport: 0
+00:00:01.004760 NEM:                      Avx512Bf16Support: 0
+00:00:01.004763 NEM:              Avx512Vp2IntersectSupport: 0
+00:00:01.004766 NEM:                      Avx512Fp16Support: 0
+00:00:01.004768 NEM:                             XfdSupport: 0
+00:00:01.004771 NEM:                         AmxTileSupport: 0
+00:00:01.004774 NEM:                         AmxBf16Support: 0
+00:00:01.004777 NEM:                         AmxInt8Support: 0
+00:00:01.004780 NEM:                         AvxVnniSupport: 0
+00:00:01.004787 NEM: WHvCapabilityCodeProcessorClockFrequency= 2 904 011 183
+00:00:01.004791 NEM: WHvCapabilityCodeInterruptClockFrequency= 200 000 000
+00:00:01.004794 NEM: WHvCapabilityCodeProcessorFeaturesBanks= 2 bank(s)
+00:00:01.004799 NEM: WHvCapabilityCodeProcessorFeaturesBanks[0]= 0x1819f8cfe7f7859f
+00:00:01.004802 NEM:                            Sse3Support: 1
+00:00:01.004805 NEM:                        LahfSahfSupport: 1
+00:00:01.004808 NEM:                           Ssse3Support: 1
+00:00:01.004811 NEM:                          Sse4_1Support: 1
+00:00:01.004814 NEM:                          Sse4_2Support: 1
+00:00:01.004817 NEM:                           Sse4aSupport: 0
+00:00:01.004820 NEM:                             XopSupport: 0
+00:00:01.004823 NEM:                          PopCntSupport: 1
+00:00:01.004825 NEM:                      Cmpxchg16bSupport: 1
+00:00:01.004828 NEM:                       Altmovcr8Support: 0
+00:00:01.004833 NEM:                           LzcntSupport: 1
+00:00:01.004837 NEM:                     MisAlignSseSupport: 0
+00:00:01.004840 NEM:                          MmxExtSupport: 0
+00:00:01.004842 NEM:                        Amd3DNowSupport: 0
+00:00:01.004845 NEM:                ExtendedAmd3DNowSupport: 0
+00:00:01.004848 NEM:                         Page1GbSupport: 1
+00:00:01.004851 NEM:                             AesSupport: 1
+00:00:01.004854 NEM:                       PclmulqdqSupport: 1
+00:00:01.004857 NEM:                            PcidSupport: 1
+00:00:01.004859 NEM:                            Fma4Support: 0
+00:00:01.004862 NEM:                            F16CSupport: 1
+00:00:01.004865 NEM:                          RdRandSupport: 1
+00:00:01.004868 NEM:                        RdWrFsGsSupport: 1
+00:00:01.004871 NEM:                            SmepSupport: 1
+00:00:01.004874 NEM:              EnhancedFastStringSupport: 1
+00:00:01.004877 NEM:                            Bmi1Support: 1
+00:00:01.004880 NEM:                            Bmi2Support: 1
+00:00:01.004882 NEM:                              Reserved1: 0
+00:00:01.004885 NEM:                           MovbeSupport: 1
+00:00:01.004888 NEM:                          Npiep1Support: 1
+00:00:01.004891 NEM:                   DepX87FPUSaveSupport: 1
+00:00:01.004894 NEM:                          RdSeedSupport: 1
+00:00:01.004897 NEM:                             AdxSupport: 1
+00:00:01.004899 NEM:                   IntelPrefetchSupport: 1
+00:00:01.004902 NEM:                            SmapSupport: 1
+00:00:01.004905 NEM:                             HleSupport: 0
+00:00:01.004908 NEM:                             RtmSupport: 0
+00:00:01.004911 NEM:                          RdtscpSupport: 1
+00:00:01.004914 NEM:                      ClflushoptSupport: 1
+00:00:01.004916 NEM:                            ClwbSupport: 0
+00:00:01.004919 NEM:                             ShaSupport: 0
+00:00:01.004922 NEM:                X87PointersSavedSupport: 0
+00:00:01.004925 NEM:                         InvpcidSupport: 1
+00:00:01.004928 NEM:                            IbrsSupport: 1
+00:00:01.004931 NEM:                           StibpSupport: 1
+00:00:01.004934 NEM:                            IbpbSupport: 1
+00:00:01.004937 NEM:                              Reserved2: 1
+00:00:01.004939 NEM:                            SsbdSupport: 1
+00:00:01.004942 NEM:                 FastShortRepMovSupport: 0
+00:00:01.004945 NEM:                              Reserved3: 0
+00:00:01.004948 NEM:                                 RdclNo: 1
+00:00:01.004951 NEM:                         IbrsAllSupport: 1
+00:00:01.004954 NEM:                              Reserved4: 0
+00:00:01.004957 NEM:                                  SsbNo: 0
+00:00:01.004960 NEM:                                 RsbANo: 0
+00:00:01.004963 NEM:                              Reserved5: 0
+00:00:01.004965 NEM:                           RdPidSupport: 0
+00:00:01.004970 NEM:                            UmipSupport: 0
+00:00:01.004973 NEM:                           MdsNoSupport: 1
+00:00:01.004976 NEM:                         MdClearSupport: 1
+00:00:01.004979 NEM:                           TaaNoSupport: 0
+00:00:01.004981 NEM:                         TsxCtrlSupport: 0
+00:00:01.004984 NEM:                              Reserved6: 0
+00:00:01.004987 NEM: WHvCapabilityCodeProcessorFeaturesBanks[1]= 0x0000000f00860061
+00:00:01.004990 NEM:                    ACountMCountSupport: 1
+00:00:01.004993 NEM:                    TscInvariantSupport: 0
+00:00:01.004996 NEM:                          ClZeroSupport: 0
+00:00:01.004999 NEM:                           RdpruSupport: 0
+00:00:01.005002 NEM:                              Reserved2: 2
+00:00:01.005005 NEM:                      NestedVirtSupport: 1
+00:00:01.005007 NEM:                            PsfdSupport: 0
+00:00:01.005010 NEM:                           CetSsSupport: 0
+00:00:01.005013 NEM:                          CetIbtSupport: 0
+00:00:01.005017 NEM:              VmxExceptionInjectSupport: 0
+00:00:01.005021 NEM:                              Reserved4: 0
+00:00:01.005024 NEM:                    UmwaitTpauseSupport: 0
+00:00:01.005027 NEM:                         MovdiriSupport: 0
+00:00:01.005030 NEM:                       Movdir64bSupport: 0
+00:00:01.005032 NEM:                        CldemoteSupport: 0
+00:00:01.005035 NEM:                       SerializeSupport: 0
+00:00:01.005038 NEM:                  TscDeadlineTmrSupport: 1
+00:00:01.005041 NEM:                       TscAdjustSupport: 1
+00:00:01.005044 NEM:                            FZLRepMovsb: 0
+00:00:01.005047 NEM:                             FSRepStosb: 0
+00:00:01.005050 NEM:                             FSRepCmpsb: 0
+00:00:01.005055 NEM:                Unknown bank 1 features: 0xf00800000
+00:00:01.005061 NEM: WHvCapabilityCodeProcessorFrequencyCap= 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00:00:01.005068 NEM:                            IsSupported: 0
+00:00:01.005073 NEM:                               Reserved: 0
+00:00:01.005078 NEM:                    HighestFrequencyMhz: 0
+00:00:01.005083 NEM:                    NominalFrequencyMhz: 0
+00:00:01.005088 NEM:                     LowestFrequencyMhz: 0
+00:00:01.005092 NEM:                       FrequencyStepMhz: 0
+00:00:01.005104 NEM: WHvCapabilityCodeSyntheticProcessorFeaturesBanks= 1 bank(s)
+00:00:01.005108 NEM: WHvCapabilityCodeSyntheticProcessorFeaturesBanks[0]= 0x0000006fff448fff
+00:00:01.005111 NEM:                      HypervisorPresent: 1
+00:00:01.005114 NEM:                                    Hv1: 1
+00:00:01.005117 NEM:                     AccessVpRunTimeReg: 1
+00:00:01.005120 NEM:        AccessPartitionReferenceCounter: 1
+00:00:01.005123 NEM:                        AccessSynicRegs: 1
+00:00:01.005126 NEM:               AccessSyntheticTimerRegs: 1
+00:00:01.005131 NEM:                     AccessIntrCtrlRegs: 1
+00:00:01.005134 NEM:                    AccessHypercallRegs: 1
+00:00:01.005137 NEM:                          AccessVpIndex: 1
+00:00:01.005140 NEM:            AccessPartitionReferenceTsc: 1
+00:00:01.005142 NEM:                     AccessGuestIdleReg: 1
+00:00:01.005145 NEM:                    AccessFrequencyRegs: 1
+00:00:01.005148 NEM:                            ReservedZ12: 0
+00:00:01.005151 NEM:                            ReservedZ13: 0
+00:00:01.005154 NEM:                            ReservedZ14: 0
+00:00:01.005157 NEM:   EnableExtendedGvaRangesForFlushVirtualAddressList: 1
+00:00:01.005160 NEM:                            ReservedZ16: 0
+00:00:01.005162 NEM:                            ReservedZ17: 0
+00:00:01.005165 NEM:                    FastHypercallOutput: 1
+00:00:01.005168 NEM:                            ReservedZ19: 0
+00:00:01.005171 NEM:                            ReservedZ20: 0
+00:00:01.005174 NEM:                            ReservedZ21: 0
+00:00:01.005176 NEM:                  DirectSyntheticTimers: 1
+00:00:01.005179 NEM:                            ReservedZ23: 0
+00:00:01.005182 NEM:                 ExtendedProcessorMasks: 1
+00:00:01.005185 NEM:                      TbFlushHypercalls: 1
+00:00:01.005188 NEM:                    SyntheticClusterIpi: 1
+00:00:01.005190 NEM:                     NotifyLongSpinWait: 1
+00:00:01.005193 NEM:                      QueryNumaDistance: 1
+00:00:01.005196 NEM:                           SignalEvents: 1
+00:00:01.005199 NEM:                RetargetDeviceInterrupt: 1
+00:00:01.005204 NEM: WHvCapabilityCodeProcessorPerfmonFeatures= 0x0000000000000003
+00:00:01.005214 NEM:                             PmuSupport: 1
+00:00:01.005217 NEM:                             LbrSupport: 1
+00:00:01.005224 NEM: WHvCapabilityCodePhysicalAddressWidth = 39
+00:00:01.005231 NEM: WHvCapabilityCodeVmxBasic             = 0x00d8100000000001
+00:00:01.005238 NEM: WHvCapabilityCodeVmxPinbasedCtls      = 0x0000003f00000016
+00:00:01.005244 NEM: WHvCapabilityCodeVmxProcbasedCtls     = 0xf7f9fffe2401e5f2
+00:00:01.005251 NEM: WHvCapabilityCodeVmxExitCtls          = 0x00bfffff00036fff
+00:00:01.005259 NEM: WHvCapabilityCodeVmxEntryCtls         = 0x0001f3ff000011ff
+00:00:01.005268 NEM: WHvCapabilityCodeVmxMisc              = 0x0000000000000060
+00:00:01.005274 NEM: WHvCapabilityCodeVmxCr0Fixed0         = 0x0000000080000021
+00:00:01.005282 NEM: WHvCapabilityCodeVmxCr0Fixed1         = 0x00000000ffffffff
+00:00:01.005288 NEM: WHvCapabilityCodeVmxCr4Fixed0         = 0x0000000000002000
+00:00:01.005295 NEM: WHvCapabilityCodeVmxCr4Fixed1         = 0x00000000003727ff
+00:00:01.005301 NEM: WHvCapabilityCodeVmxVmcsEnum          = 0x000000000000002a
+00:00:01.005307 NEM: WHvCapabilityCodeVmxProcbasedCtls2    = 0x005018ae00000000
+00:00:01.005314 NEM: WHvCapabilityCodeVmxEptVpidCap        = 0x00000f0106734041
+00:00:01.005320 NEM: WHvCapabilityCodeVmxTruePinbasedCtls  = 0x0000003f00000016
+00:00:01.005327 NEM: WHvCapabilityCodeVmxTrueProcbasedCtls = 0xf7f9fffe240065f2
+00:00:01.005333 NEM: WHvCapabilityCodeVmxTrueExitCtls      = 0x00bfffff00036ffb
+00:00:01.005339 NEM: WHvCapabilityCodeVmxTrueEntryCtls     = 0x0001f3ff000011fb
+00:00:01.006406 NEM: Created partition 000001d626f6c370. APIC emulation mode: VirtualBox
+00:00:01.006421 NEM: Adjusting APIC configuration from X2APIC to APIC max mode.  X2APIC is not supported by the WinHvPlatform API!
+00:00:01.006424 NEM: Disable Hyper-V if you need X2APIC for your guests!
+00:00:01.006435 PGM: Enabling NEM mode
+00:00:01.006498 NEM:
+00:00:01.006498 NEM: NEMR3Init: Snail execution mode is active!
+00:00:01.006498 NEM: Note! VirtualBox is not able to run at its full potential in this execution mode.
+00:00:01.006498 NEM:       To see VirtualBox run at max speed you need to disable all Windows features
+00:00:01.006498 NEM:       making use of Hyper-V.  That is a moving target, so google how and carefully
+00:00:01.006499 NEM:       consider the consequences of disabling these features.
+00:00:01.006499 NEM:
+00:00:01.006516 CPUM: No hardware-virtualization capability detected
+00:00:01.006520 CPUM: fXStateHostMask=0x7; host XCR0=0x1f
+00:00:01.007697 CPUM: Matched host CPU INTEL 0x6/0xa5/0x5 Intel_Core7_CometLake with CPU DB entry 'Intel Core i7-6700K' (INTEL 0x6/0x5e/0x3 Intel_Core7_Skylake)
+00:00:01.007732 CPUM: MXCSR_MASK=0xffff (host: 0xffff)
+00:00:01.007751 CPUM: Microcode revision 0x000000EC
+00:00:01.007760 CPUM: Changing leaf 13[0]: EBX=0x440 -> 0x340, ECX=0x440 -> 0x340
+00:00:01.007774 CPUM: MSR/CPUID reconciliation insert: 0x0000010b IA32_FLUSH_CMD
+00:00:01.007779 CPUM: MSR/CPUID reconciliation insert: 0x0000010a IA32_ARCH_CAPABILITIES
+00:00:01.007784 CPUM: MSR fudge: 0x00000122 IA32_TSX_CTRL
+00:00:01.007788 CPUM: MSR fudge: 0x00000123 IA32_MCU_OPT_CTRL
+00:00:01.007797 CPUM: SetGuestCpuIdFeature: Enabled SYSENTER/EXIT
+00:00:01.007801 CPUM: SetGuestCpuIdFeature: Enabled SYSCALL/RET
+00:00:01.007804 CPUM: SetGuestCpuIdFeature: Enabled PAE
+00:00:01.007808 CPUM: SetGuestCpuIdFeature: Enabled LAHF/SAHF
+00:00:01.007811 CPUM: SetGuestCpuIdFeature: Enabled NX
+00:00:01.007814 CPUM: SetGuestCpuIdFeature: Enabled LONG MODE
+00:00:01.007817 CPUM: Enabled MTRR read-write support
+00:00:01.007821 CPUM: Enabled fixed-range MTRRs and 16 (virtualized) variable-range MTRRs
+00:00:01.009209 NEM: HvPartitionPropertyProcessorVendor=0x1 (1)
+00:00:01.009478 NEM: cbXSaveArea=960
+00:00:01.009502 NEM: Default XSAVE area returned by Hyper-V
+00:00:01.009503 00000071185fd940/0000: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009505 00000071185fd950/0010: 00 00 00 00 00 00 00 00-80 1f 00 00 ff ff 00 00 ................
+00:00:01.009507 00000071185fd960/0020: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009508 00000071185fd970/0030: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009509 00000071185fd980/0040: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009510 00000071185fd990/0050: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009511 00000071185fd9a0/0060: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009512 00000071185fd9b0/0070: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009513 00000071185fd9c0/0080: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009514 00000071185fd9d0/0090: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009516 00000071185fd9e0/00a0: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009517 00000071185fd9f0/00b0: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009518 00000071185fda00/00c0: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009519 00000071185fda10/00d0: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009520 00000071185fda20/00e0: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009521 00000071185fda30/00f0: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009522 00000071185fda40/0100: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009524 00000071185fda50/0110: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009525 00000071185fda60/0120: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009526 00000071185fda70/0130: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009527 00000071185fda80/0140: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009528 00000071185fda90/0150: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009529 00000071185fdaa0/0160: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009530 00000071185fdab0/0170: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009531 00000071185fdac0/0180: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009532 00000071185fdad0/0190: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009534 00000071185fdae0/01a0: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009535 00000071185fdaf0/01b0: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009536 00000071185fdb00/01c0: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009537 00000071185fdb10/01d0: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009538 00000071185fdb20/01e0: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009539 00000071185fdb30/01f0: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009540 00000071185fdb40/0200: 02 00 00 00 00 00 00 00-1f 00 00 00 00 00 00 80 ................
+00:00:01.009541 00000071185fdb50/0210: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009543 00000071185fdb60/0220: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009544 00000071185fdb70/0230: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009545 00000071185fdb80/0240: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009546 00000071185fdb90/0250: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009547 00000071185fdba0/0260: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009548 00000071185fdbb0/0270: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009549 00000071185fdbc0/0280: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009550 00000071185fdbd0/0290: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009552 00000071185fdbe0/02a0: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009553 00000071185fdbf0/02b0: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009554 00000071185fdc00/02c0: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009555 00000071185fdc10/02d0: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009556 00000071185fdc20/02e0: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009557 00000071185fdc30/02f0: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009558 00000071185fdc40/0300: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009559 00000071185fdc50/0310: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009560 00000071185fdc60/0320: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009562 00000071185fdc70/0330: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009563 00000071185fdc80/0340: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009564 00000071185fdc90/0350: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009565 00000071185fdca0/0360: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009566 00000071185fdcb0/0370: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009567 00000071185fdcc0/0380: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009568 00000071185fdcd0/0390: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009569 00000071185fdce0/03a0: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009570 00000071185fdcf0/03b0: 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+00:00:01.009580 NEM: Successfully set up partition (device handle 0000000000000951, partition ID 0x0)
+00:00:01.009692 PGM: Host paging mode: AMD64+PGE+NX
+00:00:01.009704 PGM: PGMPool: cMaxPages=1280 (u64MaxPages=1058)
+00:00:01.009707 PGM: pgmR3PoolInit: cMaxPages=0x500 cMaxUsers=0xa00 cMaxPhysExts=0xa00 fCacheEnable=true
+00:00:01.014656 SUPLib: MEM_LARGE_PAGES privilege not held.
+00:00:01.059222 TM: GIP - u32Mode=3 (Invariant) u32UpdateHz=93 u32UpdateIntervalNS=10741500 enmUseTscDelta=2 (Practically Zero) fGetGipCpu=0x1b cCpus=16
+00:00:01.059240 TM: GIP - u64CpuHz=2 904 011 124 (0xad17b174)  SUPGetCpuHzFromGip => 2 904 011 124
+00:00:01.059252 TM: GIP - CPU: iCpuSet=0x0 idCpu=0x0 idApic=0x0 iGipCpu=0x3 i64TSCDelta=0 enmState=3 u64CpuHz=2904010507(*) cErrors=0
+00:00:01.059256 TM: GIP - CPU: iCpuSet=0x1 idCpu=0x1 idApic=0x1 iGipCpu=0xa i64TSCDelta=0 enmState=3 u64CpuHz=2904011087(*) cErrors=0
+00:00:01.059260 TM: GIP - CPU: iCpuSet=0x2 idCpu=0x2 idApic=0x2 iGipCpu=0xf i64TSCDelta=0 enmState=3 u64CpuHz=2904007553(*) cErrors=0
+00:00:01.059263 TM: GIP - CPU: iCpuSet=0x3 idCpu=0x3 idApic=0x3 iGipCpu=0xc i64TSCDelta=0 enmState=3 u64CpuHz=2904011112(*) cErrors=0
+00:00:01.059266 TM: GIP - CPU: iCpuSet=0x4 idCpu=0x4 idApic=0x4 iGipCpu=0x6 i64TSCDelta=0 enmState=3 u64CpuHz=2904011127(*) cErrors=0
+00:00:01.059269 TM: GIP - CPU: iCpuSet=0x5 idCpu=0x5 idApic=0x5 iGipCpu=0xd i64TSCDelta=0 enmState=3 u64CpuHz=2904011110(*) cErrors=0
+00:00:01.059273 TM: GIP - CPU: iCpuSet=0x6 idCpu=0x6 idApic=0x6 iGipCpu=0x2 i64TSCDelta=0 enmState=3 u64CpuHz=2904007729(*) cErrors=0
+00:00:01.059276 TM: GIP - CPU: iCpuSet=0x7 idCpu=0x7 idApic=0x7 iGipCpu=0x8 i64TSCDelta=0 enmState=3 u64CpuHz=2904011054(*) cErrors=0
+00:00:01.059279 TM: GIP - CPU: iCpuSet=0x8 idCpu=0x8 idApic=0x8 iGipCpu=0x0 i64TSCDelta=0 enmState=3 u64CpuHz=2904011124(*) cErrors=0
+00:00:01.059282 TM: GIP - CPU: iCpuSet=0x9 idCpu=0x9 idApic=0x9 iGipCpu=0x4 i64TSCDelta=0 enmState=3 u64CpuHz=2904011006(*) cErrors=0
+00:00:01.059285 TM: GIP - CPU: iCpuSet=0xa idCpu=0xa idApic=0xa iGipCpu=0x5 i64TSCDelta=0 enmState=3 u64CpuHz=2904010931(*) cErrors=0
+00:00:01.059288 TM: GIP - CPU: iCpuSet=0xb idCpu=0xb idApic=0xb iGipCpu=0x1 i64TSCDelta=0 enmState=3 u64CpuHz=2904007553(*) cErrors=0
+00:00:01.059291 TM: GIP - CPU: iCpuSet=0xc idCpu=0xc idApic=0xc iGipCpu=0x9 i64TSCDelta=0 enmState=3 u64CpuHz=2904011078(*) cErrors=0
+00:00:01.059294 TM: GIP - CPU: iCpuSet=0xd idCpu=0xd idApic=0xd iGipCpu=0xb i64TSCDelta=0 enmState=3 u64CpuHz=2904011084(*) cErrors=0
+00:00:01.059298 TM: GIP - CPU: iCpuSet=0xe idCpu=0xe idApic=0xe iGipCpu=0x7 i64TSCDelta=0 enmState=3 u64CpuHz=2904011035(*) cErrors=0
+00:00:01.059352 TM: GIP - CPU: iCpuSet=0xf idCpu=0xf idApic=0xf iGipCpu=0xe i64TSCDelta=0 enmState=3 u64CpuHz=2904011124(*) cErrors=0
+00:00:01.059365 TM: NEM overrides the /TM/TSCModeSwitchAllowed setting.
+00:00:01.059374 TM:     cTSCTicksPerSecond=2 904 011 124 (0xad17b174) enmTSCMode=4 (NativeApi) TSCMultiplier=1
+00:00:01.059376 TM: cTSCTicksPerSecondHost=2 904 011 124 (0xad17b174)
+00:00:01.059377 TM: TSCTiedToExecution=false TSCNotTiedToHalt=false
+00:00:01.059955 EMR3Init: fIemExecutesAll=false fGuruOnTripleFault=true
+00:00:01.060128 IEM: TargetCpu=CURRENT, Microarch=Intel_Core7_CometLake aidxTargetCpuEflFlavour={1,0}
+00:00:01.060659 GIM: Using provider 'KVM' (Implementation version: 0)
+00:00:01.060667 CPUM: SetGuestCpuIdFeature: Enabled Hypervisor Present bit
+00:00:01.060688 GCM: Initialized - Fixer bits: 0x8 (MesaVmsvgaDrv)
+00:00:01.060733 AIOMgr: Default manager type is 'Async'
+00:00:01.060737 AIOMgr: Default file backend is 'NonBuffered'
+00:00:01.060773 BlkCache: Cache successfully initialized. Cache size is 5242880 bytes
+00:00:01.060778 BlkCache: Cache commit interval is 10000 ms
+00:00:01.060781 BlkCache: Cache commit threshold is 2621440 bytes
+00:00:01.569934 PcBios: [SMP] BIOS with 2 CPUs
+00:00:01.569959 PcBios: Using the 386+ BIOS image.
+00:00:01.570008 PcBios: MPS table at 000e1300
+00:00:01.570285 PcBios: fCheckShutdownStatusForSoftReset=true  fClearShutdownStatusOnHardReset=true
+00:00:01.570420 PDM: VirtualBox APIC backend registered
+00:00:01.570430 CPUM: SetGuestCpuIdFeature: Enabled xAPIC
+00:00:01.571165 IOAPIC: Version=2.0 ChipType=ICH9
+00:00:01.571208 PIT: mode=3 count=0x10000 (65536) - 18.20 Hz (ch=0)
+00:00:01.571315 VMMDev: cbDefaultBudget: 711 906 474 (2a6ed4aa)
+00:00:01.584275 Shared Folders service loaded
+00:00:01.594027 Guest Control service loaded
+00:00:01.614609 VGA: Using the 386+ BIOS image.
+00:00:01.615391 DrvVD: Flushes will be ignored
+00:00:01.615401 DrvVD: Async flushes will be passed to the disk
+00:00:01.616250 VD: VDInit finished with VINF_SUCCESS
+00:00:01.616668 AIOMgr: Endpoint for file 'C:\Users\<USER>\VirtualBox VMs\benchmark-vbox\benchmark-vbox.vdi' (flags 000c0723) created successfully
+00:00:01.617730 VD: Opening the disk took 1686544 ns
+00:00:01.617782 AHCI: LUN#0: disk, PCHS=16383/16/63, total number of sectors 25165824
+00:00:01.617905 AHCI: Port1: No driver attached
+00:00:01.617916 AHCI: Port2: No driver attached
+00:00:01.617932 AHCI#0: Reset the HBA
+00:00:01.617936 VD#0: Cancelling all active requests
+00:00:01.617974 E1000#0: Chip=82540EM LinkUpDelay=5000ms EthernetCRC=on GSO=enabled Itr=disabled ItrRx=enabled TID=disabled R0=disabled RC=disabled
+00:00:01.618627 Preconfigured port forward rule discovered on startup: fUdp=0, HostIp=127.0.0.1, u16HostPort=2222, GuestIp=, u16GuestPort=22
+00:00:01.635864 Preconfigured port forward rule discovered on startup: fUdp=0, HostIp=127.0.0.1, u16HostPort=8081, GuestIp=, u16GuestPort=80
+00:00:01.636476 PGM: The CPU physical address width is 39 bits
+00:00:01.636486 PGM: PGMR3InitFinalize: 4 MB PSE mask 0000007fffffffff -> VINF_SUCCESS
+00:00:01.636493 TM: TMR3InitFinalize: fTSCModeSwitchAllowed=false
+00:00:01.636742 CPUM: Mapped 1.0MiB (1048576 bytes) of RAM using fixed-range MTRRs
+00:00:01.636751 CPUM: Mapped 2.0GiB (2147483648 bytes) of RAM using 1 variable-range MTRRs
+00:00:01.636815 CPUM: Host IA32_ARCH_CAPABILITIES  = 0x2f
+00:00:01.636817 CPUM: Guest IA32_ARCH_CAPABILITIES = 0x2d
+00:00:01.636905 VMM: Thread-context hooks unavailable
+00:00:01.636908 VMM: RTThreadPreemptIsPending() can be trusted
+00:00:01.636910 VMM: Kernel preemption is possible
+00:00:01.636934 EM: Exit history optimizations: enabled=true enabled-r0=true enabled-r0-no-preemption=false
+00:00:01.636949 PcBios: SATA LUN#0 LCHS=1024/255/63
+00:00:01.636957 APIC: fPostedIntrsEnabled=false fVirtApicRegsEnabled=false fSupportsTscDeadline=false
+00:00:01.636962 TMR3UtcNow: nsNow=1 798 712 264 333 637 200 nsPrev=0 -> cNsDelta=1 798 712 264 333 637 200 (offLag=0 offVirtualSync=0 offVirtualSyncGivenUp=0, NowAgain=1 798 712 264 333 637 200)
+00:00:01.636972 VMM: fUsePeriodicPreemptionTimers=true
+00:00:01.637023 CPUM: Logical host processors: 16 present, 16 max, 16 online, online mask: 000000000000ffff
+00:00:01.637025 CPUM: Physical host cores: 8
+00:00:01.637025 ************************ CPUID dump *************************
+00:00:01.638107          Raw Standard CPUID Leaves
+00:00:01.638108      Leaf/sub-leaf  eax      ebx      ecx      edx
+00:00:01.638108 Gst: 00000000/0000  00000016 756e6547 6c65746e 49656e69
+00:00:01.638109 Hst:                00000016 756e6547 6c65746e 49656e69
+00:00:01.638110 Gst: 00000001/0000  000a0655 00020800 f6da3203 178bfbff
+00:00:01.638111 Hst:                000a0655 0d100800 fffaf38f bfebfbff
+00:00:01.638111 Gst: 00000002/0000  76036301 00f0b5ff 00000000 00c30000
+00:00:01.638112 Hst:                76036301 00f0b5ff 00000000 00c30000
+00:00:01.638113 Gst: 00000003/0000  00000000 00000000 00000000 00000000
+00:00:01.638113 Hst:                00000000 00000000 00000000 00000000
+00:00:01.638114 Gst: 00000004/0000  04000121 01c0003f 0000003f 00000000
+00:00:01.638114 Hst:                1c004121 01c0003f 0000003f 00000000
+00:00:01.638115 Gst: 00000004/0001  04000122 01c0003f 0000003f 00000000
+00:00:01.638115 Hst:                1c004122 01c0003f 0000003f 00000000
+00:00:01.638116 Gst: 00000004/0002  04000143 00c0003f 000003ff 00000000
+00:00:01.638116 Hst:                1c004143 00c0003f 000003ff 00000000
+00:00:01.638117 Gst: 00000004/0003  04000163 03c0003f 00003fff 00000006
+00:00:01.638117 Hst:                1c03c163 03c0003f 00003fff 00000006
+00:00:01.638118 Gst: 00000004/0004  04000000 00000000 00000000 00000000
+00:00:01.638118 Hst:                00000000 00000000 00000000 00000000
+00:00:01.638119 Gst: 00000005/0000  00000000 00000000 00000000 00000000
+00:00:01.638119 Hst:                00000040 00000040 00000003 00042120
+00:00:01.638120 Gst: 00000006/0000  00000004 00000000 00000000 00000000
+00:00:01.638120 Hst:                000007f3 00000002 00000001 00000000
+00:00:01.638121 Gst: 00000007/0000  00000000 008c2529 00000000 30000400
+00:00:01.638121 Hst:                00000000 009c67a9 00000000 bc000400
+00:00:01.638122 Gst: 00000007/0001  00000000 00000000 00000000 00000000
+00:00:01.638122 Hst:                00000000 00000000 00000000 00000000
+00:00:01.638122 Gst: 00000007/0002  00000000 00000000 00000000 00000000
+00:00:01.638123 Hst:                00000000 00000000 00000000 00000000
+00:00:01.638123 Gst: 00000008/0000  00000000 00000000 00000000 00000000
+00:00:01.638124 Hst:                00000000 00000000 00000000 00000000
+00:00:01.638124 Gst: 00000009/0000  00000000 00000000 00000000 00000000
+00:00:01.638124 Hst:                00000000 00000000 00000000 00000000
+00:00:01.638125 Gst: 0000000a/0000  00000000 00000000 00000000 00000000
+00:00:01.638125 Hst:                07300404 00000000 00000000 00000603
+00:00:01.638126 Gst: 0000000b/0000  00000000 00000001 00000100 00000000
+00:00:01.638126 Hst:                00000001 00000002 00000100 0000000d
+00:00:01.638127 Gst: 0000000b/0001  00000001 00000002 00000201 00000000
+00:00:01.638127 Hst:                00000004 00000010 00000201 0000000d
+00:00:01.638127 Gst: 0000000b/0002  00000000 00000000 00000002 00000000
+00:00:01.638128 Hst:                00000000 00000000 00000002 0000000d
+00:00:01.638128 Gst: 0000000c/0000  00000000 00000000 00000000 00000000
+00:00:01.638129 Hst:                00000000 00000000 00000000 00000000
+00:00:01.638129 Gst: 0000000d/0000  00000007 00000340 00000340 00000000
+00:00:01.638129 Hst:                0000001f 00000440 00000440 00000000
+00:00:01.638130 Gst: 0000000d/0001  00000000 000003c0 00000000 00000000
+00:00:01.638130 Hst:                0000000f 000003c0 00000000 00000000
+00:00:01.638131 Gst: 0000000d/0002  00000100 00000240 00000000 00000000
+00:00:01.638131 Hst:                00000100 00000240 00000000 00000000
+00:00:01.638132 Gst: 0000000d/0003  00000000 00000000 00000000 00000000
+00:00:01.638132 Hst:                00000040 000003c0 00000000 00000000
+00:00:01.638132 Gst: 0000000d/0004  00000000 00000000 00000000 00000000
+00:00:01.638133 Hst:                00000040 00000400 00000000 00000000
+00:00:01.638133 Gst: 0000000d/0005  00000000 00000000 00000000 00000000
+00:00:01.638134 Hst:                00000000 00000000 00000000 00000000
+00:00:01.638134 Gst: 0000000e/0000  00000000 00000000 00000000 00000000
+00:00:01.638135 Hst:                00000000 00000000 00000000 00000000
+00:00:01.638135 Gst: 0000000f/0000  00000000 00000000 00000000 00000000
+00:00:01.638135 Hst:                00000000 00000000 00000000 00000000
+00:00:01.638136 Gst: 00000010/0000  00000000 00000000 00000000 00000000
+00:00:01.638136 Hst:                00000000 00000000 00000000 00000000
+00:00:01.638137 Gst: 00000011/0000  00000000 00000000 00000000 00000000
+00:00:01.638137 Hst:                00000000 00000000 00000000 00000000
+00:00:01.638137 Gst: 00000012/0000  00000000 00000000 00000000 00000000
+00:00:01.638138 Hst:                00000000 00000000 00000000 00000000
+00:00:01.638138 Gst: 00000013/0000  00000000 00000000 00000000 00000000
+00:00:01.638139 Hst:                00000000 00000000 00000000 00000000
+00:00:01.638139 Gst: 00000014/0000  00000000 00000000 00000000 00000000
+00:00:01.638139 Hst:                00000001 0000000f 00000003 00000000
+00:00:01.638140 Hst: 00000015/0000  00000002 000000f2 00000000 00000000
+00:00:01.638140 Hst: 00000016/0000  00000000 00000000 00000000 00000000
+00:00:01.638141                                Name: GenuineIntel
+00:00:01.638141                            Supports: 0x00000000-0x00000016
+00:00:01.638142                              Family:  6 	Extended: 0 	Effective: 6
+00:00:01.638143                               Model:  5 	Extended: 10 	Effective: 165
+00:00:01.638144                            Stepping: 5
+00:00:01.638144                                Type: 0 (primary)
+00:00:01.638145                             APIC ID: 0x00
+00:00:01.638145                        Logical CPUs: 2
+00:00:01.638146                        CLFLUSH Size: 8
+00:00:01.638146                            Brand ID: 0x00
+00:00:01.638147 Features
+00:00:01.638147   Mnemonic - Description                                  = Guest (Host)
+00:00:01.638148   FPU - x87 FPU on Chip                                   = 1 (1)
+00:00:01.638149   VME - Virtual 8086 Mode Enhancements                    = 1 (1)
+00:00:01.638149   DE - Debugging extensions                               = 1 (1)
+00:00:01.638150   PSE - Page Size Extension                               = 1 (1)
+00:00:01.638150   TSC - Time Stamp Counter                                = 1 (1)
+00:00:01.638151   MSR - Model Specific Registers                          = 1 (1)
+00:00:01.638152   PAE - Physical Address Extension                        = 1 (1)
+00:00:01.638152   MCE - Machine Check Exception                           = 1 (1)
+00:00:01.638153   CX8 - CMPXCHG8B instruction                             = 1 (1)
+00:00:01.638153   APIC - APIC On-Chip                                     = 1 (1)
+00:00:01.638154   SEP - SYSENTER and SYSEXIT Present                      = 1 (1)
+00:00:01.638154   MTRR - Memory Type Range Registers                      = 1 (1)
+00:00:01.638155   PGE - PTE Global Bit                                    = 1 (1)
+00:00:01.638156   MCA - Machine Check Architecture                        = 1 (1)
+00:00:01.638156   CMOV - Conditional Move instructions                    = 1 (1)
+00:00:01.638157   PAT - Page Attribute Table                              = 1 (1)
+00:00:01.638157   PSE-36 - 36-bit Page Size Extension                     = 1 (1)
+00:00:01.638158   PSN - Processor Serial Number                           = 0 (0)
+00:00:01.638158   CLFSH - CLFLUSH instruction                             = 1 (1)
+00:00:01.638159   DS - Debug Store                                        = 0 (1)
+00:00:01.638159   ACPI - Thermal Mon. & Soft. Clock Ctrl.                 = 0 (1)
+00:00:01.638160   MMX - Intel MMX Technology                              = 1 (1)
+00:00:01.638161   FXSR - FXSAVE and FXRSTOR instructions                  = 1 (1)
+00:00:01.638161   SSE - SSE support                                       = 1 (1)
+00:00:01.638162   SSE2 - SSE2 support                                     = 1 (1)
+00:00:01.638162   SS - Self Snoop                                         = 0 (1)
+00:00:01.638163   HTT - Hyper-Threading Technology                        = 1 (1)
+00:00:01.638164   TM - Therm. Monitor                                     = 0 (1)
+00:00:01.638164   PBE - Pending Break Enabled                             = 0 (1)
+00:00:01.638165   SSE3 - SSE3 support                                     = 1 (1)
+00:00:01.638165   PCLMUL - PCLMULQDQ support (for AES-GCM)                = 1 (1)
+00:00:01.638166   DTES64 - DS Area 64-bit Layout                          = 0 (1)
+00:00:01.638166   MONITOR - MONITOR/MWAIT instructions                    = 0 (1)
+00:00:01.638167   CPL-DS - CPL Qualified Debug Store                      = 0 (0)
+00:00:01.638167   VMX - Virtual Machine Extensions                        = 0 (0)
+00:00:01.638168   SMX - Safer Mode Extensions                             = 0 (0)
+00:00:01.638169   EST - Enhanced SpeedStep Technology                     = 0 (1)
+00:00:01.638169   TM2 - Terminal Monitor 2                                = 0 (1)
+00:00:01.638170   SSSE3 - Supplemental Streaming SIMD Extensions 3        = 1 (1)
+00:00:01.638170   CNTX-ID - L1 Context ID                                 = 0 (0)
+00:00:01.638171   SDBG - Silicon Debug interface                          = 0 (0)
+00:00:01.638171   FMA - Fused Multiply Add extensions                     = 1 (1)
+00:00:01.638172   CX16 - CMPXCHG16B instruction                           = 1 (1)
+00:00:01.638172   TPRUPDATE - xTPR Update Control                         = 0 (1)
+00:00:01.638173   PDCM - Perf/Debug Capability MSR                        = 0 (1)
+00:00:01.638173   PCID - Process Context Identifiers                      = 1 (1)
+00:00:01.638174   DCA - Direct Cache Access                               = 0 (0)
+00:00:01.638175   SSE4_1 - SSE4_1 support                                 = 1 (1)
+00:00:01.638175   SSE4_2 - SSE4_2 support                                 = 1 (1)
+00:00:01.638176   X2APIC - x2APIC support                                 = 0 (1)
+00:00:01.638176   MOVBE - MOVBE instruction                               = 1 (1)
+00:00:01.638177   POPCNT - POPCNT instruction                             = 1 (1)
+00:00:01.638177   TSCDEADL - Time Stamp Counter Deadline                  = 0 (1)
+00:00:01.638178   AES - AES instructions                                  = 1 (1)
+00:00:01.638179   XSAVE - XSAVE instruction                               = 1 (1)
+00:00:01.638179   OSXSAVE - OSXSAVE instruction                           = 0 (1)
+00:00:01.638180   AVX - AVX support                                       = 1 (1)
+00:00:01.638180   F16C - 16-bit floating point conversion instructions    = 1 (1)
+00:00:01.638181   RDRAND - RDRAND instruction                             = 1 (1)
+00:00:01.638181   HVP - Hypervisor Present (we're a guest)                = 1 (1)
+00:00:01.638182 Structured Extended Feature Flags Enumeration (leaf 7):
+00:00:01.638182 Sub-leaf 0
+00:00:01.638182   Mnemonic - Description                                  = Guest (Host)
+00:00:01.638184   FSGSBASE - RDFSBASE/RDGSBASE/WRFSBASE/WRGSBASE instr.   = 1 (1)
+00:00:01.638185   TSCADJUST - Supports MSR_IA32_TSC_ADJUST                = 0 (0)
+00:00:01.638185   SGX - Supports Software Guard Extensions                = 0 (0)
+00:00:01.638186   BMI1 - Advanced Bit Manipulation extension 1            = 1 (1)
+00:00:01.638186   HLE - Hardware Lock Elision                             = 0 (0)
+00:00:01.638187   AVX2 - Advanced Vector Extensions 2                     = 1 (1)
+00:00:01.638187   FDP_EXCPTN_ONLY - FPU DP only updated on exceptions     = 0 (0)
+00:00:01.638188   SMEP - Supervisor Mode Execution Prevention             = 0 (1)
+00:00:01.638188   BMI2 - Advanced Bit Manipulation extension 2            = 1 (1)
+00:00:01.638189   ERMS - Enhanced REP MOVSB/STOSB instructions            = 0 (1)
+00:00:01.638189   INVPCID - INVPCID instruction                           = 1 (1)
+00:00:01.638190   RTM - Restricted Transactional Memory                   = 0 (0)
+00:00:01.638190   PQM - Platform Quality of Service Monitoring            = 0 (0)
+00:00:01.638191   DEPFPU_CS_DS - Deprecates FPU CS, FPU DS values if set  = 1 (1)
+00:00:01.638191   MPE - Intel Memory Protection Extensions                = 0 (1)
+00:00:01.638192   PQE - Platform Quality of Service Enforcement           = 0 (0)
+00:00:01.638192   AVX512F - AVX512 Foundation instructions                = 0 (0)
+00:00:01.638193   AVX512DQ - Supports the AVX512DQ instructions           = 0 (0)
+00:00:01.638193   RDSEED - RDSEED instruction                             = 1 (1)
+00:00:01.638194   ADX - ADCX/ADOX instructions                            = 1 (1)
+00:00:01.638194   SMAP - Supervisor Mode Access Prevention                = 0 (1)
+00:00:01.638195   AVX512_IFMA - Supports the AVX512_IFMA instructions     = 0 (0)
+00:00:01.638195   CLFLUSHOPT - CLFLUSHOPT (Cache Line Flush) instruction  = 1 (1)
+00:00:01.638196   CLWB - CLWB instruction                                 = 0 (0)
+00:00:01.638196   INTEL_PT - Intel Processor Trace                        = 0 (0)
+00:00:01.638197   AVX512PF - AVX512 Prefetch instructions                 = 0 (0)
+00:00:01.638197   AVX512ER - AVX512 Exponential & Reciprocal instructions = 0 (0)
+00:00:01.638198   AVX512CD - AVX512 Conflict Detection instructions       = 0 (0)
+00:00:01.638198   SHA - Secure Hash Algorithm extensions                  = 0 (0)
+00:00:01.638199   AVX512BW - Supports the AVX512BW instructions           = 0 (0)
+00:00:01.638199   AVX512VL - Supports the AVX512VL instructions           = 0 (0)
+00:00:01.638200   PREFETCHWT1 - PREFETCHWT1 instruction                   = 0 (0)
+00:00:01.638200   AVX512_VBMI - Supports the AVX512_VBMI instructions     = 0 (0)
+00:00:01.638201   UMIP - User mode insturction prevention                 = 0 (0)
+00:00:01.638201   PKU - Protection Key for Usermode pages                 = 0 (0)
+00:00:01.638202   OSPKE - CR4.PKU mirror                                  = 0 (0)
+00:00:01.638202   WAITPKG - TPAUSE, UMONITOR & UMWAIT support             = 0 (0)
+00:00:01.638203   AVX512_VBMI2 - Supports the AVX512_VBMI2 instructions   = 0 (0)
+00:00:01.638203   CET_SS - CET shadow stack support                       = 0 (0)
+00:00:01.638204   GFNI - Supports the GFNI instruction set                = 0 (0)
+00:00:01.638204   VAES - Supports the VEX encoded AES instruction set     = 0 (0)
+00:00:01.638204   VPCLMULQDQ - Supports the VPCLMULQDQ instruction        = 0 (0)
+00:00:01.638205   AVX512_VNNI - Supports the AVX512_VNNI instructions     = 0 (0)
+00:00:01.638205   AVX512_BITALG - Supports the AVX512_BITALG instructions = 0 (0)
+00:00:01.638206   TME_EN - Supports 4 IA32_TME_ MSRs                      = 0 (0)
+00:00:01.638206   AVX512_VPOPCNTDQ - Supports the AVX512_VPOPCNTDQ instructions = 0 (0)
+00:00:01.638207   LA57 - 57-bit linear addresses                          = 0 (0)
+00:00:01.638207   MAWAU - Value used by BNDLDX & BNDSTX                   = 0x0 (0x0)
+00:00:01.638208   RDPID - Read processor ID support                       = 0 (0)
+00:00:01.638208   KEY_LOCKER - Supports Key Locker                        = 0 (0)
+00:00:01.638209   BUS_LOCK_DETECT - Supports OS bus-lock detection        = 0 (0)
+00:00:01.638209   CLDEMOTE - Supports cache line demote                   = 0 (0)
+00:00:01.638210   MOVDIRI - Supports the MOVDIRI instruction              = 0 (0)
+00:00:01.638212   MOVDIRI64B - Supports the MOVDIRI64B instruction        = 0 (0)
+00:00:01.638212   ENQCMD - Supports the Eqnqueue Stores                   = 0 (0)
+00:00:01.638213   SGX_LC - Supports SGX Launch Configuration              = 0 (0)
+00:00:01.638213   PKS - Supports protection keys for supervisor pages     = 0 (0)
+00:00:01.638214   SGX_KEYS - Supports Attestation Service for Intel SGX   = 0 (0)
+00:00:01.638214   AVX512_4VNNIW - Supports the AVX512_4VNNIW instructions = 0 (0)
+00:00:01.638214   AVX512_4FMAPS - Supports the AVX512_4FMAPS instructions = 0 (0)
+00:00:01.638215   FAST_SHORT_REP_MOVSB - Supports fast short REP MOVSB    = 0 (0)
+00:00:01.638215   UINTR - Supports user interrupts                        = 0 (0)
+00:00:01.638216   AVX512_VP2INTERSECT - Supports the AVX512_VP2INTERSECT instr. = 0 (0)
+00:00:01.638216   MCU_OPT_CTRL - Supports IA32_MCU_OPT_CTRL               = 0 (0)
+00:00:01.638217   MD_CLEAR - Supports MDS related buffer clearing         = 1 (1)
+00:00:01.638217   RTM_ALWAYS_ABORT - XBEGIN always aborts and does fallback = 0 (0)
+00:00:01.638218   RTM_FORCE_ABORT - Supports IA32_TSX_FORCE_ABORT         = 0 (0)
+00:00:01.638218   SERIALIZE - Supports the SERIALIZE instruction          = 0 (0)
+00:00:01.638218   HYBRID - Identifiers the CPU as a hybrid part           = 0 (0)
+00:00:01.638219   TSXLDTRK - Supports susp/resume of TSX ld addr tracking = 0 (0)
+00:00:01.638219   PCONFIG - Supports the PCONFIG instruction              = 0 (0)
+00:00:01.638220   ARCH_LBRS - Supports architectural LBRs                 = 0 (0)
+00:00:01.638220   CET_IBT - Supports indirect branch tracking w/ CET      = 0 (0)
+00:00:01.638221   AMX_BF16 - Supports tile comp. ops on bfloat16 number   = 0 (0)
+00:00:01.638221   AVX512_FP16 - Supports the FP16 data type with AVX512   = 0 (0)
+00:00:01.638221   AMX_TILE - Supports the tile architecture               = 0 (0)
+00:00:01.638222   AMX_INT8 - Supports tile comp. ops on 8-bit integers    = 0 (0)
+00:00:01.638222   IBRS_IBPB - IA32_SPEC_CTRL.IBRS and IA32_PRED_CMD.IBPB  = 0 (1)
+00:00:01.638223   STIBP - Supports IA32_SPEC_CTRL.STIBP                   = 0 (1)
+00:00:01.638223   FLUSH_CMD - Supports IA32_FLUSH_CMD                     = 1 (1)
+00:00:01.638224   ARCHCAP - Supports IA32_ARCH_CAP                        = 1 (1)
+00:00:01.638224   CORECAP - Supports IA32_CORE_CAP                        = 0 (0)
+00:00:01.638225   SSBD - Supports IA32_SPEC_CTRL.SSBD                     = 0 (1)
+00:00:01.638226  Sub-leaf 2
+00:00:01.638226   Mnemonic - Description                                  = Guest (Host)
+00:00:01.638226   PSFD - Supports IA32_SPEC_CTRL[7] (PSFD)                = 0 (0)
+00:00:01.638227   IPRED_CTRL - Supports IA32_SPEC_CTRL[4:3] (IPRED_DIS)   = 0 (0)
+00:00:01.638227   RRSBA_CTRL - Supports IA32_SPEC_CTRL[6:5] (RRSBA_DIS)   = 0 (0)
+00:00:01.638228   DDPD_U - Supports IA32_SPEC_CTRL[8] (DDPD_U)            = 0 (0)
+00:00:01.638228   BHI_CTRL - Supports IA32_SPEC_CTRL[10] (BHI_DIS_S)      = 0 (0)
+00:00:01.638228   MCDT_NO - No MXCSR Config Dependent Timing issues       = 0 (0)
+00:00:01.638229   UC_LOCK_DIS - Supports UC-lock disable and causing #AC  = 0 (0)
+00:00:01.638229   MONITOR_MITG_NO - No MONITOR/UMONITOR power issues      = 0 (0)
+00:00:01.638230 Processor Extended State Enumeration (leaf 0xd):
+00:00:01.638230    XSAVE area cur/max size by XCR0, Guest: 0x340/0x340
+00:00:01.638231    XSAVE area cur/max size by XCR0,  Host: 0x440/0x440
+00:00:01.638231                    Valid XCR0 bits, Guest: 0x00000000`00000007 ( x87 SSE YMM_Hi128 )
+00:00:01.638232                    Valid XCR0 bits,  Host: 0x00000000`0000001f ( x87 SSE YMM_Hi128 BNDREGS BNDCSR )
+00:00:01.638234                     XSAVE features, Guest
+00:00:01.638234                     XSAVE features,  Host XSAVEOPT XSAVEC XGETBC1 XSAVES
+00:00:01.638235       XSAVE area cur size XCR0|XSS, Guest: 0x3c0
+00:00:01.638235       XSAVE area cur size XCR0|XSS,  Host: 0x3c0
+00:00:01.638236                Valid IA32_XSS bits, Guest: 0x00000000`00000000
+00:00:01.638236                Valid IA32_XSS bits,  Host: 0x00000000`00000000
+00:00:01.638237   State #2, Guest: off=0x0240, cb=0x0100 IA32_XSS-bit -- YMM_Hi128
+00:00:01.638238   State #2,  Host:  off=0x0240, cb=0x0100 IA32_XSS-bit -- YMM_Hi128
+00:00:01.638239   State #3,  Host:  off=0x03c0, cb=0x0040 IA32_XSS-bit -- BNDREGS
+00:00:01.638239   State #4,  Host:  off=0x0400, cb=0x0040 IA32_XSS-bit -- BNDCSR
+00:00:01.638242          Raw Hypervisor CPUID Leaves
+00:00:01.638242      Leaf/sub-leaf  eax      ebx      ecx      edx
+00:00:01.638243 Gst: 40000000/0000  40000001 4b4d564b 564b4d56 0000004d
+00:00:01.638243 Hst:                4000000c 7263694d 666f736f 76482074
+00:00:01.638244 Gst: 40000001/0000  01000089 00000000 00000000 00000000
+00:00:01.638244 Hst:                31237648 00000000 00000000 00000000
+00:00:01.638245 Hst: 40000002/0000  000065f4 000a0000 0000000a 00002808
+00:00:01.638246 Hst: 40000003/0000  00003fff 002bb9ff 00000222 7dfefbf6
+00:00:01.638246 Hst: 40000004/0000  00960e14 00000000 0000002e 00000000
+00:00:01.638247 Hst: 40000005/0000  00000800 00000800 00000ba0 00000000
+00:00:01.638247 Hst: 40000006/0000  09f200af 00000027 00000000 00000000
+00:00:01.638248 Hst: 40000007/0000  80000007 0000000b 00000000 00000000
+00:00:01.638248 Hst: 40000008/0000  00000000 00000000 00000000 00000000
+00:00:01.638249 Hst: 40000009/0000  00000000 00000000 00000000 00000000
+00:00:01.638249 Hst: 4000000a/0000  00000000 00000000 00000000 00000000
+00:00:01.638250 Hst: 4000000b/0000  001ff002 00000000 00000000 00000000
+00:00:01.638250 Hst: 4000000c/0000  00000000 00000000 00000000 00000000
+00:00:01.638251          Raw Extended CPUID Leaves
+00:00:01.638251      Leaf/sub-leaf  eax      ebx      ecx      edx
+00:00:01.638251 Gst: 80000000/0000  80000008 00000000 00000000 00000000
+00:00:01.638252 Hst:                80000008 00000000 00000000 00000000
+00:00:01.638252 Gst: 80000001/0000  00000000 00000000 00000121 28100800
+00:00:01.638253 Hst:                00000000 00000000 00000121 2c100800
+00:00:01.638253 Gst: 80000002/0000  65746e49 2952286c 726f4320 4d542865
+00:00:01.638254 Hst:                65746e49 2952286c 726f4320 4d542865
+00:00:01.638255 Gst: 80000003/0000  37692029 3730312d 43203030 40205550
+00:00:01.638255 Hst:                37692029 3730312d 43203030 40205550
+00:00:01.638256 Gst: 80000004/0000  392e3220 7a484730 00000000 00000000
+00:00:01.638256 Hst:                392e3220 7a484730 00000000 00000000
+00:00:01.638257 Gst: 80000005/0000  00000000 00000000 00000000 00000000
+00:00:01.638257 Hst:                00000000 00000000 00000000 00000000
+00:00:01.638258 Gst: 80000006/0000  00000000 00000000 01006040 00000000
+00:00:01.638258 Hst:                00000000 00000000 01006040 00000000
+00:00:01.638259 Gst: 80000007/0000  00000000 00000000 00000000 00000100
+00:00:01.638259 Hst:                00000000 00000000 00000000 00000100
+00:00:01.638260 Gst: 80000008/0000  00003027 00000000 00000000 00000000
+00:00:01.638260 Hst:                00003027 00000000 00000000 00000000
+00:00:01.638261 Ext Name:                        
+00:00:01.638261 Ext Supports:                    0x80000000-0x80000008
+00:00:01.638261 Family:                          0  	Extended: 0 	Effective: 0
+00:00:01.638262 Model:                           0  	Extended: 0 	Effective: 0
+00:00:01.638262 Stepping:                        0
+00:00:01.638262 Brand ID:                        0x000
+00:00:01.638263 Ext Features
+00:00:01.638263   Mnemonic - Description                                  = Guest (Host)
+00:00:01.638263   FPU - x87 FPU on Chip                                   = 0 (0)
+00:00:01.638265   VME - Virtual 8086 Mode Enhancements                    = 0 (0)
+00:00:01.638266   DE - Debugging extensions                               = 0 (0)
+00:00:01.638266   PSE - Page Size Extension                               = 0 (0)
+00:00:01.638267   TSC - Time Stamp Counter                                = 0 (0)
+00:00:01.638268   MSR - K86 Model Specific Registers                      = 0 (0)
+00:00:01.638268   PAE - Physical Address Extension                        = 0 (0)
+00:00:01.638269   MCE - Machine Check Exception                           = 0 (0)
+00:00:01.638269   CX8 - CMPXCHG8B instruction                             = 0 (0)
+00:00:01.638270   APIC - APIC On-Chip                                     = 0 (0)
+00:00:01.638270   SEP - SYSCALL/SYSRET                                    = 1 (1)
+00:00:01.638271   MTRR - Memory Type Range Registers                      = 0 (0)
+00:00:01.638272   PGE - PTE Global Bit                                    = 0 (0)
+00:00:01.638272   MCA - Machine Check Architecture                        = 0 (0)
+00:00:01.638273   CMOV - Conditional Move instructions                    = 0 (0)
+00:00:01.638273   PAT - Page Attribute Table                              = 0 (0)
+00:00:01.638274   PSE-36 - 36-bit Page Size Extension                     = 0 (0)
+00:00:01.638274   NX - No-Execute/Execute-Disable                         = 1 (1)
+00:00:01.638275   AXMMX - AMD Extensions to MMX instructions              = 0 (0)
+00:00:01.638275   MMX - Intel MMX Technology                              = 0 (0)
+00:00:01.638276   FXSR - FXSAVE and FXRSTOR Instructions                  = 0 (0)
+00:00:01.638276   FFXSR - AMD fast FXSAVE and FXRSTOR instructions        = 0 (0)
+00:00:01.638277   Page1GB - 1 GB large page                               = 0 (1)
+00:00:01.638278   RDTSCP - RDTSCP instruction                             = 1 (1)
+00:00:01.638278   LM - AMD64 Long Mode                                    = 1 (1)
+00:00:01.638279   3DNOWEXT - AMD Extensions to 3DNow                      = 0 (0)
+00:00:01.638279   3DNOW - AMD 3DNow                                       = 0 (0)
+00:00:01.638280   LahfSahf - LAHF/SAHF support in 64-bit mode             = 1 (1)
+00:00:01.638280   CmpLegacy - Core multi-processing legacy mode           = 0 (0)
+00:00:01.638281   SVM - AMD Secure Virtual Machine extensions             = 0 (0)
+00:00:01.638281   EXTAPIC - AMD Extended APIC registers                   = 0 (0)
+00:00:01.638282   CR8L - AMD LOCK MOV CR0 means MOV CR8                   = 0 (0)
+00:00:01.638282   ABM - AMD Advanced Bit Manipulation                     = 1 (1)
+00:00:01.638283   SSE4A - SSE4A instructions                              = 0 (0)
+00:00:01.638283   MISALIGNSSE - AMD Misaligned SSE mode                   = 0 (0)
+00:00:01.638284   3DNOWPRF - AMD PREFETCH and PREFETCHW instructions      = 1 (1)
+00:00:01.638284   OSVW - AMD OS Visible Workaround                        = 0 (0)
+00:00:01.638285   IBS - Instruct Based Sampling                           = 0 (0)
+00:00:01.638285   XOP - Extended Operation support                        = 0 (0)
+00:00:01.638286   SKINIT - SKINIT, STGI, and DEV support                  = 0 (0)
+00:00:01.638286   WDT - AMD Watchdog Timer support                        = 0 (0)
+00:00:01.638287   LWP - Lightweight Profiling support                     = 0 (0)
+00:00:01.638287   FMA4 - Four operand FMA instruction support             = 0 (0)
+00:00:01.638288   TCE - Translation Cache Extension support               = 0 (0)
+00:00:01.638288   NodeId - NodeId in MSR C001_100C                        = 0 (0)
+00:00:01.638289   TBM - Trailing Bit Manipulation instructions            = 0 (0)
+00:00:01.638289   TOPOEXT - Topology Extensions                           = 0 (0)
+00:00:01.638290   PRFEXTCORE - Performance Counter Extensions support     = 0 (0)
+00:00:01.638290   PRFEXTNB - NB Performance Counter Extensions support    = 0 (0)
+00:00:01.638291   DATABPEXT - Data-access Breakpoint Extension            = 0 (0)
+00:00:01.638291   PERFTSC - Performance Time Stamp Counter                = 0 (0)
+00:00:01.638292   PCX_L2I - L2I/L3 Performance Counter Extensions         = 0 (0)
+00:00:01.638292   MONITORX - MWAITX and MONITORX instructions             = 0 (0)
+00:00:01.638293   AddrMaskExt - BP Addressing masking extended to bit 31  = 0 (0)
+00:00:01.638293 Full Name:                       "Intel(R) Core(TM) i7-10700 CPU @ 2.90GHz"
+00:00:01.638294 TLB 2/4M Instr/Uni:              res0     0 entries
+00:00:01.638294 TLB 2/4M Data:                   res0     0 entries
+00:00:01.638294 TLB 4K Instr/Uni:                res0     0 entries
+00:00:01.638295 TLB 4K Data:                     res0     0 entries
+00:00:01.638295 L1 Instr Cache Line Size:        0 bytes
+00:00:01.638295 L1 Instr Cache Lines Per Tag:    0
+00:00:01.638295 L1 Instr Cache Associativity:    res0  
+00:00:01.638296 L1 Instr Cache Size:             0 KB
+00:00:01.638296 L1 Data Cache Line Size:         0 bytes
+00:00:01.638296 L1 Data Cache Lines Per Tag:     0
+00:00:01.638296 L1 Data Cache Associativity:     res0  
+00:00:01.638296 L1 Data Cache Size:              0 KB
+00:00:01.638297 L2 TLB 2/4M Instr/Uni:           off       0 entries
+00:00:01.638297 L2 TLB 2/4M Data:                off       0 entries
+00:00:01.638297 L2 TLB 4K Instr/Uni:             off       0 entries
+00:00:01.638297 L2 TLB 4K Data:                  off       0 entries
+00:00:01.638298 L2 Cache Line Size:              64 bytes
+00:00:01.638298 L2 Cache Lines Per Tag:          0
+00:00:01.638298 L2 Cache Associativity:          8 way 
+00:00:01.638298 L2 Cache Size:                   256 KB
+00:00:01.638299 L3 Cache Line Size:              0 bytes
+00:00:01.638299 L3 Cache Lines Per Tag:          0
+00:00:01.638299 L3 Cache Associativity:          off   
+00:00:01.638299 L3 Cache Size:                   0 KB
+00:00:01.638300 APM Features EDX
+00:00:01.638300   Mnemonic - Description                                  = Guest (Host)
+00:00:01.638302   TS - Temperature Sensor                                 = 0 (0)
+00:00:01.638302   FID - Frequency ID control                              = 0 (0)
+00:00:01.638303   VID - Voltage ID control                                = 0 (0)
+00:00:01.638303   TTP - Thermal Trip                                      = 0 (0)
+00:00:01.638304   TM - Hardware Thermal Control (HTC)                     = 0 (0)
+00:00:01.638304   100MHzSteps - 100 MHz Multiplier control                = 0 (0)
+00:00:01.638305   HwPstate - Hardware P-state control                     = 0 (0)
+00:00:01.638306   TscInvariant - Invariant Time Stamp Counter             = 1 (1)
+00:00:01.638306   CPB - Core Performance Boost                            = 0 (0)
+00:00:01.638307   EffFreqRO - Read-only Effective Frequency Interface     = 0 (0)
+00:00:01.638307   ProcFdbkIf - Processor Feedback Interface               = 0 (0)
+00:00:01.638308   ProcPwrRep - Core power reporting interface support     = 0 (0)
+00:00:01.638308   ConnectedStandby - Connected Standby                    = 0 (0)
+00:00:01.638308   RAPL - Running average power limit                      = 0 (0)
+00:00:01.638309 Physical Address Width:          39 bits
+00:00:01.638309 Virtual Address Width:           48 bits
+00:00:01.638310 Max page count for INVLPGB:      0x3027
+00:00:01.638310 Max ECX for RDPRU:               0x0
+00:00:01.638311 ********************* End of CPUID dump *********************
+00:00:01.638354 VMEmt: Halt method global1 (5)
+00:00:01.638418 VMEmt: HaltedGlobal1 config: cNsSpinBlockThresholdCfg=50000
+00:00:01.638435 Changing the VM state from 'CREATING' to 'CREATED'
+00:00:01.639342 NAT: DNS settings changed, triggering update
+00:00:01.639352 NAT DNS Update: Stored 16820416 as nameserver #0
+00:00:01.639355 NAT DNS Update: Stored 1 total nameservers
+00:00:01.639692 Changing the VM state from 'CREATED' to 'POWERING_ON'
+00:00:01.639788 VMSVGA3d: cap[0]=0x00000000 {3D}
+00:00:01.639790 VMSVGA3d: cap[1]=0x00000000 {MAX_LIGHTS}
+00:00:01.639791 VMSVGA3d: cap[2]=0x00000000 {MAX_TEXTURES}
+00:00:01.639791 VMSVGA3d: cap[3]=0x00000000 {MAX_CLIP_PLANES}
+00:00:01.639792 VMSVGA3d: cap[4]=0x00000000 {VERTEX_SHADER_VERSION}
+00:00:01.639792 VMSVGA3d: cap[5]=0x00000000 {VERTEX_SHADER}
+00:00:01.639792 VMSVGA3d: cap[6]=0x00000000 {FRAGMENT_SHADER_VERSION}
+00:00:01.639793 VMSVGA3d: cap[7]=0x00000000 {FRAGMENT_SHADER}
+00:00:01.639793 VMSVGA3d: cap[8]=0x00000000 {MAX_RENDER_TARGETS}
+00:00:01.639793 VMSVGA3d: cap[9]=0x00000000 {S23E8_TEXTURES}
+00:00:01.639794 VMSVGA3d: cap[10]=0x00000000 {S10E5_TEXTURES}
+00:00:01.639794 VMSVGA3d: cap[11]=0x00000000 {MAX_FIXED_VERTEXBLEND}
+00:00:01.639794 VMSVGA3d: cap[12]=0x00000000 {D16_BUFFER_FORMAT}
+00:00:01.639794 VMSVGA3d: cap[13]=0x00000000 {D24S8_BUFFER_FORMAT}
+00:00:01.639795 VMSVGA3d: cap[14]=0x00000000 {D24X8_BUFFER_FORMAT}
+00:00:01.639795 VMSVGA3d: cap[15]=0x00000000 {QUERY_TYPES}
+00:00:01.639795 VMSVGA3d: cap[16]=0x00000000 {TEXTURE_GRADIENT_SAMPLING}
+00:00:01.639796 VMSVGA3d: cap[17]=0.000000 {MAX_POINT_SIZE}
+00:00:01.639796 VMSVGA3d: cap[18]=0x00000000 {MAX_SHADER_TEXTURES}
+00:00:01.639796 VMSVGA3d: cap[19]=0x00004000 {MAX_TEXTURE_WIDTH}
+00:00:01.639797 VMSVGA3d: cap[20]=0x00004000 {MAX_TEXTURE_HEIGHT}
+00:00:01.639797 VMSVGA3d: cap[21]=0x00000000 {MAX_VOLUME_EXTENT}
+00:00:01.639798 VMSVGA3d: cap[22]=0x00000000 {MAX_TEXTURE_REPEAT}
+00:00:01.639798 VMSVGA3d: cap[23]=0x00000000 {MAX_TEXTURE_ASPECT_RATIO}
+00:00:01.639798 VMSVGA3d: cap[24]=0x00000000 {MAX_TEXTURE_ANISOTROPY}
+00:00:01.639799 VMSVGA3d: cap[25]=0x00000000 {MAX_PRIMITIVE_COUNT}
+00:00:01.639799 VMSVGA3d: cap[26]=0x00000000 {MAX_VERTEX_INDEX}
+00:00:01.639799 VMSVGA3d: cap[27]=0x00000000 {MAX_VERTEX_SHADER_INSTRUCTIONS}
+00:00:01.639799 VMSVGA3d: cap[28]=0x00000000 {MAX_FRAGMENT_SHADER_INSTRUCTIONS}
+00:00:01.639800 VMSVGA3d: cap[29]=0x00000000 {MAX_VERTEX_SHADER_TEMPS}
+00:00:01.639800 VMSVGA3d: cap[30]=0x00000000 {MAX_FRAGMENT_SHADER_TEMPS}
+00:00:01.639800 VMSVGA3d: cap[31]=0x00000000 {TEXTURE_OPS}
+00:00:01.639801 VMSVGA3d: cap[32]=0x00000000 {SURFACEFMT_X8R8G8B8}
+00:00:01.639801 VMSVGA3d: cap[33]=0x00000000 {SURFACEFMT_A8R8G8B8}
+00:00:01.639801 VMSVGA3d: cap[34]=0x00000000 {SURFACEFMT_A2R10G10B10}
+00:00:01.639802 VMSVGA3d: cap[35]=0x00000000 {SURFACEFMT_X1R5G5B5}
+00:00:01.639802 VMSVGA3d: cap[36]=0x00000000 {SURFACEFMT_A1R5G5B5}
+00:00:01.639802 VMSVGA3d: cap[37]=0x00000000 {SURFACEFMT_A4R4G4B4}
+00:00:01.639802 VMSVGA3d: cap[38]=0x00000000 {SURFACEFMT_R5G6B5}
+00:00:01.639803 VMSVGA3d: cap[39]=0x00000000 {SURFACEFMT_LUMINANCE16}
+00:00:01.639803 VMSVGA3d: cap[40]=0x00000000 {SURFACEFMT_LUMINANCE8_ALPHA8}
+00:00:01.639803 VMSVGA3d: cap[41]=0x00000000 {SURFACEFMT_ALPHA8}
+00:00:01.639804 VMSVGA3d: cap[42]=0x00000000 {SURFACEFMT_LUMINANCE8}
+00:00:01.639804 VMSVGA3d: cap[43]=0x00000000 {SURFACEFMT_Z_D16}
+00:00:01.639804 VMSVGA3d: cap[44]=0x00000000 {SURFACEFMT_Z_D24S8}
+00:00:01.639805 VMSVGA3d: cap[45]=0x00000000 {SURFACEFMT_Z_D24X8}
+00:00:01.639805 VMSVGA3d: cap[46]=0x00000000 {SURFACEFMT_DXT1}
+00:00:01.639805 VMSVGA3d: cap[47]=0x00000000 {SURFACEFMT_DXT2}
+00:00:01.639805 VMSVGA3d: cap[48]=0x00000000 {SURFACEFMT_DXT3}
+00:00:01.639806 VMSVGA3d: cap[49]=0x00000000 {SURFACEFMT_DXT4}
+00:00:01.639806 VMSVGA3d: cap[50]=0x00000000 {SURFACEFMT_DXT5}
+00:00:01.639806 VMSVGA3d: cap[51]=0x00000000 {SURFACEFMT_BUMPX8L8V8U8}
+00:00:01.639807 VMSVGA3d: cap[52]=0x00000000 {SURFACEFMT_A2W10V10U10}
+00:00:01.639807 VMSVGA3d: cap[53]=0x00000000 {SURFACEFMT_BUMPU8V8}
+00:00:01.639807 VMSVGA3d: cap[54]=0x00000000 {SURFACEFMT_Q8W8V8U8}
+00:00:01.639807 VMSVGA3d: cap[55]=0x00000000 {SURFACEFMT_CxV8U8}
+00:00:01.639808 VMSVGA3d: cap[56]=0x00000000 {SURFACEFMT_R_S10E5}
+00:00:01.639808 VMSVGA3d: cap[57]=0x00000000 {SURFACEFMT_R_S23E8}
+00:00:01.639808 VMSVGA3d: cap[58]=0x00000000 {SURFACEFMT_RG_S10E5}
+00:00:01.639809 VMSVGA3d: cap[59]=0x00000000 {SURFACEFMT_RG_S23E8}
+00:00:01.639809 VMSVGA3d: cap[60]=0x00000000 {SURFACEFMT_ARGB_S10E5}
+00:00:01.639809 VMSVGA3d: cap[61]=0x00000000 {SURFACEFMT_ARGB_S23E8}
+00:00:01.639809 VMSVGA3d: cap[62]=0x00000000 {MISSING62}
+00:00:01.639810 VMSVGA3d: cap[63]=0x00000000 {MAX_VERTEX_SHADER_TEXTURES}
+00:00:01.639810 VMSVGA3d: cap[64]=0x00000000 {MAX_SIMULTANEOUS_RENDER_TARGETS}
+00:00:01.639810 VMSVGA3d: cap[65]=0x00000000 {SURFACEFMT_V16U16}
+00:00:01.639811 VMSVGA3d: cap[66]=0x00000000 {SURFACEFMT_G16R16}
+00:00:01.639811 VMSVGA3d: cap[67]=0x00000000 {SURFACEFMT_A16B16G16R16}
+00:00:01.639811 VMSVGA3d: cap[68]=0x00000000 {SURFACEFMT_UYVY}
+00:00:01.639811 VMSVGA3d: cap[69]=0x00000000 {SURFACEFMT_YUY2}
+00:00:01.639812 VMSVGA3d: cap[70]=0x00000000 {DEAD4}
+00:00:01.639812 VMSVGA3d: cap[71]=0x00000000 {DEAD5}
+00:00:01.639812 VMSVGA3d: cap[72]=0x00000000 {DEAD7}
+00:00:01.639813 VMSVGA3d: cap[73]=0x00000000 {DEAD6}
+00:00:01.639813 VMSVGA3d: cap[74]=0x00000000 {AUTOGENMIPMAPS}
+00:00:01.639813 VMSVGA3d: cap[75]=0x00000000 {SURFACEFMT_NV12}
+00:00:01.639813 VMSVGA3d: cap[76]=0x00000000 {DEAD10}
+00:00:01.639814 VMSVGA3d: cap[77]=0x00000000 {MAX_CONTEXT_IDS}
+00:00:01.639814 VMSVGA3d: cap[78]=0x00000000 {MAX_SURFACE_IDS}
+00:00:01.639814 VMSVGA3d: cap[79]=0x00000000 {SURFACEFMT_Z_DF16}
+00:00:01.639815 VMSVGA3d: cap[80]=0x00000000 {SURFACEFMT_Z_DF24}
+00:00:01.639815 VMSVGA3d: cap[81]=0x00000000 {SURFACEFMT_Z_D24S8_INT}
+00:00:01.639815 VMSVGA3d: cap[82]=0x00000000 {SURFACEFMT_ATI1}
+00:00:01.639816 VMSVGA3d: cap[83]=0x00000000 {SURFACEFMT_ATI2}
+00:00:01.639816 VMSVGA3d: cap[84]=0x00000000 {DEAD1}
+00:00:01.639816 VMSVGA3d: cap[85]=0x00000000 {DEAD8}
+00:00:01.639816 VMSVGA3d: cap[86]=0x00000000 {DEAD9}
+00:00:01.639817 VMSVGA3d: cap[87]=0x00000000 {LINE_AA}
+00:00:01.639817 VMSVGA3d: cap[88]=0x00000000 {LINE_STIPPLE}
+00:00:01.639817 VMSVGA3d: cap[89]=0.000000 {MAX_LINE_WIDTH}
+00:00:01.639818 VMSVGA3d: cap[90]=0.000000 {MAX_AA_LINE_WIDTH}
+00:00:01.639818 VMSVGA3d: cap[91]=0x00000000 {SURFACEFMT_YV12}
+00:00:01.639818 VMSVGA3d: cap[92]=0x00000000 {DEAD3}
+00:00:01.639819 VMSVGA3d: cap[93]=0x00000000 {TS_COLOR_KEY}
+00:00:01.639819 VMSVGA3d: cap[94]=0x00000000 {DEAD2}
+00:00:01.639819 VMSVGA3d: cap[95]=0x00000000 {DXCONTEXT}
+00:00:01.639819 VMSVGA3d: cap[96]=0x00000000 {DEAD11}
+00:00:01.639820 VMSVGA3d: cap[97]=0x00000000 {DX_MAX_VERTEXBUFFERS}
+00:00:01.639820 VMSVGA3d: cap[98]=0x00000000 {DX_MAX_CONSTANT_BUFFERS}
+00:00:01.639820 VMSVGA3d: cap[99]=0x00000000 {DX_PROVOKING_VERTEX}
+00:00:01.639821 VMSVGA3d: cap[100]=0x00000005 {DXFMT_X8R8G8B8}
+00:00:01.639821 VMSVGA3d: cap[101]=0x00000000 {DXFMT_A8R8G8B8}
+00:00:01.639821 VMSVGA3d: cap[102]=0x00000000 {DXFMT_R5G6B5}
+00:00:01.639822 VMSVGA3d: cap[103]=0x00000000 {DXFMT_X1R5G5B5}
+00:00:01.639822 VMSVGA3d: cap[104]=0x00000000 {DXFMT_A1R5G5B5}
+00:00:01.639822 VMSVGA3d: cap[105]=0x00000000 {DXFMT_A4R4G4B4}
+00:00:01.639823 VMSVGA3d: cap[106]=0x00000000 {DXFMT_Z_D32}
+00:00:01.639823 VMSVGA3d: cap[107]=0x00000000 {DXFMT_Z_D16}
+00:00:01.639823 VMSVGA3d: cap[108]=0x00000000 {DXFMT_Z_D24S8}
+00:00:01.639823 VMSVGA3d: cap[109]=0x00000000 {DXFMT_Z_D15S1}
+00:00:01.639825 VMSVGA3d: cap[110]=0x00000000 {DXFMT_LUMINANCE8}
+00:00:01.639825 VMSVGA3d: cap[111]=0x00000000 {DXFMT_LUMINANCE4_ALPHA4}
+00:00:01.639825 VMSVGA3d: cap[112]=0x00000000 {DXFMT_LUMINANCE16}
+00:00:01.639826 VMSVGA3d: cap[113]=0x00000000 {DXFMT_LUMINANCE8_ALPHA8}
+00:00:01.639826 VMSVGA3d: cap[114]=0x00000000 {DXFMT_DXT1}
+00:00:01.639826 VMSVGA3d: cap[115]=0x00000000 {DXFMT_DXT2}
+00:00:01.639826 VMSVGA3d: cap[116]=0x00000000 {DXFMT_DXT3}
+00:00:01.639827 VMSVGA3d: cap[117]=0x00000000 {DXFMT_DXT4}
+00:00:01.639827 VMSVGA3d: cap[118]=0x00000000 {DXFMT_DXT5}
+00:00:01.639827 VMSVGA3d: cap[119]=0x00000000 {DXFMT_BUMPU8V8}
+00:00:01.639828 VMSVGA3d: cap[120]=0x00000000 {DXFMT_BUMPL6V5U5}
+00:00:01.639828 VMSVGA3d: cap[121]=0x00000000 {DXFMT_BUMPX8L8V8U8}
+00:00:01.639828 VMSVGA3d: cap[122]=0x00000000 {DXFMT_FORMAT_DEAD1}
+00:00:01.639829 VMSVGA3d: cap[123]=0x00000000 {DXFMT_ARGB_S10E5}
+00:00:01.639829 VMSVGA3d: cap[124]=0x00000000 {DXFMT_ARGB_S23E8}
+00:00:01.639829 VMSVGA3d: cap[125]=0x00000000 {DXFMT_A2R10G10B10}
+00:00:01.639829 VMSVGA3d: cap[126]=0x00000000 {DXFMT_V8U8}
+00:00:01.639830 VMSVGA3d: cap[127]=0x00000000 {DXFMT_Q8W8V8U8}
+00:00:01.639830 VMSVGA3d: cap[128]=0x00000000 {DXFMT_CxV8U8}
+00:00:01.639830 VMSVGA3d: cap[129]=0x00000000 {DXFMT_X8L8V8U8}
+00:00:01.639831 VMSVGA3d: cap[130]=0x00000000 {DXFMT_A2W10V10U10}
+00:00:01.639831 VMSVGA3d: cap[131]=0x00000000 {DXFMT_ALPHA8}
+00:00:01.639831 VMSVGA3d: cap[132]=0x00000000 {DXFMT_R_S10E5}
+00:00:01.639831 VMSVGA3d: cap[133]=0x00000000 {DXFMT_R_S23E8}
+00:00:01.639832 VMSVGA3d: cap[134]=0x00000000 {DXFMT_RG_S10E5}
+00:00:01.639832 VMSVGA3d: cap[135]=0x00000000 {DXFMT_RG_S23E8}
+00:00:01.639832 VMSVGA3d: cap[136]=0x00000000 {DXFMT_BUFFER}
+00:00:01.639833 VMSVGA3d: cap[137]=0x00000000 {DXFMT_Z_D24X8}
+00:00:01.639833 VMSVGA3d: cap[138]=0x00000000 {DXFMT_V16U16}
+00:00:01.639833 VMSVGA3d: cap[139]=0x00000000 {DXFMT_G16R16}
+00:00:01.639833 VMSVGA3d: cap[140]=0x00000000 {DXFMT_A16B16G16R16}
+00:00:01.639834 VMSVGA3d: cap[141]=0x00000000 {DXFMT_UYVY}
+00:00:01.639834 VMSVGA3d: cap[142]=0x00000000 {DXFMT_YUY2}
+00:00:01.639834 VMSVGA3d: cap[143]=0x00000000 {DXFMT_NV12}
+00:00:01.639835 VMSVGA3d: cap[144]=0x00000000 {DXFMT_FORMAT_DEAD2}
+00:00:01.639835 VMSVGA3d: cap[145]=0x00000000 {DXFMT_R32G32B32A32_TYPELESS}
+00:00:01.639835 VMSVGA3d: cap[146]=0x00000000 {DXFMT_R32G32B32A32_UINT}
+00:00:01.639836 VMSVGA3d: cap[147]=0x00000000 {DXFMT_R32G32B32A32_SINT}
+00:00:01.639836 VMSVGA3d: cap[148]=0x00000000 {DXFMT_R32G32B32_TYPELESS}
+00:00:01.639836 VMSVGA3d: cap[149]=0x00000000 {DXFMT_R32G32B32_FLOAT}
+00:00:01.639836 VMSVGA3d: cap[150]=0x00000000 {DXFMT_R32G32B32_UINT}
+00:00:01.639837 VMSVGA3d: cap[151]=0x00000000 {DXFMT_R32G32B32_SINT}
+00:00:01.639837 VMSVGA3d: cap[152]=0x00000000 {DXFMT_R16G16B16A16_TYPELESS}
+00:00:01.639837 VMSVGA3d: cap[153]=0x00000000 {DXFMT_R16G16B16A16_UINT}
+00:00:01.639838 VMSVGA3d: cap[154]=0x00000000 {DXFMT_R16G16B16A16_SNORM}
+00:00:01.639838 VMSVGA3d: cap[155]=0x00000000 {DXFMT_R16G16B16A16_SINT}
+00:00:01.639838 VMSVGA3d: cap[156]=0x00000000 {DXFMT_R32G32_TYPELESS}
+00:00:01.639838 VMSVGA3d: cap[157]=0x00000000 {DXFMT_R32G32_UINT}
+00:00:01.639839 VMSVGA3d: cap[158]=0x00000000 {DXFMT_R32G32_SINT}
+00:00:01.639839 VMSVGA3d: cap[159]=0x00000000 {DXFMT_R32G8X24_TYPELESS}
+00:00:01.639839 VMSVGA3d: cap[160]=0x00000000 {DXFMT_D32_FLOAT_S8X24_UINT}
+00:00:01.639840 VMSVGA3d: cap[161]=0x00000000 {DXFMT_R32_FLOAT_X8X24}
+00:00:01.639840 VMSVGA3d: cap[162]=0x00000000 {DXFMT_X32_G8X24_UINT}
+00:00:01.639840 VMSVGA3d: cap[163]=0x00000000 {DXFMT_R10G10B10A2_TYPELESS}
+00:00:01.639841 VMSVGA3d: cap[164]=0x00000000 {DXFMT_R10G10B10A2_UINT}
+00:00:01.639841 VMSVGA3d: cap[165]=0x00000000 {DXFMT_R11G11B10_FLOAT}
+00:00:01.639841 VMSVGA3d: cap[166]=0x00000000 {DXFMT_R8G8B8A8_TYPELESS}
+00:00:01.639841 VMSVGA3d: cap[167]=0x00000000 {DXFMT_R8G8B8A8_UNORM}
+00:00:01.639842 VMSVGA3d: cap[168]=0x00000000 {DXFMT_R8G8B8A8_UNORM_SRGB}
+00:00:01.639842 VMSVGA3d: cap[169]=0x00000000 {DXFMT_R8G8B8A8_UINT}
+00:00:01.639842 VMSVGA3d: cap[170]=0x00000000 {DXFMT_R8G8B8A8_SINT}
+00:00:01.639843 VMSVGA3d: cap[171]=0x00000000 {DXFMT_R16G16_TYPELESS}
+00:00:01.639843 VMSVGA3d: cap[172]=0x00000000 {DXFMT_R16G16_UINT}
+00:00:01.639843 VMSVGA3d: cap[173]=0x00000000 {DXFMT_R16G16_SINT}
+00:00:01.639843 VMSVGA3d: cap[174]=0x00000000 {DXFMT_R32_TYPELESS}
+00:00:01.639844 VMSVGA3d: cap[175]=0x00000000 {DXFMT_D32_FLOAT}
+00:00:01.639844 VMSVGA3d: cap[176]=0x00000000 {DXFMT_R32_UINT}
+00:00:01.639844 VMSVGA3d: cap[177]=0x00000000 {DXFMT_R32_SINT}
+00:00:01.639845 VMSVGA3d: cap[178]=0x00000000 {DXFMT_R24G8_TYPELESS}
+00:00:01.639845 VMSVGA3d: cap[179]=0x00000000 {DXFMT_D24_UNORM_S8_UINT}
+00:00:01.639845 VMSVGA3d: cap[180]=0x00000000 {DXFMT_R24_UNORM_X8}
+00:00:01.639845 VMSVGA3d: cap[181]=0x00000000 {DXFMT_X24_G8_UINT}
+00:00:01.639846 VMSVGA3d: cap[182]=0x00000000 {DXFMT_R8G8_TYPELESS}
+00:00:01.639846 VMSVGA3d: cap[183]=0x00000000 {DXFMT_R8G8_UNORM}
+00:00:01.639846 VMSVGA3d: cap[184]=0x00000000 {DXFMT_R8G8_UINT}
+00:00:01.639847 VMSVGA3d: cap[185]=0x00000000 {DXFMT_R8G8_SINT}
+00:00:01.639847 VMSVGA3d: cap[186]=0x00000000 {DXFMT_R16_TYPELESS}
+00:00:01.639847 VMSVGA3d: cap[187]=0x00000000 {DXFMT_R16_UNORM}
+00:00:01.639848 VMSVGA3d: cap[188]=0x00000000 {DXFMT_R16_UINT}
+00:00:01.639848 VMSVGA3d: cap[189]=0x00000000 {DXFMT_R16_SNORM}
+00:00:01.639848 VMSVGA3d: cap[190]=0x00000000 {DXFMT_R16_SINT}
+00:00:01.639848 VMSVGA3d: cap[191]=0x00000000 {DXFMT_R8_TYPELESS}
+00:00:01.639849 VMSVGA3d: cap[192]=0x00000000 {DXFMT_R8_UNORM}
+00:00:01.639849 VMSVGA3d: cap[193]=0x00000000 {DXFMT_R8_UINT}
+00:00:01.639849 VMSVGA3d: cap[194]=0x00000000 {DXFMT_R8_SNORM}
+00:00:01.639850 VMSVGA3d: cap[195]=0x00000000 {DXFMT_R8_SINT}
+00:00:01.639850 VMSVGA3d: cap[196]=0x00000000 {DXFMT_P8}
+00:00:01.639850 VMSVGA3d: cap[197]=0x00000000 {DXFMT_R9G9B9E5_SHAREDEXP}
+00:00:01.639850 VMSVGA3d: cap[198]=0x00000000 {DXFMT_R8G8_B8G8_UNORM}
+00:00:01.639851 VMSVGA3d: cap[199]=0x00000000 {DXFMT_G8R8_G8B8_UNORM}
+00:00:01.639851 VMSVGA3d: cap[200]=0x00000000 {DXFMT_BC1_TYPELESS}
+00:00:01.639851 VMSVGA3d: cap[201]=0x00000000 {DXFMT_BC1_UNORM_SRGB}
+00:00:01.639852 VMSVGA3d: cap[202]=0x00000000 {DXFMT_BC2_TYPELESS}
+00:00:01.639852 VMSVGA3d: cap[203]=0x00000000 {DXFMT_BC2_UNORM_SRGB}
+00:00:01.639852 VMSVGA3d: cap[204]=0x00000000 {DXFMT_BC3_TYPELESS}
+00:00:01.639852 VMSVGA3d: cap[205]=0x00000000 {DXFMT_BC3_UNORM_SRGB}
+00:00:01.639853 VMSVGA3d: cap[206]=0x00000000 {DXFMT_BC4_TYPELESS}
+00:00:01.639853 VMSVGA3d: cap[207]=0x00000000 {DXFMT_ATI1}
+00:00:01.639853 VMSVGA3d: cap[208]=0x00000000 {DXFMT_BC4_SNORM}
+00:00:01.639854 VMSVGA3d: cap[209]=0x00000000 {DXFMT_BC5_TYPELESS}
+00:00:01.639854 VMSVGA3d: cap[210]=0x00000000 {DXFMT_ATI2}
+00:00:01.639854 VMSVGA3d: cap[211]=0x00000000 {DXFMT_BC5_SNORM}
+00:00:01.639855 VMSVGA3d: cap[212]=0x00000000 {DXFMT_R10G10B10_XR_BIAS_A2_UNORM}
+00:00:01.639855 VMSVGA3d: cap[213]=0x00000000 {DXFMT_B8G8R8A8_TYPELESS}
+00:00:01.639855 VMSVGA3d: cap[214]=0x00000000 {DXFMT_B8G8R8A8_UNORM_SRGB}
+00:00:01.639855 VMSVGA3d: cap[215]=0x00000000 {DXFMT_B8G8R8X8_TYPELESS}
+00:00:01.639856 VMSVGA3d: cap[216]=0x00000000 {DXFMT_B8G8R8X8_UNORM_SRGB}
+00:00:01.639856 VMSVGA3d: cap[217]=0x00000000 {DXFMT_Z_DF16}
+00:00:01.639856 VMSVGA3d: cap[218]=0x00000000 {DXFMT_Z_DF24}
+00:00:01.639857 VMSVGA3d: cap[219]=0x00000000 {DXFMT_Z_D24S8_INT}
+00:00:01.639857 VMSVGA3d: cap[220]=0x00000000 {DXFMT_YV12}
+00:00:01.639857 VMSVGA3d: cap[221]=0x00000000 {DXFMT_R32G32B32A32_FLOAT}
+00:00:01.639857 VMSVGA3d: cap[222]=0x00000000 {DXFMT_R16G16B16A16_FLOAT}
+00:00:01.639858 VMSVGA3d: cap[223]=0x00000000 {DXFMT_R16G16B16A16_UNORM}
+00:00:01.639859 VMSVGA3d: cap[224]=0x00000000 {DXFMT_R32G32_FLOAT}
+00:00:01.639860 VMSVGA3d: cap[225]=0x00000000 {DXFMT_R10G10B10A2_UNORM}
+00:00:01.639860 VMSVGA3d: cap[226]=0x00000000 {DXFMT_R8G8B8A8_SNORM}
+00:00:01.639860 VMSVGA3d: cap[227]=0x00000000 {DXFMT_R16G16_FLOAT}
+00:00:01.639861 VMSVGA3d: cap[228]=0x00000000 {DXFMT_R16G16_UNORM}
+00:00:01.639861 VMSVGA3d: cap[229]=0x00000000 {DXFMT_R16G16_SNORM}
+00:00:01.639861 VMSVGA3d: cap[230]=0x00000000 {DXFMT_R32_FLOAT}
+00:00:01.639862 VMSVGA3d: cap[231]=0x00000000 {DXFMT_R8G8_SNORM}
+00:00:01.639862 VMSVGA3d: cap[232]=0x00000000 {DXFMT_R16_FLOAT}
+00:00:01.639862 VMSVGA3d: cap[233]=0x00000000 {DXFMT_D16_UNORM}
+00:00:01.639862 VMSVGA3d: cap[234]=0x00000000 {DXFMT_A8_UNORM}
+00:00:01.639863 VMSVGA3d: cap[235]=0x00000000 {DXFMT_BC1_UNORM}
+00:00:01.639863 VMSVGA3d: cap[236]=0x00000000 {DXFMT_BC2_UNORM}
+00:00:01.639863 VMSVGA3d: cap[237]=0x00000000 {DXFMT_BC3_UNORM}
+00:00:01.639864 VMSVGA3d: cap[238]=0x00000000 {DXFMT_B5G6R5_UNORM}
+00:00:01.639864 VMSVGA3d: cap[239]=0x00000000 {DXFMT_B5G5R5A1_UNORM}
+00:00:01.639864 VMSVGA3d: cap[240]=0x00000000 {DXFMT_B8G8R8A8_UNORM}
+00:00:01.639864 VMSVGA3d: cap[241]=0x00000000 {DXFMT_B8G8R8X8_UNORM}
+00:00:01.639865 VMSVGA3d: cap[242]=0x00000000 {DXFMT_BC4_UNORM}
+00:00:01.639865 VMSVGA3d: cap[243]=0x00000000 {DXFMT_BC5_UNORM}
+00:00:01.639865 VMSVGA3d: cap[244]=0x00000000 {SM41}
+00:00:01.639866 VMSVGA3d: cap[245]=0x00000000 {MULTISAMPLE_2X}
+00:00:01.639866 VMSVGA3d: cap[246]=0x00000000 {MULTISAMPLE_4X}
+00:00:01.639866 VMSVGA3d: cap[247]=0x00000000 {MS_FULL_QUALITY}
+00:00:01.639867 VMSVGA3d: cap[248]=0x00000000 {LOGICOPS}
+00:00:01.639867 VMSVGA3d: cap[249]=0x00000000 {LOGIC_BLENDOPS}
+00:00:01.639867 VMSVGA3d: cap[250]=0x00000000 {RESERVED_1}
+00:00:01.639867 VMSVGA3d: cap[251]=0x00000000 {DXFMT_BC6H_TYPELESS}
+00:00:01.639868 VMSVGA3d: cap[252]=0x00000000 {DXFMT_BC6H_UF16}
+00:00:01.639868 VMSVGA3d: cap[253]=0x00000000 {DXFMT_BC6H_SF16}
+00:00:01.639868 VMSVGA3d: cap[254]=0x00000000 {DXFMT_BC7_TYPELESS}
+00:00:01.639869 VMSVGA3d: cap[255]=0x00000000 {DXFMT_BC7_UNORM}
+00:00:01.639869 VMSVGA3d: cap[256]=0x00000000 {DXFMT_BC7_UNORM_SRGB}
+00:00:01.639869 VMSVGA3d: cap[257]=0x00000000 {RESERVED_2}
+00:00:01.639869 VMSVGA3d: cap[258]=0x00000000 {SM5}
+00:00:01.639870 VMSVGA3d: cap[259]=0x00000000 {MULTISAMPLE_8X}
+00:00:01.639872 AIOMgr: Endpoints without assigned bandwidth groups:
+00:00:01.639911 AIOMgr:     C:\Users\<USER>\VirtualBox VMs\benchmark-vbox\benchmark-vbox.vdi
+00:00:01.640001 Changing the VM state from 'POWERING_ON' to 'RUNNING'
+00:00:01.640014 Console: Machine state changed to 'Running'
+00:00:01.642701 VMMDev: Guest Log: BIOS: VirtualBox 7.2.24
+00:00:01.642958 PCI: Setting up resources and interrupts
+00:00:01.643452 PIT: mode=2 count=0x10000 (65536) - 18.20 Hz (ch=0)
+00:00:01.661140 Display::i_handleDisplayResize: uScreenId=0 pvVRAM=0000000000000000 w=720 h=400 bpp=0 cbLine=0x0 flags=0x0 origin=0,0
+00:00:01.698574 VMMDev: Guest Log: CPUID EDX: 0x178bfbff
+00:00:01.699054 VMMDev: Guest Log: BIOS: No PCI IDE controller, not probing IDE
+00:00:01.699435 AHCI#0: Reset the HBA
+00:00:01.699441 VD#0: Cancelling all active requests
+00:00:01.699501 AHCI#0: Port 0 reset
+00:00:01.699555 VD#0: Cancelling all active requests
+00:00:01.700463 VMMDev: Guest Log: BIOS: AHCI 0-P#0: PCHS=16383/16/63 LCHS=1024/255/63 0x0000000001800000 sectors
+00:00:01.700545 AHCI#0: Port 1 reset
+00:00:01.863303 AHCI#0: Port 2 reset
+00:00:02.048816 VBoxHeadless: starting event loop
+00:00:02.061421 PIT: mode=2 count=0x48d3 (18643) - 64.00 Hz (ch=0)
+00:00:02.076003 Display::i_handleDisplayResize: uScreenId=0 pvVRAM=000001d6aca00000 w=640 h=480 bpp=32 cbLine=0xA00 flags=0x0 origin=0,0
+00:00:04.537842 PIT: mode=2 count=0x10000 (65536) - 18.20 Hz (ch=0)
+00:00:04.538055 VMMDev: Guest Log: BIOS: Boot : bseqnr=1, bootseq=0032
+00:00:04.538810 VMMDev: Guest Log: BIOS: Booting from Hard Disk...
+00:00:04.549884 Display::i_handleDisplayResize: uScreenId=0 pvVRAM=0000000000000000 w=720 h=400 bpp=0 cbLine=0x0 flags=0x0 origin=0,0
+00:00:05.152183 Display::i_handleDisplayResize: uScreenId=0 pvVRAM=000001d6aca00000 w=640 h=480 bpp=32 cbLine=0xA00 flags=0x0 origin=0,0
+00:00:07.624096 Display::i_handleDisplayResize: uScreenId=0 pvVRAM=0000000000000000 w=720 h=400 bpp=0 cbLine=0x0 flags=0x0 origin=0,0
+00:00:08.436798 GIM: KVM: VCPU  0: Enabled system-time struct. at 0x000000006a402000 - u32TscScale=0xb04ed036 i8TscShift=-1 uVersion=2 fFlags=0x1 uTsc=0x49873364e uVirtNanoTS=0x1951cb2a4 TscKHz=2904010
+00:00:08.436829 TM: Host/VM is not suitable for using TSC mode 'RealTSCOffset', request to change TSC mode ignored
+00:00:08.480961 GIM: KVM: Enabled wall-clock struct. at 0x000000006a401000 - u32Sec=1798712271 u32Nano=176350158 uVersion=2
+00:00:08.754748 PIT: mode=2 count=0x4a9 (1193) - 1000.15 Hz (ch=0)
+00:00:08.980902 PIT: mode=0 count=0x10000 (65536) - 18.20 Hz (ch=0)
+00:00:09.003429 GIM: KVM: VCPU  1: Enabled system-time struct. at 0x000000006a402040 - u32TscScale=0xb04ed036 i8TscShift=-1 uVersion=2 fFlags=0x1 uTsc=0x4fa877584 uVirtNanoTS=0x1b6e2c157 TscKHz=2904010
+00:00:09.003449 TM: Host/VM is not suitable for using TSC mode 'RealTSCOffset', request to change TSC mode ignored
+00:00:09.992406 MsrExit/0: 0010:ffffffff822c8a17/LM: RDMSR c0011029 -> 00000000 / VERR_CPUM_RAISE_GP_0
+00:00:10.447528 AHCI#0: Reset the HBA
+00:00:10.447553 VD#0: Cancelling all active requests
+00:00:10.489405 AHCI#0: Port 0 reset
+00:00:10.492608 VD#0: Cancelling all active requests

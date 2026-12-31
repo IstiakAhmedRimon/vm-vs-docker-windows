@@ -1,0 +1,34 @@
+$ docker exec benchmark-container-win sh -c "LC_ALL=C sysbench cpu --cpu-max-prime=20000 --threads=2 --time=10 --events=0 run"
+sysbench 1.0.20 (using system LuaJIT 2.1.0-beta3)
+
+Running the test with following options:
+Number of threads: 2
+Initializing random number generator from current time
+
+
+Prime numbers limit: 20000
+
+Initializing worker threads...
+
+Threads started!
+
+CPU speed:
+    events per second:  1135.31
+
+General statistics:
+    total time:                          10.0009s
+    total number of events:              11356
+
+Latency (ms):
+         min:                                    1.52
+         avg:                                    1.76
+         max:                                    3.16
+         95th percentile:                        2.11
+         sum:                                19996.95
+
+Threads fairness:
+    events (avg/stddev):           5678.0000/1.00
+    execution time (avg/stddev):   9.9985/0.00
+
+
+exit=0

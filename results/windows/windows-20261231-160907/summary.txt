@@ -1,0 +1,29 @@
+windows-20261231-160907 summary
+VirtualBox: starts=12 failed=7 failure_rate=58.3% valid_trials=5 invalid_trials=0
+DockerDesktop: starts=5 failed=0 failure_rate=0.0% valid_trials=5 invalid_trials=0
+cpu_throughput DockerDesktop: n=5 missing=0 mean=1159.7720 sd=40.4158
+cpu_throughput VirtualBox: n=5 missing=0 mean=890.4900 sd=325.7138
+disk_image_plus_rw DockerDesktop: n=5 missing=0 mean=140.0020 sd=0.0000
+disk_vdi_file_length VirtualBox: n=5 missing=0 mean=4698.0000 sd=24.9900
+idle_memory_host_delta DockerDesktop: n=5 missing=0 mean=35.6273 sd=39.6477
+idle_memory_host_delta VirtualBox: n=5 missing=0 mean=764.6406 sd=66.6020
+startup_time DockerDesktop: n=5 missing=0 mean=0.4401 sd=0.1757
+startup_time VirtualBox: n=5 missing=0 mean=21.0436 sd=0.5768
+web_mean_latency @10 DockerDesktop: n=5 missing=0 mean=2.2176 sd=0.0197
+web_mean_latency @10 VirtualBox: n=5 missing=0 mean=2.6438 sd=0.0618
+web_mean_latency @50 DockerDesktop: n=5 missing=0 mean=11.0206 sd=0.0859
+web_mean_latency @50 VirtualBox: n=5 missing=0 mean=351.9564 sd=12.8891
+web_mean_latency @100 DockerDesktop: n=5 missing=0 mean=22.0676 sd=0.1606
+web_mean_latency @100 VirtualBox: n=5 missing=0 mean=660.7432 sd=43.9995
+web_p95_latency @10 DockerDesktop: n=5 missing=0 mean=3.8000 sd=0.4472
+web_p95_latency @10 VirtualBox: n=5 missing=0 mean=4.0000 sd=0.0000
+web_p95_latency @50 DockerDesktop: n=5 missing=0 mean=13.2000 sd=0.4472
+web_p95_latency @50 VirtualBox: n=5 missing=0 mean=516.2000 sd=1.9235
+web_p95_latency @100 DockerDesktop: n=5 missing=0 mean=24.0000 sd=0.0000
+web_p95_latency @100 VirtualBox: n=5 missing=0 mean=1025.8000 sd=2.7749
+web_throughput @10 DockerDesktop: n=5 missing=0 mean=4509.5240 sd=40.1403
+web_throughput @10 VirtualBox: n=5 missing=0 mean=3783.8520 sd=90.6475
+web_throughput @50 DockerDesktop: n=5 missing=0 mean=4537.1700 sd=35.0483
+web_throughput @50 VirtualBox: n=5 missing=0 mean=142.2100 sd=5.0967
+web_throughput @100 DockerDesktop: n=5 missing=0 mean=4531.7360 sd=32.8809
+web_throughput @100 VirtualBox: n=5 missing=0 mean=151.9120 sd=10.6125
