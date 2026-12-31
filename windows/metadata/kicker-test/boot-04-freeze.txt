@@ -1,0 +1,28 @@
+# 2026-12-31T12:22:35.3695901+06:00 DIAGNOSTIC. Boot 4 froze with the kicker attached
+kicker: {"pid":26812,"vcpu":1,"attached":true,"attach_count":5,"kicks":162317,"attached_s":488.8,"kicks_per_s":332.1,"max_call_ms":29.76,"max_gap_ms":34.08,"cpu_s":19.625,"cpu_cores":0.0379,"last_error":"The virtual machine is being powered down"}
+sample 1 cpu0 rip = 0xffffffffae86b9c1 cs = 0x0010 rflags = 0x8476862f000000d3
+sample 1 cpu1 rip = 0xffffffffaf9f6f70 cs = 0x0010 rflags = 0x8476862f00000246
+sample 2 cpu0 rip = 0xffffffffae86b9c1 cs = 0x0010 rflags = 0x8476862f000000d3
+sample 2 cpu1 rip = 0xffffffffaf9f6f70 cs = 0x0010 rflags = 0x8476862f00000246
+sample 3 cpu0 rip = 0xffffffffae86b9c1 cs = 0x0010 rflags = 0x8476862f000000d3
+sample 3 cpu1 rip = 0xffffffffaf9f6f57 cs = 0x0010 rflags = 0x8476862f00000283
+sample 4 cpu0 rip = 0xffffffffae86b9c1 cs = 0x0010 rflags = 0x8476862f000000d3
+sample 4 cpu1 rip = 0xffffffffaf9f6f70 cs = 0x0010 rflags = 0x8476862f00000283
+sample 5 cpu0 rip = 0xffffffffae86b9c1 cs = 0x0010 rflags = 0x8476862f000000d3
+sample 5 cpu1 rip = 0xffffffffaf9f6f57 cs = 0x0010 rflags = 0x8476862f00000283
+sample 6 cpu0 rip = 0xffffffffae86b9c1 cs = 0x0010 rflags = 0x8476862f000000d3
+sample 6 cpu1 rip = 0xffffffffaf9f6f57 cs = 0x0010 rflags = 0x8476862f00000283
+## pause and resume
+ssh after resume=False in 35s
+Connection timed out during banner exchange
+Connection to 127.0.0.1 port 2222 timed out
+state: VMState="running"
+## VBox.log
+00:05:59.081645 AIOMgr: Endpoint for file 'C:\Users\<USER>\VirtualBox VMs\benchmark-vbox\benchmark-vbox.vdi' (flags 000c0781) created successfully
+00:05:59.083344 PDMR3Suspend: 3 148 261 ns run time
+00:05:59.083356 Changing the VM state from 'SUSPENDING' to 'SUSPENDED'
+00:05:59.083363 Console: Machine state changed to 'Paused'
+00:06:00.109134 Changing the VM state from 'SUSPENDED' to 'RESUMING'
+00:06:00.109382 AIOMgr: Endpoint for file 'C:\Users\<USER>\VirtualBox VMs\benchmark-vbox\benchmark-vbox.vdi' (flags 000c0723) created successfully
+00:06:00.110276 Changing the VM state from 'RESUMING' to 'RUNNING'
+00:06:00.110289 Console: Machine state changed to 'Running'

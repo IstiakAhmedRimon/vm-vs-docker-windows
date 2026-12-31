@@ -1,0 +1,2 @@
+DIAGNOSTIC ONLY, NOT A RESULT
+{"pid": 26812, "vcpu": 1, "attached": false, "attach_count": 5, "kicks": 194748, "attached_s": 586.9, "kicks_per_s": 331.8, "max_call_ms": 29.76, "max_gap_ms": 34.08, "cpu_s": 23.625, "cpu_cores": 0.0384, "last_error": "The virtual machine is being powered down"}

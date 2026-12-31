@@ -217,3 +217,33 @@ Notes:
 Next: turn automatic updates off, install Nginx (`windows/scripts/vm-step-b.sh`), and check whether web serving is stable before deciding on another VirtualBox version.
 
 Evidence: `windows/metadata/stall-trials/`, including every failed output and screenshot.
+
+### Nginx on the VM (31 December 2026)
+
+The user ran both sudo steps. Automatic updates are off (turn on again after the benchmark with `vm-updates.sh on`). Port 8081 gives HTTP 200, 3480 bytes; the page and `nginx.conf` hashes match the source; Nginx 1.24.0-2ubuntu7.23 and Sysbench 1.0.20+ds-6build2 match the container. One short diagnostic web check without the kicker: 1000 requests at concurrency 10, 0 failed.
+
+### Timer workaround ("kicker") test (31 December 2026, from 12:11)
+
+Status: **FAIL. The workaround helps but is not reliable enough.** Diagnostics only, not results.
+
+The stalls match VirtualBox issue 1003 (https://github.com/VirtualBox/virtualbox/issues/1003, open): VirtualBox runs all timers on the last vCPU, and on the Windows hypervisor that vCPU can stay in guest code so the timers stop. Others report it on 7.2.24, including the boot hang (the kernel's raid6 benchmark waits for a timer tick).
+
+`windows/scripts/vm_timer_kicker.ps1` is our own script. It reads one register of the last vCPU about every 2 ms through VirtualBox's COM interface and changes no setting. The VM kept its baseline settings.
+
+| Check | Rule | Result |
+|---|---|---|
+| Clean boots | 10 of 10 | 3 clean, then boot 4 froze: FAIL |
+| Page after start | correct page | boots 1 to 4: 21.58, 21.40, 20.66, 20.92 s |
+| Three sysbench runs | pause < 0.5 s, drift < 1% | not run, stopped after the failure |
+| Web at 10, 50, 100 | 0 failures | not run |
+| Lockups | none | none in boots 1 to 3; boot 4 could not be read |
+| Kicker's own CPU | record only | 0.038 cores on average, 332 reads per second, longest gap 34 ms |
+
+- **It did help:** a VM hung at boot without the kicker served the page 5.4 s after the kicker was attached.
+- **Boot 4:** the page was served once, then the VM stopped answering web and SSH and ignored clean shutdown, while the kicker was attached and reading. One core stayed busy. vCPU 0 stayed at one address with interrupts disabled, and pause/resume did not help. This does not look like the timer problem; the cause is unknown, and the kicker itself is not ruled out.
+- **Invalid first run:** the first version waited for state number 5, but "running" is 6 in VirtualBox 7.2, so it never attached. Those two boots (one good, one hung) say nothing about the kicker. Kept in `invalid-kicker-never-attached/`.
+- No forced power-off was used in this test. The VM is still frozen from boot 4 and waits for the user's decision, because this was not a confirmed boot hang.
+
+VirtualBox 7.1.18, the latest 7.1 release, has the same timer code as 7.2.24 (`TM.cpp`, `TMAll.cpp` and the NEM run loop were compared), so it is unlikely to fix the stalls. A test plan was given to the user. Nothing was reinstalled.
+
+Evidence: `windows/metadata/vm-web-verify.txt` and `windows/metadata/kicker-test/`.

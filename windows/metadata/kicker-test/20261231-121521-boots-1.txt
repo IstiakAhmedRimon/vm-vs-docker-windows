@@ -1,0 +1,4 @@
+DIAGNOSTIC ONLY, NOT A RESULT
+{"boot": 1, "clean": true, "shutdown": "clean shutdown in 6 s", "page_ok_s": 21.58, "kicks": 5495, "lockups": 0, "vbox_timer_lines": 0}
+{"boot": 2, "clean": true, "shutdown": "clean shutdown in 25 s", "page_ok_s": 21.4, "kicks": 5499, "lockups": 0, "vbox_timer_lines": 0}
+kicker: {"pid": 26812, "vcpu": 1, "attached": true, "attach_count": 3, "kicks": 23696, "attached_s": 69.2, "kicks_per_s": 342.6, "max_call_ms": 12.28, "max_gap_ms": 12.7, "cpu_s": 4.766, "cpu_cores": 0.0569, "last_error": "The virtual machine is being powered down"}

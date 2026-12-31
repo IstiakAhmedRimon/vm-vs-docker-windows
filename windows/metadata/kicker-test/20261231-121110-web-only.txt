@@ -1,0 +1,2 @@
+DIAGNOSTIC ONLY, NOT A RESULT
+{"requests": 1000, "concurrency": 10, "failed": 0, "reasons": [], "seconds": 0.38, "median_ms": 2.75, "p99_ms": 15.03, "max_ms": 73.7}
