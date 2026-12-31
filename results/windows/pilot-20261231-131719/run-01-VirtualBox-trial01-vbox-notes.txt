@@ -1,0 +1,6 @@
+00:00:00.919455 HM: HMR3Init: Attempting fall back to NEM: VT-x is not available
+00:00:01.044661 NEM: Created partition 00000262a21be7b0. APIC emulation mode: VirtualBox
+00:00:01.100650 EMR3Init: fIemExecutesAll=false fGuruOnTripleFault=true
+00:00:01.694161 VMEmt: Halt method global1 (5)
+00:00:56.095540 VMMDev: vmmDevHeartbeatFlatlinedTimer: Guest seems to be unresponsive. Last heartbeat received 10 seconds ago
+00:00:56.272821 drvNATAsyncIoThread: Wakeup socket read error in poll loop: 10040

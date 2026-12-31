@@ -1,0 +1,12 @@
+# 2026-12-31T13:15:48.547763+06:00 final settings check, not a result
+clean shutdown in 4 s
+settings that differ from the baseline: []
+boot 1: correct page after 16.1 s
+2
+BOOT_IMAGE=/boot/vmlinuz-6.8.0-163-generic root=UUID=2dc2d5e2-b1c6-440a-82a5-bb5b49087dd5 ro
+7a303135d547283065657909a776bdc3bde0564c189147a931e397fc8a43fd9b  /var/www/html/index.html
+f9ea18ab08eecbdb028a5f83a356d64f8ed239b482d432c9c304d26b0e68ddab  /etc/nginx/nginx.conf
+disabled
+disabled
+clean shutdown in 7 s
+FINAL BASELINE PASS

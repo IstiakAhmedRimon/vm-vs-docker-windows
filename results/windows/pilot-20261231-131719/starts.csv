@@ -1,0 +1,3 @@
+study_id,run,trial,environment,attempt,time,result,seconds,start_command_s,note
+pilot-20261231-131719,1,1,VirtualBox,1,2026-12-31T13:17:32.512141+06:00,success,21.245619,4.537,
+pilot-20261231-131719,1,1,DockerDesktop,1,2026-12-31T13:20:21.498941+06:00,success,0.761851,0.539,

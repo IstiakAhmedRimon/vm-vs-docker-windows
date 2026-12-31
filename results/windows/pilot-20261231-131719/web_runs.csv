@@ -1,0 +1,9 @@
+log,environment,requests,concurrency,status,wall_s,complete,failed,non_2xx,length,rps,mean_ms,p95_ms,ports_before,ports_after,time_wait_after,dynamic_ports
+run-01-VirtualBox-trial01-warmup.txt,VirtualBox,100,10,ok,0.041,100.0,0.0,0.0,3480.0,3566.84,2.804,4.0,97,97,41,16384
+run-01-VirtualBox-trial01-web-c10.txt,VirtualBox,5000,10,ok,1.325,5000.0,0.0,0.0,3480.0,3815.84,2.621,4.0,97,104,47,16384
+run-01-VirtualBox-trial01-web-c50.txt,VirtualBox,5000,50,ok,35.436,5000.0,0.0,0.0,3480.0,141.16,354.215,512.0,104,95,38,16384
+run-01-VirtualBox-trial01-web-c100.txt,VirtualBox,5000,100,ok,32.376,5000.0,0.0,0.0,3480.0,154.51,647.213,1018.0,93,95,42,16384
+run-01-DockerDesktop-trial01-warmup.txt,DockerDesktop,100,10,ok,0.040,100.0,0.0,0.0,3480.0,2371.19,4.217,3.0,105,105,47,16384
+run-01-DockerDesktop-trial01-web-c10.txt,DockerDesktop,5000,10,ok,1.112,5000.0,0.0,0.0,3480.0,4542.85,2.201,4.0,105,105,47,16384
+run-01-DockerDesktop-trial01-web-c50.txt,DockerDesktop,5000,50,ok,1.249,5000.0,0.0,0.0,3480.0,4026.62,12.417,16.0,105,106,51,16384
+run-01-DockerDesktop-trial01-web-c100.txt,DockerDesktop,5000,100,ok,1.139,5000.0,0.0,0.0,3480.0,4410.5,22.673,26.0,106,106,53,16384

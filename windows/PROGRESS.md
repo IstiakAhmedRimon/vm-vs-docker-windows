@@ -338,3 +338,31 @@ Evidence: `windows/metadata/third-vcpu-test/`.
 **Open item: the teacher has not been told that the Ubuntu image replaces `nginx:alpine` from the proposal.**
 
 Next: the user removes `nr_cpus=2`, then one more full pilot round runs with the final settings. The first pilot is kept.
+
+### Final settings and second pilot (31 December 2026, 13:15 to 13:21)
+
+The user removed `nr_cpus=2` and made the baseline final: 2 vCPUs, no `nr_cpus`, no kicker, no more fixes. After a clean shutdown and a new boot: nproc 2, no `nr_cpus`, settings identical to the baseline, page and config hashes correct (`windows/metadata/final-baseline/check.txt`).
+
+Pilot 2 is `results/windows/pilot-20261231-131719/`. Both pilots are kept and neither is in the dataset.
+
+| Metric | VM pilot 1 | VM pilot 2 | Docker pilot 1 | Docker pilot 2 |
+|---|---|---|---|---|
+| Startup, s | 21.180 | 21.246 | 0.652 | 0.762 |
+| Windows free-memory change, MiB | 683.5 | -42.2 | -52.1 | 94.1 |
+| `docker stats` memory, MiB | - | - | 5.961 | 6.477 |
+| Disk (different methods), MiB | 4446.0 | 4587.0 | 140.0 | 140.0 |
+| Sysbench, events/s | 1214.68 | 622.24 | 1180.28 | 1206.67 |
+| Clock drift | -0.047% | +0.060% | -0.032% | -0.012% |
+| Web at 10, req/s | 3642.63 | 3815.84 | 4412.23 | 4542.85 |
+| Web at 50, req/s | 139.08 | 141.16 | 4112.70 | 4026.62 |
+| Web at 100, req/s | 151.84 | 154.51 | 4338.53 | 4410.50 |
+
+- Every web run: 5000 complete, 0 failed. No failed start in either pilot. At most 106 of 16384 dynamic ports in use before or after a run.
+- **VM sysbench halved in pilot 2** because one thread did all 6224 events and the other none. Clock drift was fine, so the trial is valid by the fixed rules and the rules were not changed.
+- **The free-memory metric is noisy with apps open.** Free memory moved by about 470 MiB during the five samples after the VM start in pilot 2. Close other apps for the official run.
+
+### Windows check before the official run (read-only)
+
+No restart pending. One optional Intel PCIe driver is offered and not downloaded. Sleep, hibernate and display timeout on mains power: never. Power plan: Balanced. Free RAM 5.25 GiB with browsers, VS Code, Notion and Slack open; C: 35.6 GiB, D: 210.8 GiB free. VM and container off, Docker Desktop running.
+
+Next: the user runs the official five rounds alone (Phase 6). Not started.

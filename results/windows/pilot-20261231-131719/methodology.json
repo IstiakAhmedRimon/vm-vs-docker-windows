@@ -1,0 +1,50 @@
+{
+ "study_id": "pilot-20261231-131719",
+ "date": "2026-12-31T13:17:24.295071+06:00",
+ "official": false,
+ "git_commit": "393a7c2455158a5d96731c0dde8fb90713bdc4d6",
+ "git_dirty": false,
+ "script_sha256": {
+  "run_benchmarks.py": "81bd39aa6c96579f91796f1387495ce3f7295e5f5ec6a139f1f9ce8c14fb0cca",
+  "stall_trial.py": "8c9fda1adae64c405805722cea5dfda6499dcc3b4f6b741bdfe093a838e3458e",
+  "clock_check.py": "da7bc484bc1a169dbccfa66f41aed1c6c585a250a4de6bf87a016ed35eaa83d0"
+ },
+ "rules": "Windows benchmark: VirtualBox VM against Docker Desktop container.\n\n    python windows/scripts/run_benchmarks.py --check          start both once, verify, smoke test; no dataset\n    python windows/scripts/run_benchmarks.py --run --pilot    one full round, labelled pilot, not in the dataset\n    python windows/scripts/run_benchmarks.py --run            five valid rounds (official)\n\nFixed rules (also in windows/PROGRESS.md):\n- A start without the correct page in 180 s is a failed start. Clean shutdown is tried for\n  30 s, then only the benchmark VM/container is forced off, then 20 s wait, then retry.\n- At most 25 VM starts in total. If reached, partial data is kept and marked incomplete.\n- A VM freeze, or clock drift above 1% during sysbench, makes the whole trial invalid; it is\n  kept in invalid_results.csv and the whole trial is repeated.\n- ab timeouts and failed requests are recorded as they are and do not make a trial invalid.\n- Slow valid runs are never dropped and missing values are never filled in.\n",
+ "order": "odd rounds VirtualBox first, even rounds DockerDesktop first",
+ "limits": {
+  "start_timeout_s": 180,
+  "clean_stop_s": 30,
+  "wait_after_stop_s": 20,
+  "settle_s": 20,
+  "max_starts": {
+   "VirtualBox": 8,
+   "DockerDesktop": 8
+  },
+  "drift_pct": 1.0,
+  "freeze_after_s": 60,
+  "ab_timeout_s": 300
+ },
+ "sysbench": "LC_ALL=C sysbench cpu --cpu-max-prime=20000 --threads=2 --time=10 --events=0 run",
+ "requests": 5000,
+ "concurrency": [
+  10,
+  50,
+  100
+ ],
+ "polling_s": 0.2,
+ "client": "D:\\tools\\apache-ab\\ab.exe",
+ "endpoints": {
+  "VirtualBox": "http://127.0.0.1:8081/",
+  "DockerDesktop": "http://127.0.0.1:8080/"
+ },
+ "open_apps": [
+  "code.exe",
+  "claude.exe",
+  "msedge.exe",
+  "chrome.exe"
+ ],
+ "dynamic_ports": [
+  49152,
+  16384
+ ]
+}

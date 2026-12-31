@@ -1,0 +1,3 @@
+trial,environment,windows_s,guest_s,drift_pct,drift_wall_clock_pct,error_bound_ms,sysbench_total_s,command_windows_s
+run-01-VirtualBox-trial01,VirtualBox,10.3238,10.3300,0.0600,-0.0030,15.9,10.0015,10.2897
+run-01-DockerDesktop-trial01,DockerDesktop,10.1712,10.1700,-0.0115,-0.0018,12.8,10.0016,10.1590
