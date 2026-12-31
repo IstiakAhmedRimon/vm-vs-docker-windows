@@ -1,0 +1,3 @@
+log,environment,requests,concurrency,status,wall_s,complete,failed,non_2xx,length,rps,mean_ms,p95_ms,ports_before,ports_after,time_wait_after,dynamic_ports
+check-VirtualBox-ab.txt,VirtualBox,1000,10,ok,0.283,1000.0,0.0,0.0,3480.0,3728.0,2.682,4.0,112,112,32,16384
+check-DockerDesktop-ab.txt,DockerDesktop,1000,10,ok,0.275,1000.0,0.0,0.0,3480.0,3812.18,2.623,3.0,101,101,27,16384

@@ -398,3 +398,37 @@ Started at 13:51:57 and stopped after 3 seconds because the VM was still running
 The update may change the Windows build. The build must be recorded again after the restart, because the pilots ran before the update.
 
 Next: the user shuts the VM down cleanly and restarts Windows, then the readiness check is repeated. The official run has not started.
+
+### Readiness check after the update and restart (14:46 to 15:03)
+
+Status: **`--check` passed on the second VM start. One Windows Update setting should be fixed before the official run.**
+
+| Check | Result |
+|---|---|
+| Last boot | 31 December 2026, 14:44:01; no restart pending |
+| Windows build | **26300.10253**, was 26300.10251 for both pilots and the not-official run |
+| Update | KB5143899, reported as installed at 14:45:37 |
+| WSL | unchanged: 3.0.5.0, kernel 6.18.58.1-1 |
+| VBS and Memory Integrity | unchanged, both running |
+| Hyper-V related Windows features | unchanged |
+| Hyper-V hypervisor version | `hvix64.exe` is 10.0.26100.10248 now. **The version before the update was not recorded, so it is unknown whether it changed** |
+| Docker | unchanged: Desktop 4.102.0, Engine 29.10.1, same image ID. It was not running at first and answered only after 14:49 |
+| VirtualBox | unchanged: 7.2.24r175303 |
+| VM settings | equal to the baseline |
+| C: free | 30.1 GiB (limit 25) |
+
+`--check` (`results/windows/check-20261231-145309/`, 5.1 minutes, not a result):
+
+- **VM start 1 failed:** no correct page in 180 s, the known boot hang. The VM then stopped by itself after the clean shutdown request, so no forced power-off was needed.
+- VM start 2: correct page after 21.495 s. Docker start 1: 1.144 s.
+- Smoke test on both: 1000 complete, 0 failed, 0 non-2xx, length 3480. Nginx and Sysbench versions match.
+- Afterwards the VM and container were off, and ports 8080, 8081 and 2222 were free.
+
+Update pause, two facts that do not agree:
+
+- **Screen:** the user reports that Windows Update shows "Updates paused until ...". The date was not given. The user decided to accept the screen as proof.
+- **Registry:** no pause date, and `PausedQualityStatus` and `PausedFeatureStatus` are 0, checked at 14:50, 14:51 and 14:53. There was still no pause date at 15:03.
+- **Another setting changed at 14:52:48:** `IsContinuousInnovationOptedIn` became 1. This appears to be the switch "Get the latest updates as soon as they're available", which is not a pause. Claude did not change it back.
+- A Defender update was downloaded and installed from 14:54:25 to 14:54:33, during VM start 1. That start had begun at 14:53:22; whether the update played a part in the hang is not known.
+
+Next: the user checks the update setting, closes the open apps and runs the official five rounds alone. The official run has not started.

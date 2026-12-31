@@ -1,0 +1,4 @@
+study_id,run,trial,environment,attempt,time,result,seconds,start_command_s,note
+check-20261231-145309,0,0,VirtualBox,1,2026-12-31T14:53:22.873904+06:00,failure,,5.060,no correct page in 180 s
+check-20261231-145309,0,0,VirtualBox,2,2026-12-31T14:57:20.721017+06:00,success,21.494626,4.754,
+check-20261231-145309,0,0,DockerDesktop,1,2026-12-31T14:58:04.834066+06:00,success,1.144107,0.866,

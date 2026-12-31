@@ -1,0 +1,34 @@
+$ ssh -p 2222 -i C:\Users\<USER>\.ssh\vm_benchmark_win -o BatchMode=yes -o ConnectTimeout=10 -o StrictHostKeyChecking=yes -o ServerAliveInterval=10 -o ServerAliveCountMax=6 -o UserKnownHostsFile=C:/Users/<USER>/.ssh/known_hosts_vm_benchmark ubuntu@127.0.0.1 "LC_ALL=C sysbench cpu --cpu-max-prime=20000 --threads=2 --time=3 --events=0 run"
+sysbench 1.0.20 (using system LuaJIT 2.1.0-beta3)
+
+Running the test with following options:
+Number of threads: 2
+Initializing random number generator from current time
+
+
+Prime numbers limit: 20000
+
+Initializing worker threads...
+
+Threads started!
+
+CPU speed:
+    events per second:  1021.12
+
+General statistics:
+    total time:                          3.0055s
+    total number of events:              3073
+
+Latency (ms):
+         min:                                    1.58
+         avg:                                    1.63
+         max:                                   13.64
+         95th percentile:                        1.67
+         sum:                                 4996.97
+
+Threads fairness:
+    events (avg/stddev):           1536.5000/307.50
+    execution time (avg/stddev):   2.4985/0.50
+
+
+exit=0

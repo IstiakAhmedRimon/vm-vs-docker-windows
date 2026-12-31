@@ -1,0 +1,24 @@
+14:53:09 ok   ApacheBench at D:\tools\apache-ab\ab.exe
+14:53:09 ok   web/index.html hash
+14:53:09 ok   web/nginx.conf hash
+14:53:09 ok   no other running containers []
+14:53:09 ok   no other running VMs
+14:53:09 ok   VM is powered off
+14:53:09 ok   container is stopped
+14:53:09 ok   VM settings equal the baseline
+14:53:10 ok   container limits: 2 CPU, 2 GiB, no extra swap, no restart, no mounts
+14:53:12 ok   ports 8080 and 8081 are free []
+14:53:12 ok   C: free 30.1 GiB (at least 25)
+14:53:12 ok   timer kicker is not running
+14:53:12 note: open apps that can disturb a run: ['code.exe', 'claude.exe', 'msedge.exe', 'chrome.exe']
+14:53:14 PREFLIGHT PASSED
+14:56:23 VirtualBox start 1: FAILURE, no correct page in 180 s
+14:56:52 VirtualBox stopped cleanly after: no correct page in 180 s
+14:57:42 VirtualBox start 2: success, 21.495 s
+14:57:49 VirtualBox smoke ab (not a result): complete=1000.0 failed=0.0 non2xx=0.0 length=3480.0 status=ok
+14:58:06 DockerDesktop start 1: success, 1.144 s
+14:58:11 DockerDesktop smoke ab (not a result): complete=1000.0 failed=0.0 non2xx=0.0 length=3480.0 status=ok
+14:58:15 versions match: ['nginx\t1.24.0-2ubuntu7.23', 'sysbench\t1.0.20+ds-6build2']
+14:58:15 CHECK PASSED; both environments are stopped
+14:58:15 FINISHED
+14:58:15 minutes: 5.1
