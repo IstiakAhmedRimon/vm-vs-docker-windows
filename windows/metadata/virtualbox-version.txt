@@ -1,0 +1,2 @@
+# Captured 2026-12-31T09:25:24.8678962+06:00 (username/hostname redacted)
+VirtualBox not found at default path

@@ -1,0 +1,7 @@
+# Captured 2026-12-31T09:40:34.8429567+06:00
+version=7.2.24 build 175303
+source=https://download.virtualbox.org/virtualbox/7.2.24/VirtualBox-7.2.24-175303-Win.exe
+bytes=178092640
+sha256=689ce8e01977ebbc083ff2b7ba330f827d96e4a2d571738ef7882edf2a454bb5
+published_match=True
+signature=Valid signer=CN="Oracle America, Inc.", O="Oracle America, Inc.", L=Redwood City, S=California, C=US

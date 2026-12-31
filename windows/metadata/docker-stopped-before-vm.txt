@@ -1,0 +1,6 @@
+# Captured 2026-12-31T09:38:17.2912128+06:00
+benchmark-container-win
+stop exit=0
+state=exited exitcode=0 oom=false
+engine still up: 29.10.1 running=0 stopped=1
+port 8080 listeners: 0

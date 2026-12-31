@@ -1,0 +1,10 @@
+# Captured 2026-12-31T09:34:04.2275792+06:00
+images before=18 after=19 missing=0 added=sha256:9190892d7918d3fc1251169691bff6d6ff23e1b012c38ce56fa4ff11e0925384 vm-docker-benchmark:windows-1.0
+volumes before=186 after=186 missing=0 added=
+containers: benchmark-container-win Up Less than a second
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          19        1         8.682GB   3.765GB (43%)
+Containers      1         1         69.63kB   0B (0%)
+Local Volumes   186       0         18.24GB   18.24GB (100%)
+Build Cache     348       0         21.35GB   19.01GB
+C: free_GiB=40.7

@@ -1,0 +1,26 @@
+# Captured 2026-12-31T09:25:24.1542615+06:00 (username/hostname redacted)
+
+VirtualizationBasedSecurityStatus : 2
+SecurityServicesConfigured        : {2}
+SecurityServicesRunning           : {2}
+
+# InstallState: 1=enabled 2=disabled 3=absent
+
+Name                                    InstallState
+----                                    ------------
+VirtualMachinePlatform                             1
+Microsoft-Windows-Subsystem-Linux                  1
+Containers                                         2
+Containers-HNS                                     2
+Containers-SDN                                     2
+HypervisorPlatform                                 1
+Microsoft-Hyper-V-All                              2
+Microsoft-Hyper-V                                  2
+Microsoft-Hyper-V-Tools-All                        2
+Microsoft-Hyper-V-Management-PowerShell            2
+Microsoft-Hyper-V-Hypervisor                       2
+Microsoft-Hyper-V-Services                         2
+Microsoft-Hyper-V-Management-Clients               2
+Containers-DisposableClientVM                      2
+Containers-Server-For-Application-Guard            2
+

@@ -1,0 +1,68 @@
+# Captured 2026-12-31T09:25:21.8396131+06:00 (username/hostname redacted)
+
+WindowsProductName    : Windows 10 Pro
+WindowsVersion        : 2009
+OsBuildNumber         : 26300
+OsArchitecture        : 64-bit
+CsTotalPhysicalMemory : 17085755392
+HyperVisorPresent     : True
+
+
+Name                                    : Intel(R) Core(TM) i7-10700 CPU @ 2.90GHz
+NumberOfCores                           : 8
+NumberOfLogicalProcessors               : 16
+MaxClockSpeed                           : 2904
+VirtualizationFirmwareEnabled           : False
+SecondLevelAddressTranslationExtensions : False
+
+
+Manufacturer        : Gigabyte Technology Co., Ltd.
+Model               : Z490M
+PCSystemType        : 1
+TotalPhysicalMemory : 17085755392
+HypervisorPresent   : True
+
+
+Manufacturer : Gigabyte Technology Co., Ltd.
+Product      : Z490M
+
+
+Manufacturer   Capacity ConfiguredClockSpeed
+------------   -------- --------------------
+029E         8589934592                 2133
+029E         8589934592                 2133
+
+
+Caption                : Microsoft Windows 11 Pro
+Version                : 10.0.26300
+BuildNumber            : 26300
+TotalVisibleMemorySize : 16685308
+FreePhysicalMemory     : 6127400
+LastBootUpTime         : 12/31/2026 9:18:49 AM
+
+
+DriveLetter FileSystem DriveType         Size SizeRemaining
+----------- ---------- ---------         ---- -------------
+          E NTFS       Fixed     250046574592  244263256064
+          F NTFS       Fixed     250046574592  242396409856
+            NTFS       Fixed        961540096      60403712
+          D NTFS       Fixed     250046574592  235101802496
+          C NTFS       Fixed     254974881792   43693760512
+          G NTFS       Fixed     250046574592  243389792256
+
+
+DeviceId FriendlyName       MediaType BusType          Size
+-------- ------------       --------- -------          ----
+1        TS256GMTE110S      SSD       NVMe     256060514304
+0        ST1000DM010-2EP102 HDD       SATA    1000204886016
+
+
+DriveLetter DiskNumber
+----------- ----------
+          D          0
+          E          0
+          F          0
+          G          0
+          C          1
+
+Battery objects: 0

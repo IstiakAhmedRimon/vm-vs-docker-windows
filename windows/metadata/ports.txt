@@ -1,0 +1,14 @@
+# Captured 2026-12-31T09:25:41.2648145+06:00 (username/hostname redacted)
+8080, 8081, 2222: no listeners
+## excluded port ranges
+
+Protocol tcp Port Exclusion Ranges
+
+Start Port    End Port      
+----------    --------      
+     50000       50059     *
+     51222       51321      
+     51322       51421      
+
+* - Administered port exclusions.
+

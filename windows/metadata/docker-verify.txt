@@ -1,0 +1,21 @@
+# Captured 2026-12-31T09:33:55.2791552+06:00
+container id: ac99518a058a971d39b3200c0ac15a4f733af04f36301121898524e33dcaa2bf
+benchmark-container-win | vm-docker-benchmark:windows-1.0 | Up Less than a second | 127.0.0.1:8080->80/tcp
+first start: http=200 bytes=3480 sha256=7a303135d547283065657909a776bdc3bde0564c189147a931e397fc8a43fd9b match=True
+source web/index.html sha256=7a303135d547283065657909a776bdc3bde0564c189147a931e397fc8a43fd9b
+container nginx.conf sha256=f9ea18ab08eecbdb028a5f83a356d64f8ed239b482d432c9c304d26b0e68ddab match=True
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+NanoCpus=2000000000 Memory=2147483648 MemorySwap=2147483648 Restart=no Mounts=0
+## cgroup values inside container (cpu.max, memory.max, memory.swap.max)
+200000 100000
+2147483648
+0
+## versions
+nginx version: nginx/1.24.0 (Ubuntu)
+sysbench 1.0.20
+nginx	1.24.0-2ubuntu7.23
+sysbench	1.0.20+ds-6build2
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+6.18.58.1-microsoft-standard-WSL2
+image id=sha256:9190892d7918d3fc1251169691bff6d6ff23e1b012c38ce56fa4ff11e0925384 size_bytes=146733105

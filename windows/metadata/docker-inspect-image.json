@@ -1,0 +1,61 @@
+[
+    {
+        "Id": "sha256:9190892d7918d3fc1251169691bff6d6ff23e1b012c38ce56fa4ff11e0925384",
+        "RepoTags": [
+            "vm-docker-benchmark:windows-1.0"
+        ],
+        "RepoDigests": [
+            "vm-docker-benchmark@sha256:9190892d7918d3fc1251169691bff6d6ff23e1b012c38ce56fa4ff11e0925384"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-31T03:33:07.699615007Z",
+        "Config": {
+            "ExposedPorts": {
+                "80/tcp": {}
+            },
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "DEBIAN_FRONTEND=noninteractive"
+            ],
+            "Cmd": [
+                "nginx",
+                "-g",
+                "daemon off;"
+            ],
+            "Labels": {
+                "description": "VM vs Docker Performance Benchmark",
+                "maintainer": "UIU Cloud Computing Research Team",
+                "org.opencontainers.image.version": "24.04"
+            },
+            "ArgsEscaped": true
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 146733105,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:855889d32447ce372fa8c98ee62f260af318983a1580b4470812cfb1e5a75124",
+                "sha256:00fd7df0d2385519aad22d6a1533f5788bda78d2cd5f449bd102f4375bb3aedf",
+                "sha256:3b7eb7c32da681151b95bd7acc80c33a645b71c59e0652bee96342828626f26d",
+                "sha256:28b60925f8fa9c2217196a60157c1b4bcb5b481a06883143dd16bcd4a85b350a"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-31T03:33:09.341031121Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:9190892d7918d3fc1251169691bff6d6ff23e1b012c38ce56fa4ff11e0925384",
+            "size": 856
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "8da9driqo7zl114zkcoctqogo",
+                    "CreatedAt": "2026-12-31T03:33:09.724324527Z"
+                }
+            ]
+        }
+    }
+]

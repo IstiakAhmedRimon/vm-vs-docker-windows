@@ -1,0 +1,21 @@
+# Captured 2026-12-31T09:31:05.7417967+06:00
+## engine
+OSType=linux Kernel=6.18.58.1-microsoft-standard-WSL2 CPUs=16 MemBytes=8279408640 Driver=overlayfs
+desktop-linux
+## Docker Desktop settings (selected keys only)
+EnableIntegrationWithDefaultWslDistro=True
+IntegratedWslDistros=Ubuntu
+## data disk files
+C:\Users\<USER>\AppData\Local\Docker\wsl\disk\docker_data.vhdx length_GiB=49.36
+C:\Users\<USER>\AppData\Local\Docker\wsl\main\ext4.vhdx length_GiB=0.09
+## drives
+D: free_GiB=218.96
+C: free_GiB=40.7
+## all containers with restart policy
+total=0 running=0
+## name and port
+name matches: 0
+port 8080 listeners: 0
+## baseline of existing objects
+images=18 volumes=186
+target tag already present: 0
