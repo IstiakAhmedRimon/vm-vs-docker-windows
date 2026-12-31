@@ -1,0 +1,11 @@
+syntax ok
+3734b69074091d2742450861b7fc87e85af1c432ca9b00a1b48211a1232f027e  setup/vm-nr-cpus.sh
+/etc/default/grub:GRUB_CMDLINE_LINUX_DEFAULT=""
+/etc/default/grub:GRUB_CMDLINE_LINUX=""
+BOOT_IMAGE=/boot/vmlinuz-6.8.0-163-generic root=UUID=2dc2d5e2-b1c6-440a-82a5-bb5b49087dd5 ro
+2
+0-1
+MemTotal:        2014916 kB
+               total        used        free      shared  buff/cache   available
+Mem:            1967         314        1575           0         223        1653
+Swap:              0           0           0

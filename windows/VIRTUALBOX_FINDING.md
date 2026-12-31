@@ -19,6 +19,7 @@ Windows 11 Pro build 26300, Intel i7-10700, WSL 3.0.5, Docker Desktop 4.102.0, V
 | VM clock against Windows clock, baseline settings | worst drift 0.0269% | `clock-check-*.txt` |
 | Boot hangs in the setting trials, baseline settings | 3 of 5 boots | `stall-trials/` |
 | Other paravirt providers, x2APIC off | none passed | `stall-trials/summary.jsonl` |
+| Third vCPU left free for timers | 6 clean boots, then boot 7 froze | `third-vcpu-test/` |
 | Pilot web test, VM at 10 / 50 / 100 | 3643 / 139 / 152 requests/s, 0 failed; 60 s timer lag in `VBox.log` | `results/windows/pilot-20261231-124014/` |
 | Host-side timer workaround | helped, then the VM froze on boot 4 | `kicker-test/` |
 
@@ -26,13 +27,13 @@ A hung boot stops at `Loading essential drivers`. One recovered after about 210 
 
 ## Likely cause
 
-The symptoms match the open VirtualBox issue 1003: https://github.com/VirtualBox/virtualbox/issues/1003. VirtualBox runs all timers on the last vCPU, and on the Windows hypervisor that vCPU can stay in guest code so the timers stop. The match is strong, but the cause was not proven here by a fixed build. The freeze on kicker boot 4 looked different and is unexplained.
+The symptoms match the open VirtualBox issue 1003: https://github.com/VirtualBox/virtualbox/issues/1003. VirtualBox runs all timers on the last vCPU, and on the Windows hypervisor that vCPU can stay in guest code so the timers stop. The match is strong, but the cause was not proven here by a fixed build. A second problem is separate from this. Kicker boot 4 and third-vCPU boot 7 froze at the same two kernel code addresses (after removing the kernel's random offset), with interrupts off on vCPU 0. The kicker was not running in the second case, so it did not cause this freeze. The cause is unknown.
 
 VirtualBox 7.1.18 has the same timer code, so it was not tried.
 
 ## Decision
 
-The user keeps the original plan: VirtualBox, WSL 2 and Docker Desktop, with baseline VM settings. No Hyper-V VM, no VirtualBox 7.1, no timer workaround.
+The user keeps the original plan: VirtualBox, WSL 2 and Docker Desktop, with baseline VM settings. No Hyper-V VM, no VirtualBox 7.1, no timer workaround. A later test with 3 configured vCPUs and 2 usable ones failed as well, so 2 vCPUs stay.
 
 ## What this means for the results
 

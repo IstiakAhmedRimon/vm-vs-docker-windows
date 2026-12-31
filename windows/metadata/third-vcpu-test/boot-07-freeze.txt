@@ -1,0 +1,9 @@
+Captured 2026-12-31T13:12:08.2621229+06:00, boot 7, about 4 minutes after start, before shutdown
+reading 1
+vCPU 0 rip = 0xffffffff8d26b9c1 rflags = 0x5d2e1186000000d3 cs = 0x0010
+vCPU 1 rip = 0xffffffff8e3f6f70 rflags = 0x5d2e118600000283 cs = 0x0010
+vCPU 2 rip = 0x000000000000fff0 rflags = 0x5d2e118600000002 cs = 0xf000
+reading 2
+vCPU 0 rip = 0xffffffff8d26b9c1 rflags = 0x5d2e1186000000d3 cs = 0x0010
+vCPU 1 rip = 0xffffffff8e3f6f57 rflags = 0x5d2e118600000283 cs = 0x0010
+vCPU 2 rip = 0x000000000000fff0 rflags = 0x5d2e118600000002 cs = 0xf000

@@ -305,3 +305,36 @@ One valid trial each, one start each, no failed start. VS Code, Claude Code and 
 - **VM timers lagged during the pilot.** `VBox.log` shows a missed heartbeat about 56 s after VM start (around the sysbench run) and gives up on a 60 s timer lag at about 2 min 2 s (during the web tests). `ab` uses the Windows clock, so its speeds are not distorted by the VM clock, but the VM itself was stalling. The 1% drift rule covers sysbench only, so the trial stays valid. In the run at 50, most requests took about 510 ms.
 
 Next: the user confirms the open points, then runs the official five rounds alone (Phase 6). Not started.
+
+### Third vCPU test (31 December 2026, 13:02 to 13:08)
+
+Status: **FAIL. 2 vCPUs restored; settings equal the baseline.** Diagnostics only.
+
+Idea: VirtualBox runs all timers on the last vCPU. With 3 vCPUs and `nr_cpus=2` in Ubuntu, the third stays unused by the guest and free for timers. The 7.2.24 source showed no reason against it, although the code of its wait loop was not found. The powered-off VDI was first copied to `D:\vm-backup\before-3vcpu-20261231` (SHA-256 matches).
+
+| Check | Rule | Result |
+|---|---|---|
+| Guest CPUs and RAM | 2 online, RAM unchanged | 2 online (0-1); 2014912 to 2014916 KiB, before 2014916 |
+| Clean boots | 10 of 10 | 6 clean, boot 7 froze: **FAIL** |
+| Page after start | correct page | boots 1 to 6: 22.32, 20.83, 19.52, 21.25, 23.34, 19.21 s |
+| Lockups and timer lag lines | none | none in boots 1 to 6 |
+| Three sysbench runs, web at 10, 50, 100 | see rule | not run, stopped after the failure |
+
+- **Boot 7** got further than the usual hang: services were starting, then the screen stayed unchanged for about 4 minutes. vCPU 2 was still waiting unused, as intended. vCPU 0 stood at one address with interrupts off.
+- **Same freeze as kicker boot 4:** both vCPUs stood at the same kernel code addresses after removing the random offset. So there is a second problem beside the timer one, and the kicker did not cause it.
+- Whether the third vCPU fixes the sysbench stalls is unknown, because that part was not reached.
+- Two forced power-offs, both boot hangs, are in `windows/metadata/forced-poweroffs.txt`: a 2 vCPU boot started from the VirtualBox window at 12:54, and boot 7.
+- After boot 7 the VM started normally, the disk mounted cleanly and both file hashes match.
+- `run_benchmarks.py` now also stops if the VM does not have 2 CPUs or still has `nr_cpus` in its boot options.
+
+Evidence: `windows/metadata/third-vcpu-test/`.
+
+### Decisions by the user (31 December 2026)
+
+- **Memory:** keep the Windows free-memory change; report `docker stats` separately.
+- **Disk:** VDI file length and Docker image plus writable layer, with separate labels.
+- **Docker image:** keep the Ubuntu image.
+
+**Open item: the teacher has not been told that the Ubuntu image replaces `nginx:alpine` from the proposal.**
+
+Next: the user removes `nr_cpus=2`, then one more full pilot round runs with the final settings. The first pilot is kept.

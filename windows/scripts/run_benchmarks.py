@@ -445,10 +445,12 @@ def memory_and_disk(kind, tag, before, add):
 
 
 def verify_guest(kind, tag):
-    out = guest(kind, "sha256sum /etc/nginx/nginx.conf /var/www/html/index.html; dpkg-query -W nginx sysbench; uname -r; nproc",
+    out = guest(kind, "sha256sum /etc/nginx/nginx.conf /var/www/html/index.html; dpkg-query -W nginx sysbench; uname -r; nproc; cat /proc/cmdline",
                 log=f"{tag}-verify.txt")
     if CONF_SHA not in out or PAGE_SHA not in out:
         raise RuntimeError(f"{kind}: page or nginx.conf hash is wrong; stop and investigate")
+    if kind == "VirtualBox" and ("nr_cpus" in out or "\n2\n" not in out):
+        raise RuntimeError("VM must have 2 CPUs and no nr_cpus boot option")
     return sorted(x for x in out.splitlines() if x.startswith(("nginx", "sysbench")))
 
 
