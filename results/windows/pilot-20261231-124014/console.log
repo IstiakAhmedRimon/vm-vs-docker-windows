@@ -1,0 +1,50 @@
+12:40:14 ok   ApacheBench at D:\tools\apache-ab\ab.exe
+12:40:14 ok   web/index.html hash
+12:40:14 ok   web/nginx.conf hash
+12:40:14 ok   no other running containers []
+12:40:14 ok   no other running VMs
+12:40:14 ok   VM is powered off
+12:40:14 ok   container is stopped
+12:40:14 ok   VM settings equal the baseline
+12:40:14 ok   container limits: 2 CPU, 2 GiB, no extra swap, no restart, no mounts
+12:40:17 ok   ports 8080 and 8081 are free []
+12:40:17 ok   C: free 35.8 GiB (at least 25)
+12:40:17 ok   timer kicker is not running
+12:40:17 note: open apps that can disturb a run: ['code.exe', 'claude.exe', 'msedge.exe', 'chrome.exe']
+12:40:18 PREFLIGHT PASSED
+12:40:18 === round 1: VirtualBox, trial 1 ===
+12:40:48 VirtualBox start 1: success, 21.180 s
+12:40:48   startup_time: 21.180 s
+12:41:14   idle_memory_host_delta: 683.473 MiB
+12:41:15   disk_vdi_file_length: 4446.000 MiB
+12:41:26   clock drift during sysbench: -0.047%
+12:41:26   cpu_throughput: 1214.680 events/s
+12:41:29   web_throughput @10: 3642.630 requests/s
+12:41:29   web_mean_latency @10: 2.745 ms
+12:41:30   web_p95_latency @10: 4.000 ms
+12:42:08   web_throughput @50: 139.080 requests/s
+12:42:08   web_mean_latency @50: 359.500 ms
+12:42:08   web_p95_latency @50: 514.000 ms
+12:42:43   web_throughput @100: 151.840 requests/s
+12:42:43   web_mean_latency @100: 658.583 ms
+12:42:43   web_p95_latency @100: 1022.000 ms
+12:42:49 VirtualBox trial 1: VALID
+12:43:09 === round 1: DockerDesktop, trial 1 ===
+12:43:18 DockerDesktop start 1: success, 0.652 s
+12:43:18   startup_time: 0.652 s
+12:43:43   idle_memory_host_delta: -52.090 MiB
+12:43:44   disk_image_plus_rw: 140.002 MiB
+12:43:55   clock drift during sysbench: -0.032%
+12:43:55   cpu_throughput: 1180.280 events/s
+12:43:58   web_throughput @10: 4412.230 requests/s
+12:43:58   web_mean_latency @10: 2.266 ms
+12:43:58   web_p95_latency @10: 3.000 ms
+12:44:02   web_throughput @50: 4112.700 requests/s
+12:44:02   web_mean_latency @50: 12.157 ms
+12:44:02   web_p95_latency @50: 15.000 ms
+12:44:06   web_throughput @100: 4338.530 requests/s
+12:44:06   web_mean_latency @100: 23.049 ms
+12:44:06   web_p95_latency @100: 26.000 ms
+12:44:07 DockerDesktop trial 1: VALID
+12:44:27 FINISHED
+12:44:27 minutes: 4.2

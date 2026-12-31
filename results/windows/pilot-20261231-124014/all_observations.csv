@@ -1,0 +1,27 @@
+study_id,host_id,run,environment,metric,concurrency,value,unit,method,trial,status
+pilot-20261231-124014,windows-i7-10700,1,VirtualBox,startup_time,,21.180233,s,Start command to HTTP 200 with the correct page; successful start,1,ok
+pilot-20261231-124014,windows-i7-10700,1,VirtualBox,idle_memory_host_delta,,683.472656,MiB,Windows free physical memory before start minus after 20 s idle; medians of 5 samples; not PSS,1,ok
+pilot-20261231-124014,windows-i7-10700,1,VirtualBox,disk_vdi_file_length,,4446.000000,MiB,VDI file length,1,ok
+pilot-20261231-124014,windows-i7-10700,1,VirtualBox,cpu_throughput,,1214.680000,events/s,"sysbench CPU, 2 threads, prime 20000, 10 s",1,ok
+pilot-20261231-124014,windows-i7-10700,1,VirtualBox,web_throughput,10,3642.630000,requests/s,"ApacheBench 2.3 on Windows, 5000 requests, no keep-alive",1,ok
+pilot-20261231-124014,windows-i7-10700,1,VirtualBox,web_mean_latency,10,2.745000,ms,"ApacheBench 2.3 on Windows, 5000 requests, no keep-alive",1,ok
+pilot-20261231-124014,windows-i7-10700,1,VirtualBox,web_p95_latency,10,4.000000,ms,"ApacheBench 2.3 on Windows, 5000 requests, no keep-alive",1,ok
+pilot-20261231-124014,windows-i7-10700,1,VirtualBox,web_throughput,50,139.080000,requests/s,"ApacheBench 2.3 on Windows, 5000 requests, no keep-alive",1,ok
+pilot-20261231-124014,windows-i7-10700,1,VirtualBox,web_mean_latency,50,359.500000,ms,"ApacheBench 2.3 on Windows, 5000 requests, no keep-alive",1,ok
+pilot-20261231-124014,windows-i7-10700,1,VirtualBox,web_p95_latency,50,514.000000,ms,"ApacheBench 2.3 on Windows, 5000 requests, no keep-alive",1,ok
+pilot-20261231-124014,windows-i7-10700,1,VirtualBox,web_throughput,100,151.840000,requests/s,"ApacheBench 2.3 on Windows, 5000 requests, no keep-alive",1,ok
+pilot-20261231-124014,windows-i7-10700,1,VirtualBox,web_mean_latency,100,658.583000,ms,"ApacheBench 2.3 on Windows, 5000 requests, no keep-alive",1,ok
+pilot-20261231-124014,windows-i7-10700,1,VirtualBox,web_p95_latency,100,1022.000000,ms,"ApacheBench 2.3 on Windows, 5000 requests, no keep-alive",1,ok
+pilot-20261231-124014,windows-i7-10700,1,DockerDesktop,startup_time,,0.652420,s,Start command to HTTP 200 with the correct page; successful start,1,ok
+pilot-20261231-124014,windows-i7-10700,1,DockerDesktop,idle_memory_host_delta,,-52.089844,MiB,Windows free physical memory before start minus after 20 s idle; medians of 5 samples; not PSS,1,ok
+pilot-20261231-124014,windows-i7-10700,1,DockerDesktop,disk_image_plus_rw,,140.002000,MiB,Docker reported image size plus writable layer,1,ok
+pilot-20261231-124014,windows-i7-10700,1,DockerDesktop,cpu_throughput,,1180.280000,events/s,"sysbench CPU, 2 threads, prime 20000, 10 s",1,ok
+pilot-20261231-124014,windows-i7-10700,1,DockerDesktop,web_throughput,10,4412.230000,requests/s,"ApacheBench 2.3 on Windows, 5000 requests, no keep-alive",1,ok
+pilot-20261231-124014,windows-i7-10700,1,DockerDesktop,web_mean_latency,10,2.266000,ms,"ApacheBench 2.3 on Windows, 5000 requests, no keep-alive",1,ok
+pilot-20261231-124014,windows-i7-10700,1,DockerDesktop,web_p95_latency,10,3.000000,ms,"ApacheBench 2.3 on Windows, 5000 requests, no keep-alive",1,ok
+pilot-20261231-124014,windows-i7-10700,1,DockerDesktop,web_throughput,50,4112.700000,requests/s,"ApacheBench 2.3 on Windows, 5000 requests, no keep-alive",1,ok
+pilot-20261231-124014,windows-i7-10700,1,DockerDesktop,web_mean_latency,50,12.157000,ms,"ApacheBench 2.3 on Windows, 5000 requests, no keep-alive",1,ok
+pilot-20261231-124014,windows-i7-10700,1,DockerDesktop,web_p95_latency,50,15.000000,ms,"ApacheBench 2.3 on Windows, 5000 requests, no keep-alive",1,ok
+pilot-20261231-124014,windows-i7-10700,1,DockerDesktop,web_throughput,100,4338.530000,requests/s,"ApacheBench 2.3 on Windows, 5000 requests, no keep-alive",1,ok
+pilot-20261231-124014,windows-i7-10700,1,DockerDesktop,web_mean_latency,100,23.049000,ms,"ApacheBench 2.3 on Windows, 5000 requests, no keep-alive",1,ok
+pilot-20261231-124014,windows-i7-10700,1,DockerDesktop,web_p95_latency,100,26.000000,ms,"ApacheBench 2.3 on Windows, 5000 requests, no keep-alive",1,ok

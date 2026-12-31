@@ -1,0 +1,1 @@
+2026-12-31T12:28:30.2564448+06:00 benchmark-vbox: frozen since kicker-test boot 4 (12:16), page=000, ACPI and pause/resume had no effect; forced off once, approved by user

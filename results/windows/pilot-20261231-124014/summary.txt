@@ -1,0 +1,29 @@
+pilot-20261231-124014 summary
+VirtualBox: starts=1 failed=0 failure_rate=0.0% valid_trials=1 invalid_trials=0
+DockerDesktop: starts=1 failed=0 failure_rate=0.0% valid_trials=1 invalid_trials=0
+cpu_throughput DockerDesktop: n=1 missing=0 mean=1180.2800 sd=n/a
+cpu_throughput VirtualBox: n=1 missing=0 mean=1214.6800 sd=n/a
+disk_image_plus_rw DockerDesktop: n=1 missing=0 mean=140.0020 sd=n/a
+disk_vdi_file_length VirtualBox: n=1 missing=0 mean=4446.0000 sd=n/a
+idle_memory_host_delta DockerDesktop: n=1 missing=0 mean=-52.0898 sd=n/a
+idle_memory_host_delta VirtualBox: n=1 missing=0 mean=683.4727 sd=n/a
+startup_time DockerDesktop: n=1 missing=0 mean=0.6524 sd=n/a
+startup_time VirtualBox: n=1 missing=0 mean=21.1802 sd=n/a
+web_mean_latency @10 DockerDesktop: n=1 missing=0 mean=2.2660 sd=n/a
+web_mean_latency @10 VirtualBox: n=1 missing=0 mean=2.7450 sd=n/a
+web_mean_latency @50 DockerDesktop: n=1 missing=0 mean=12.1570 sd=n/a
+web_mean_latency @50 VirtualBox: n=1 missing=0 mean=359.5000 sd=n/a
+web_mean_latency @100 DockerDesktop: n=1 missing=0 mean=23.0490 sd=n/a
+web_mean_latency @100 VirtualBox: n=1 missing=0 mean=658.5830 sd=n/a
+web_p95_latency @10 DockerDesktop: n=1 missing=0 mean=3.0000 sd=n/a
+web_p95_latency @10 VirtualBox: n=1 missing=0 mean=4.0000 sd=n/a
+web_p95_latency @50 DockerDesktop: n=1 missing=0 mean=15.0000 sd=n/a
+web_p95_latency @50 VirtualBox: n=1 missing=0 mean=514.0000 sd=n/a
+web_p95_latency @100 DockerDesktop: n=1 missing=0 mean=26.0000 sd=n/a
+web_p95_latency @100 VirtualBox: n=1 missing=0 mean=1022.0000 sd=n/a
+web_throughput @10 DockerDesktop: n=1 missing=0 mean=4412.2300 sd=n/a
+web_throughput @10 VirtualBox: n=1 missing=0 mean=3642.6300 sd=n/a
+web_throughput @50 DockerDesktop: n=1 missing=0 mean=4112.7000 sd=n/a
+web_throughput @50 VirtualBox: n=1 missing=0 mean=139.0800 sd=n/a
+web_throughput @100 DockerDesktop: n=1 missing=0 mean=4338.5300 sd=n/a
+web_throughput @100 VirtualBox: n=1 missing=0 mean=151.8400 sd=n/a

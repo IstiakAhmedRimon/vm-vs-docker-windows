@@ -1,0 +1,9 @@
+$ ssh -p 2222 -i C:\Users\<USER>\.ssh\vm_benchmark_win -o BatchMode=yes -o ConnectTimeout=10 -o StrictHostKeyChecking=yes -o ServerAliveInterval=10 -o ServerAliveCountMax=6 -o UserKnownHostsFile=C:/Users/<USER>/.ssh/known_hosts_vm_benchmark ubuntu@127.0.0.1 "sha256sum /etc/nginx/nginx.conf /var/www/html/index.html; dpkg-query -W nginx sysbench; uname -r; nproc"
+f9ea18ab08eecbdb028a5f83a356d64f8ed239b482d432c9c304d26b0e68ddab  /etc/nginx/nginx.conf
+7a303135d547283065657909a776bdc3bde0564c189147a931e397fc8a43fd9b  /var/www/html/index.html
+nginx	1.24.0-2ubuntu7.23
+sysbench	1.0.20+ds-6build2
+6.8.0-163-generic
+2
+
+exit=0

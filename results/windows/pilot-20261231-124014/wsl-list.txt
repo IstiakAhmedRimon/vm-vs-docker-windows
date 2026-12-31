@@ -1,0 +1,6 @@
+$ wsl --list --verbose
+  NAME              STATE           VERSION
+* Ubuntu            Running         2
+  docker-desktop    Running         2
+
+exit=0

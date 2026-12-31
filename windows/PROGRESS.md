@@ -242,8 +242,66 @@ The stalls match VirtualBox issue 1003 (https://github.com/VirtualBox/virtualbox
 - **It did help:** a VM hung at boot without the kicker served the page 5.4 s after the kicker was attached.
 - **Boot 4:** the page was served once, then the VM stopped answering web and SSH and ignored clean shutdown, while the kicker was attached and reading. One core stayed busy. vCPU 0 stayed at one address with interrupts disabled, and pause/resume did not help. This does not look like the timer problem; the cause is unknown, and the kicker itself is not ruled out.
 - **Invalid first run:** the first version waited for state number 5, but "running" is 6 in VirtualBox 7.2, so it never attached. Those two boots (one good, one hung) say nothing about the kicker. Kept in `invalid-kicker-never-attached/`.
-- No forced power-off was used in this test. The VM is still frozen from boot 4 and waits for the user's decision, because this was not a confirmed boot hang.
+- No forced power-off was used in this test. The VM stayed frozen from boot 4 until the user approved one forced power-off at 12:28 (`windows/metadata/forced-poweroffs.txt`).
 
 VirtualBox 7.1.18, the latest 7.1 release, has the same timer code as 7.2.24 (`TM.cpp`, `TMAll.cpp` and the NEM run loop were compared), so it is unlikely to fix the stalls. A test plan was given to the user. Nothing was reinstalled.
 
 Evidence: `windows/metadata/vm-web-verify.txt` and `windows/metadata/kicker-test/`.
+
+### Final platform decision (31 December 2026)
+
+The user keeps the original plan: VirtualBox 7.2.24, WSL 2 and Docker Desktop, baseline VM settings. No Hyper-V VM, no VirtualBox 7.1, no kicker. The instability is written up in `windows/VIRTUALBOX_FINDING.md`.
+
+## Phase 4: web client (31 December 2026)
+
+ApacheBench 2.3 from Apache Lounge (httpd 2.4.72, Win64), which Apache's Windows page links to. The SHA-256 matches the published value; `ab.exe` itself is not signed. Only `ab.exe`, its libraries and the licence files were extracted to `D:\tools\apache-ab`. No Apache service. Details: `windows/metadata/apachebench.txt`.
+
+Smoke test, 1000 requests at concurrency 10 on each environment: 1000 complete, 0 failed, 0 non-2xx, length 3480. Gate met.
+
+## Phase 5: benchmark script (31 December 2026)
+
+### Rules fixed before any official data (deviation from the original protocol)
+
+The original protocol did not expect failed boots. Because the VM can hang, the user fixed these rules first:
+
+- Five valid rounds: VM-Docker, Docker-VM, VM-Docker, Docker-VM, VM-Docker. Every start attempt is logged as success or failure.
+- No correct page within 180 s is a failed start: clean shutdown for 30 s, then only that VM or container is forced off, wait 20 s, retry in the same round. Same rule for Docker.
+- At most 25 VM starts in total. If reached, the run stops and the partial data is marked incomplete.
+- A VM that freezes after a good start makes that trial invalid, with the reason, and the whole trial is repeated. Invalid data is kept in `invalid_results.csv`.
+- Startup statistics use successful starts only and are always reported with the failure count and rate.
+- Clock drift against Windows is recorded for every sysbench run. Above 1% is invalid.
+- `ab` timeouts and failed requests are recorded as they are. Slow valid runs are never dropped.
+
+Details the script needed that the rules did not give:
+
+- "Freeze" means no correct page, or no shell answer, for 60 s. A VM with no page that also ignores clean shutdown for 90 s at the end of a trial counts as frozen too.
+- Docker also has a limit of 25 starts. One `ab` run is stopped after 300 s.
+- Drift uses the guest's uptime clock; the wall-clock drift is saved beside it.
+- Startup counts for a trial that later becomes invalid stay in `starts.csv` as a successful start, but its time is not in `raw_results.csv`.
+
+### Parser tests
+
+`windows/scripts/test_parsers.py`: 4 of 4 pass on real output from both environments, including a real refused connection. Failed, non-2xx and wrong-length cases use real output with one line changed.
+
+### Pilot round (12:40 to 12:44, `results/windows/pilot-20261231-124014/`, not in the dataset)
+
+One valid trial each, one start each, no failed start. VS Code, Claude Code and browsers were open.
+
+| Metric | VM | Docker |
+|---|---|---|
+| Startup | 21.180 s | 0.652 s |
+| Windows free-memory change | 683.5 MiB | -52.1 MiB |
+| Disk (different methods) | 4446.0 MiB | 140.0 MiB |
+| Sysbench | 1214.68 events/s | 1180.28 events/s |
+| Clock drift | -0.047% | -0.032% |
+| Web at 10 | 3642.63 req/s | 4412.23 req/s |
+| Web at 50 | 139.08 req/s | 4112.70 req/s |
+| Web at 100 | 151.84 req/s | 4338.53 req/s |
+
+- All six 5000-request runs: 5000 complete, 0 failed.
+- **Ports:** at most 78 of the 16384 dynamic ports were in use before or after a run, so there is no sign of exhaustion. Use during a run was not sampled.
+- **VM web speed drops about 25 times from concurrency 10 to 50.** The cause was not tested. No request failed, so by the rules this is a slow valid run and stays.
+- **The Docker memory value is negative,** so this metric cannot show the container's memory in one round: WSL 2 is already running before the container starts, and Windows' own changes are larger. The team still has to confirm the memory metric.
+- **VM timers lagged during the pilot.** `VBox.log` shows a missed heartbeat about 56 s after VM start (around the sysbench run) and gives up on a 60 s timer lag at about 2 min 2 s (during the web tests). `ab` uses the Windows clock, so its speeds are not distorted by the VM clock, but the VM itself was stalling. The 1% drift rule covers sysbench only, so the trial stays valid. In the run at 50, most requests took about 510 ms.
+
+Next: the user confirms the open points, then runs the official five rounds alone (Phase 6). Not started.

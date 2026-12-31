@@ -1,0 +1,46 @@
+$ D:\tools\apache-ab\ab.exe -q -n 5000 -c 100 -s 30 http://127.0.0.1:8081/
+This is ApacheBench, Version 2.3
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://web.archive.org/web/20000304112933/http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking 127.0.0.1 (be patient).....done
+
+
+Server Software:        nginx/1.24.0
+Server Hostname:        127.0.0.1
+Server Port:            8081
+
+Document Path:          /
+Document Length:        3480 bytes
+
+Concurrency Level:      100
+Time taken for tests:   32.929 seconds
+Complete requests:      5000
+Failed requests:        0
+Total transferred:      18615000 bytes
+HTML transferred:       17400000 bytes
+Requests per second:    151.84 [#/sec] (mean)
+Time per request:       658.583 [ms] (mean)
+Time per request:       6.586 [ms] (mean, across all concurrent requests)
+Transfer rate:          552.06 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:        0    7  56.3      0     509
+Processing:    11  649 274.3    518    1520
+Waiting:        1  455 255.5    511    1027
+Total:         11  655 275.1    518    1521
+
+Percentage of the requests served within a certain time (ms)
+  50%    518
+  66%    522
+  75%   1018
+  80%   1018
+  90%   1020
+  95%   1022
+  98%   1028
+  99%   1029
+ 100%   1521 (longest request)
+
+exit=0
+wall_s=32.944
