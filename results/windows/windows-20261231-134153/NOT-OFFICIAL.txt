@@ -1,0 +1,3 @@
+not official, protocol deviation
+Decided by the user on 31 December 2026. All files are kept. Not used in the final statistics.
+Reasons and details: windows/PROGRESS.md

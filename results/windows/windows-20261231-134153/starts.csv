@@ -1,0 +1,5 @@
+study_id,run,trial,environment,attempt,time,result,seconds,start_command_s,note
+windows-20261231-134153,1,1,VirtualBox,1,2026-12-31T13:42:06.058520+06:00,success,21.180164,4.678,
+windows-20261231-134153,1,1,DockerDesktop,1,2026-12-31T13:44:57.442645+06:00,success,0.705778,0.498,
+windows-20261231-134153,2,2,DockerDesktop,2,2026-12-31T13:46:17.163577+06:00,success,0.355818,0.354,
+windows-20261231-134153,2,2,VirtualBox,2,2026-12-31T13:47:36.843174+06:00,success,21.122737,4.787,

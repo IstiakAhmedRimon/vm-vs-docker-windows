@@ -1,0 +1,5 @@
+study_id,run,environment,trial,result,reason
+windows-20261231-134153,1,VirtualBox,1,valid,
+windows-20261231-134153,1,DockerDesktop,1,valid,
+windows-20261231-134153,2,DockerDesktop,2,valid,
+windows-20261231-134153,2,VirtualBox,2,valid,

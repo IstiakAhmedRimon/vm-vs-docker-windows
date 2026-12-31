@@ -1,0 +1,2 @@
+vdi=C:\Users\<USER>\VirtualBox VMs\benchmark-vbox\benchmark-vbox.vdi
+vdi_file_length_bytes=4843372544

@@ -366,3 +366,35 @@ Pilot 2 is `results/windows/pilot-20261231-131719/`. Both pilots are kept and ne
 No restart pending. One optional Intel PCIe driver is offered and not downloaded. Sleep, hibernate and display timeout on mains power: never. Power plan: Balanced. Free RAM 5.25 GiB with browsers, VS Code, Notion and Slack open; C: 35.6 GiB, D: 210.8 GiB free. VM and container off, Docker Desktop running.
 
 Next: the user runs the official five rounds alone (Phase 6). Not started.
+
+## Phase 6: official run (31 December 2026)
+
+### windows-20261231-134153: not official, protocol deviation
+
+All files are kept, with a `NOT-OFFICIAL.txt` label added. It is not used in the final statistics. The user made this decision and states it was made before seeing the results. For the record: the measured values up to round 2 had appeared in Claude's tool output, but Claude's message to the user gave only the status, no measurements. The next clean run is the official one, whatever its results are.
+
+- **Apps were open:** VS Code, Claude Code, Edge and Chrome.
+- **A check ran during it:** in round 2, VM web test at 50, Claude read files, queried VirtualBox and Docker and sent one request to port 8081, because the run was believed to have ended.
+- **Windows installed updates during it:** a Defender update just before the start (13:41:16), and update KB5143899 downloading from 13:42:23 and installing from 13:44:37 (Windows event log).
+- **It did not finish:** stopped with Ctrl+C (`KeyboardInterrupt`) at 13:51:13, after 9.3 minutes. Four valid trials (rounds 1 and 2), four logged starts, none failed, no invalid trial. The VM start of round 3 was under way and is not in `starts.csv`.
+
+### windows-20261231-135157: stopped by the preflight
+
+Started at 13:51:57 and stopped after 3 seconds because the VM was still running and port 8081 was in use. It measured nothing and is not a run.
+
+### Readiness check at 13:52 (read-only): NOT READY
+
+| Check | Result |
+|---|---|
+| Docker Desktop | ready, engine 29.10.1, Linux containers |
+| Container | off, limits correct, no other container running |
+| VM | **still running**, left over from the stopped run |
+| VM settings | identical to the baseline |
+| Windows restart | **pending** because of the update; no restart since 09:18:49 |
+| Ports | 8080 free; **8081 and 2222 in use by the running VM** |
+| Free space | C: 30.8 GiB (limit 25), was 35.6 GiB before the update |
+| Free RAM | 3.63 GiB with VS Code, Claude Code, browsers, Notion and Slack open |
+
+The update may change the Windows build. The build must be recorded again after the restart, because the pilots ran before the update.
+
+Next: the user shuts the VM down cleanly and restarts Windows, then the readiness check is repeated. The official run has not started.

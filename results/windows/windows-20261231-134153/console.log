@@ -1,0 +1,85 @@
+13:41:53 ok   ApacheBench at D:\tools\apache-ab\ab.exe
+13:41:53 ok   web/index.html hash
+13:41:53 ok   web/nginx.conf hash
+13:41:53 ok   no other running containers []
+13:41:53 ok   no other running VMs
+13:41:53 ok   VM is powered off
+13:41:54 ok   container is stopped
+13:41:54 ok   VM settings equal the baseline
+13:41:54 ok   container limits: 2 CPU, 2 GiB, no extra swap, no restart, no mounts
+13:41:56 ok   ports 8080 and 8081 are free []
+13:41:56 ok   C: free 35.6 GiB (at least 25)
+13:41:56 ok   timer kicker is not running
+13:41:56 note: open apps that can disturb a run: ['code.exe', 'claude.exe', 'msedge.exe', 'chrome.exe']
+13:41:57 PREFLIGHT PASSED
+13:41:57 === round 1: VirtualBox, trial 1 ===
+13:42:27 VirtualBox start 1: success, 21.180 s
+13:42:27   startup_time: 21.180 s
+13:42:53   idle_memory_host_delta: 691.328 MiB
+13:42:54   disk_vdi_file_length: 4610.000 MiB
+13:43:05   clock drift during sysbench: -0.022%
+13:43:05   cpu_throughput: 651.050 events/s
+13:43:08   web_throughput @10: 3619.820 requests/s
+13:43:08   web_mean_latency @10: 2.763 ms
+13:43:08   web_p95_latency @10: 4.000 ms
+13:43:46   web_throughput @50: 143.080 requests/s
+13:43:46   web_mean_latency @50: 349.459 ms
+13:43:46   web_p95_latency @50: 514.000 ms
+13:44:23   web_throughput @100: 143.380 requests/s
+13:44:23   web_mean_latency @100: 697.455 ms
+13:44:23   web_p95_latency @100: 1019.000 ms
+13:44:29 VirtualBox trial 1: VALID
+13:44:49 === round 1: DockerDesktop, trial 1 ===
+13:44:58 DockerDesktop start 1: success, 0.706 s
+13:44:58   startup_time: 0.706 s
+13:45:24   idle_memory_host_delta: 238.949 MiB
+13:45:25   disk_image_plus_rw: 140.002 MiB
+13:45:36   clock drift during sysbench: -0.050%
+13:45:36   cpu_throughput: 1193.850 events/s
+13:45:39   web_throughput @10: 4138.900 requests/s
+13:45:39   web_mean_latency @10: 2.416 ms
+13:45:39   web_p95_latency @10: 3.000 ms
+13:45:43   web_throughput @50: 3964.080 requests/s
+13:45:43   web_mean_latency @50: 12.613 ms
+13:45:43   web_p95_latency @50: 16.000 ms
+13:45:47   web_throughput @100: 4264.750 requests/s
+13:45:47   web_mean_latency @100: 23.448 ms
+13:45:47   web_p95_latency @100: 26.000 ms
+13:45:48 DockerDesktop trial 1: VALID
+13:46:08 === round 2: DockerDesktop, trial 2 ===
+13:46:17 DockerDesktop start 2: success, 0.356 s
+13:46:17   startup_time: 0.356 s
+13:46:42   idle_memory_host_delta: -563.254 MiB
+13:46:44   disk_image_plus_rw: 140.002 MiB
+13:46:54   clock drift during sysbench: -0.026%
+13:46:55   cpu_throughput: 1173.500 events/s
+13:46:59   web_throughput @10: 3412.390 requests/s
+13:46:59   web_mean_latency @10: 2.930 ms
+13:46:59   web_p95_latency @10: 5.000 ms
+13:47:03   web_throughput @50: 3733.370 requests/s
+13:47:03   web_mean_latency @50: 13.393 ms
+13:47:03   web_p95_latency @50: 16.000 ms
+13:47:06   web_throughput @100: 3971.940 requests/s
+13:47:06   web_mean_latency @100: 25.177 ms
+13:47:06   web_p95_latency @100: 29.000 ms
+13:47:08 DockerDesktop trial 2: VALID
+13:47:28 === round 2: VirtualBox, trial 2 ===
+13:47:58 VirtualBox start 2: success, 21.123 s
+13:47:58   startup_time: 21.123 s
+13:48:25   idle_memory_host_delta: 834.121 MiB
+13:48:25   disk_vdi_file_length: 4619.000 MiB
+13:48:36   clock drift during sysbench: +0.069%
+13:48:36   cpu_throughput: 690.680 events/s
+13:48:40   web_throughput @10: 3568.760 requests/s
+13:48:40   web_mean_latency @10: 2.802 ms
+13:48:40   web_p95_latency @10: 4.000 ms
+13:49:20   web_throughput @50: 135.090 requests/s
+13:49:20   web_mean_latency @50: 370.122 ms
+13:49:20   web_p95_latency @50: 515.000 ms
+13:49:58   web_throughput @100: 137.290 requests/s
+13:49:58   web_mean_latency @100: 728.401 ms
+13:49:58   web_p95_latency @100: 1022.000 ms
+13:50:05 VirtualBox trial 2: VALID
+13:50:25 === round 3: VirtualBox, trial 3 ===
+13:51:13 STOPPED, INCOMPLETE: KeyboardInterrupt: . The VM or container may still be running.
+13:51:13 minutes: 9.3

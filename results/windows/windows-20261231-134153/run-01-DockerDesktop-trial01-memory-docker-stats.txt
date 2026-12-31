@@ -1,0 +1,4 @@
+$ docker stats --no-stream --format "{{json .}}" benchmark-container-win
+{"BlockIO":"12.8MB / 0B","CPUPerc":"0.00%","Container":"benchmark-container-win","ID":"ac99518a058a","MemPerc":"0.33%","MemUsage":"6.711MiB / 2GiB","Name":"benchmark-container-win","NetIO":"2.18kB / 8.39kB","PIDs":"3"}
+
+exit=0

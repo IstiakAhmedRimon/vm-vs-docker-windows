@@ -1,0 +1,29 @@
+windows-20261231-134153 summary
+VirtualBox: starts=2 failed=0 failure_rate=0.0% valid_trials=2 invalid_trials=0
+DockerDesktop: starts=2 failed=0 failure_rate=0.0% valid_trials=2 invalid_trials=0
+cpu_throughput DockerDesktop: n=2 missing=0 mean=1183.6750 sd=14.3896
+cpu_throughput VirtualBox: n=2 missing=0 mean=670.8650 sd=28.0226
+disk_image_plus_rw DockerDesktop: n=2 missing=0 mean=140.0020 sd=0.0000
+disk_vdi_file_length VirtualBox: n=2 missing=0 mean=4614.5000 sd=6.3640
+idle_memory_host_delta DockerDesktop: n=2 missing=0 mean=-162.1523 sd=567.2433
+idle_memory_host_delta VirtualBox: n=2 missing=0 mean=762.7246 sd=100.9699
+startup_time DockerDesktop: n=2 missing=0 mean=0.5308 sd=0.2475
+startup_time VirtualBox: n=2 missing=0 mean=21.1515 sd=0.0406
+web_mean_latency @10 DockerDesktop: n=2 missing=0 mean=2.6730 sd=0.3635
+web_mean_latency @10 VirtualBox: n=2 missing=0 mean=2.7825 sd=0.0276
+web_mean_latency @50 DockerDesktop: n=2 missing=0 mean=13.0030 sd=0.5515
+web_mean_latency @50 VirtualBox: n=2 missing=0 mean=359.7905 sd=14.6109
+web_mean_latency @100 DockerDesktop: n=2 missing=0 mean=24.3125 sd=1.2226
+web_mean_latency @100 VirtualBox: n=2 missing=0 mean=712.9280 sd=21.8821
+web_p95_latency @10 DockerDesktop: n=2 missing=0 mean=4.0000 sd=1.4142
+web_p95_latency @10 VirtualBox: n=2 missing=0 mean=4.0000 sd=0.0000
+web_p95_latency @50 DockerDesktop: n=2 missing=0 mean=16.0000 sd=0.0000
+web_p95_latency @50 VirtualBox: n=2 missing=0 mean=514.5000 sd=0.7071
+web_p95_latency @100 DockerDesktop: n=2 missing=0 mean=27.5000 sd=2.1213
+web_p95_latency @100 VirtualBox: n=2 missing=0 mean=1020.5000 sd=2.1213
+web_throughput @10 DockerDesktop: n=2 missing=0 mean=3775.6450 sd=513.7201
+web_throughput @10 VirtualBox: n=2 missing=0 mean=3594.2900 sd=36.1049
+web_throughput @50 DockerDesktop: n=2 missing=0 mean=3848.7250 sd=163.1366
+web_throughput @50 VirtualBox: n=2 missing=0 mean=139.0850 sd=5.6498
+web_throughput @100 DockerDesktop: n=2 missing=0 mean=4118.3450 sd=207.0479
+web_throughput @100 VirtualBox: n=2 missing=0 mean=140.3350 sd=4.3063
