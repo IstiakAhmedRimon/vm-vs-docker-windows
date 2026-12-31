@@ -3,6 +3,7 @@
     python windows/scripts/run_benchmarks.py --check          start both once, verify, smoke test; no dataset
     python windows/scripts/run_benchmarks.py --run --pilot    one full round, labelled pilot, not in the dataset
     python windows/scripts/run_benchmarks.py --run            five valid rounds (official)
+    python windows/scripts/run_benchmarks.py --apps           only list open apps; exit code 4 if --run would refuse
 
 Fixed rules (also in windows/PROGRESS.md):
 - A start without the correct page in 180 s is a failed start. Clean shutdown is tried for
@@ -513,6 +514,43 @@ def one_trial(kind, run_no):
 
 # ---------- preflight and summary ----------
 
+def open_apps():
+    """(apps that block --run, apps that only give a warning), as process names."""
+    tasks = {x.split('","')[0].strip('"').lower() for x in run(["tasklist", "/FO", "CSV", "/NH"]).splitlines() if x}
+    block = sorted(x for x in tasks if x in ("code.exe", "claude.exe", "chrome.exe", "slack.exe") or x.startswith("notion"))
+    return block, sorted(tasks & {"msedge.exe", "firefox.exe"})
+
+
+def apps_closed():
+    """Print the open apps. True when --run may start."""
+    block, warn = open_apps()
+    if warn:
+        print(f"Warning, better closed: {', '.join(warn)}", flush=True)
+    print(f"Close these first: {', '.join(block)}" if block else "No blocking app is open.", flush=True)
+    return not block
+
+
+def stop_after_ctrl_c():
+    """Clean shutdown only, never forced. A VM that ignores it is left on and reported."""
+    for kind in KINDS:
+        for _ in range(3):      # VirtualBox refuses commands for a moment while a VM is starting
+            try:
+                if not is_running(kind):
+                    say(f"{kind} is off")
+                    break
+                say(f"stopping {kind} cleanly, up to 120 s; please wait")
+                if clean_stop(kind, 120):
+                    say(f"{kind} stopped cleanly")
+                else:
+                    say(f"{kind} IGNORED the clean shutdown and is STILL RUNNING")
+                break
+            except (RuntimeError, subprocess.TimeoutExpired) as e:
+                say(f"{kind}: {e}")
+                time.sleep(5)
+        else:
+            say(f"{kind}: state unknown, check it by hand")
+
+
 def preflight():
     problems = []
 
@@ -539,11 +577,10 @@ def preflight():
     need(not busy, f"ports 8080 and 8081 are free {busy}")
     c_free = shutil.disk_usage("C:\\").free / 1024**3
     need(c_free >= 25, f"C: free {c_free:.1f} GiB (at least 25)")
-    tasks = run(["tasklist", "/FO", "CSV", "/NH"]).lower()
     kick = "vm_timer_kicker" in run(["powershell", "-NoProfile", "-Command",
                                      "(Get-CimInstance Win32_Process -Filter \"Name='pwsh.exe'\").CommandLine"], check=False)
     need(not kick, "timer kicker is not running")
-    apps = [a for a in ("code.exe", "claude.exe", "msedge.exe", "chrome.exe", "firefox.exe") if f'"{a}"' in tasks]
+    apps = sum(open_apps(), [])
     say(f"note: open apps that can disturb a run: {apps or 'none'}")
     m = run(["netsh", "int", "ipv4", "show", "dynamicport", "tcp"], log="dynamic-ports.txt")
     PORTS[:] = [int(x) for x in re.findall(r":\s*(\d+)", m)[:2]]
@@ -647,10 +684,16 @@ def main():
     mode = ap.add_mutually_exclusive_group(required=True)
     mode.add_argument("--check", action="store_true")
     mode.add_argument("--run", action="store_true")
+    mode.add_argument("--apps", action="store_true")
     ap.add_argument("--pilot", action="store_true", help="with --run: one round, kept out of the dataset")
     args = ap.parse_args()
     if args.pilot and not args.run:
         ap.error("--pilot needs --run")
+    if args.apps:
+        return 0 if apps_closed() else 4
+    if args.run and not apps_closed():
+        print("REFUSED: nothing was started and no results folder was created.")
+        return 4
     label = "check" if args.check else "pilot" if args.pilot else "windows"
     STUDY = f"{label}-{datetime.now():%Y%m%d-%H%M%S}"
     OUT = ROOT / "results" / "windows" / STUDY
@@ -678,7 +721,15 @@ def main():
         save("INCOMPLETE.txt", f"Stopped: {e}. Partial data kept.\n")
         say(f"STOPPED, INCOMPLETE: {e}")
         code = 3
-    except (Exception, KeyboardInterrupt) as e:
+    except KeyboardInterrupt:
+        save("INCOMPLETE.txt", "Stopped: KeyboardInterrupt (Ctrl+C). Partial data kept.\n")
+        say("STOPPED BY CTRL+C, INCOMPLETE")
+        try:
+            stop_after_ctrl_c()
+        except KeyboardInterrupt:
+            say("second Ctrl+C: shutdown not finished, the VM or container may still be running")
+        code = 1
+    except Exception as e:
         save("INCOMPLETE.txt", f"Stopped: {type(e).__name__}: {e}. Partial data kept.\n")
         say(f"STOPPED, INCOMPLETE: {type(e).__name__}: {e}. The VM or container may still be running.")
         code = 1

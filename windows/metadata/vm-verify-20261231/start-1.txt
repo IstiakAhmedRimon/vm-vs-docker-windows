@@ -1,0 +1,48 @@
+15:43:26 verification start 1 of at most 3, not a result
+15:43:47 page after 21.1 s: (200, 3480, '7a303135d547283065657909a776bdc3bde0564c189147a931e397fc8a43fd9b')
+15:43:49 guest output:
+[hash]
+7a303135d547283065657909a776bdc3bde0564c189147a931e397fc8a43fd9b  /var/www/html/index.html
+f9ea18ab08eecbdb028a5f83a356d64f8ed239b482d432c9c304d26b0e68ddab  /etc/nginx/nginx.conf
+[nproc]
+2
+[cmdline]
+BOOT_IMAGE=/boot/vmlinuz-6.8.0-163-generic root=UUID=2dc2d5e2-b1c6-440a-82a5-bb5b49087dd5 ro
+[swap]
+SwapTotal:             0 kB
+[updates]
+apt-daily.timer disabled inactive
+apt-daily-upgrade.timer disabled inactive
+unattended-upgrades.service enabled active
+APT::Periodic::Update-Package-Lists "0";
+APT::Periodic::Unattended-Upgrade "0";
+[root]
+/dev/sda2 ext4   rw,relatime
+[ext4 counters]
+/sys/fs/ext4/sda2/errors_count 0
+/sys/fs/ext4/sda2/warning_count 0
+[journal access]
+531
+[fs messages]
+[    4.710140] benchmark-vbox kernel: EXT4-fs (sda2): mounted filesystem 2dc2d5e2-b1c6-440a-82a5-bb5b49087dd5 ro with ordered data mode. Quota mode: none.
+[    5.495211] benchmark-vbox systemd[1]: Listening on systemd-fsckd.socket - fsck to fsckd communication Socket.
+[    5.751345] benchmark-vbox systemd[1]: systemd-fsck-root.service - File System Check on Root Device was skipped because of an unmet condition check (ConditionPathExists=!/run/initramfs/fsck-root).
+[    5.796356] benchmark-vbox systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+[    5.834604] benchmark-vbox kernel: EXT4-fs (sda2): re-mounted 2dc2d5e2-b1c6-440a-82a5-bb5b49087dd5 r/w.
+[    5.592299] benchmark-vbox systemd[1]: Finished systemd-remount-fs.service - Remount Root and Kernel File Systems.
+[    6.821703] benchmark-vbox systemd[1]: Started e2scrub_all.timer - Periodic ext4 Online Metadata Check for All Filesystems.
+[    7.091236] benchmark-vbox systemd[1]: Starting e2scrub_reap.service - Remove Stale Online ext4 Metadata Check Snapshots...
+[    7.347471] benchmark-vbox systemd[1]: Finished e2scrub_reap.service - Remove Stale Online ext4 Metadata Check Snapshots.
+[end]
+
+15:43:49 ok   page and nginx.conf hashes
+15:43:49 ok   nproc = 2
+15:43:49 ok   no nr_cpus
+15:43:49 ok   swap 0
+15:43:49 ok   update timers off
+15:43:49 ok   root is ext4, read-write
+15:43:49 ok   ext4 error counter 0
+15:43:49 FAIL no ext4 or I/O error message
+15:43:54 clean shutdown: off=True after 5 s
+15:43:54 NOT VERIFIED
+CORRECTION (no new start): the FAIL above was a parsing mistake in the check, which cut the message list at the first '['. Rechecked on the saved output: 9 messages, 0 errors, warnings or read-only remounts. All checks pass: VERIFIED

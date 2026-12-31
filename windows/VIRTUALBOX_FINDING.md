@@ -57,6 +57,23 @@ A boot counts as hung when the page or SSH did not come in time or the VM froze.
 
 Evidence: `stall-trials/`, `kicker-test/`, `third-vcpu-test/`, `final-baseline/`, `forced-poweroffs.txt`.
 
+### Later baseline boots (31 December 2026, after pilot 2)
+
+Diagnostic counts only. They are not in the table above and are **separate from the official data**.
+
+| Start | Boots | Good | Hung | Evidence |
+|---|---|---|---|---|
+| Stopped run, not official, 13:41 (before the Windows update) | 2 | 2 | 0 | `results/windows/windows-20261231-134153/` |
+| Script check, 14:53 | 2 | 1 | 1 | `results/windows/check-20261231-145309/` |
+| Stopped run, not official, 15:09 | 1 | 0 | 1, forced off | `stopped-run-20261231-150912/` |
+| Check after the forced power-off, 15:27 | 1 | 0 | 1, 134 s timer lag, then clean shutdown | `stopped-run-20261231-150912/` |
+| Verification start 1 of at most 3, 15:43 | 1 | 1 | 0 | `vm-verify-20261231/` |
+| **Total** | **7** | **4** | **3** | |
+
+- The last four rows are after the update to build 26300.10253: 5 boots, 2 good, 3 hung. Before it, the baseline had 15 boots, 10 good, 5 hung. The counts are too small to say that the update changed anything.
+- The hung boots at 14:53 and 15:09 stood at `Loading essential drivers` (problem 1). No screenshot was taken at 15:27.
+- One VM start of the 13:41 run was interrupted by Ctrl+C and is not counted.
+
 ## Decision
 
 The user keeps the original plan with final settings: VirtualBox 7.2.24, WSL 2, Docker Desktop, 2 vCPUs, no `nr_cpus`, no kicker.

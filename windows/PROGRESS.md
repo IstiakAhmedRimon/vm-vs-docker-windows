@@ -453,3 +453,25 @@ At 15:40: VM and container off, ports 8080, 8081 and 2222 free, no benchmark pro
 Evidence: `windows/metadata/stopped-run-20261231-150912/`.
 
 Next: one more VM start to verify the page, hashes and disk, with the user's approval. The official run has not started.
+
+### VM verification (15:43): PASS
+
+The user approved up to 3 starts; the first one worked. Correct page after 21.1 s.
+
+- Page and `nginx.conf` hashes match, 2 CPUs, no `nr_cpus`, swap 0, automatic updates off (both timers disabled, both apt settings 0).
+- Root is ext4, mounted read-write, error and warning counters 0, no ext4 or I/O error in this boot's messages. This is a read-only check, not a full `fsck`.
+- Clean shutdown in 5 s. No forced power-off. The backup was not used.
+- The check first printed one `FAIL` because of a parsing mistake in the check itself. It was rechecked on the saved output, without a new start, and the correction is in the file.
+- Windows Update is now really paused: the registry shows a pause until 7 January 2027 and `IsContinuousInnovationOptedIn` is 0.
+
+Evidence: `windows/metadata/vm-verify-20261231/`.
+
+### Script change before the official run (requested by the user)
+
+Only the preflight and the Ctrl+C handling of `run_benchmarks.py` changed. No measurement, order or rule changed.
+
+- `--run` refuses to start, before it creates a results folder, while `code.exe`, `claude.exe`, `chrome.exe`, `slack.exe` or a Notion process is open. Edge and Firefox only give a warning. This also applies to `--run --pilot`.
+- New option `--apps` only lists the open apps (exit code 4 if `--run` would refuse).
+- Ctrl+C now shuts the VM and container down cleanly, up to 120 s each. It never forces: a hung VM is reported as still running.
+- `START_OFFICIAL_RUN.bat` waits until the apps are closed, waits 5 more minutes, starts `--run` and keeps the window open.
+- Tested: the real app check with apps open, the refusal and the Ctrl+C logic with simulated processes, the parser tests (4 of 4), and a copy of the `.bat` with a dummy script. Not tested: a real Ctrl+C on a running VM.
