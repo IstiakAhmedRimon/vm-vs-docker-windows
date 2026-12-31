@@ -493,3 +493,14 @@ Next: the user closes all apps and starts `START_OFFICIAL_RUN.bat`. The official
 11 images in `screenshots/windows/`, listed in its README. One container start and one VM start (page after 20.9 s), both stopped cleanly, no hang. Screenshots of official logs and results are missing, because no official run exists yet: there is no `windows-*` folder with a `COMPLETE.txt`.
 
 Next: the official run (`START_OFFICIAL_RUN.bat`), then its validation, then screenshots 06 and 07.
+
+### Automatic start of the official run (31 December 2026, about 16:03)
+
+The user approved starting the official run without anyone at the PC. `windows/scripts/auto_official_run.ps1` was started once by a one-time scheduled task, which is removed right after the start.
+
+- It waits 60 s, closes VS Code, Claude, Chrome, Edge, Slack and Notion (normally, then by force after 30 s), waits 5 minutes and runs `run_benchmarks.py --run` once. Docker Desktop stays open. It never reruns: a marker file blocks a second start.
+- No measurement, order or rule changed. The task and the script use normal process priority, because Task Scheduler's default is lower and could affect `ab`.
+- The console text goes to `windows/metadata/auto-official-run/`, the picture of the window to `screenshots/windows/`.
+- Tested before: a dry run through a scheduled task that was removed while running, and the closing step on two harmless programs.
+
+The outcome is not known at the time of this entry.
