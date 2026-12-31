@@ -1,0 +1,17 @@
+15:09:12 ok   ApacheBench at D:\tools\apache-ab\ab.exe
+15:09:12 ok   web/index.html hash
+15:09:12 ok   web/nginx.conf hash
+15:09:12 ok   no other running containers []
+15:09:12 ok   no other running VMs
+15:09:12 ok   VM is powered off
+15:09:12 ok   container is stopped
+15:09:12 ok   VM settings equal the baseline
+15:09:12 ok   container limits: 2 CPU, 2 GiB, no extra swap, no restart, no mounts
+15:09:14 ok   ports 8080 and 8081 are free []
+15:09:14 ok   C: free 30.1 GiB (at least 25)
+15:09:15 ok   timer kicker is not running
+15:09:15 note: open apps that can disturb a run: ['code.exe', 'claude.exe', 'msedge.exe', 'chrome.exe']
+15:09:16 PREFLIGHT PASSED
+15:09:16 === round 1: VirtualBox, trial 1 ===
+15:10:27 STOPPED, INCOMPLETE: KeyboardInterrupt: . The VM or container may still be running.
+15:10:27 minutes: 1.3

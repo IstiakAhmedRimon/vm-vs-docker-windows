@@ -432,3 +432,24 @@ Update pause, two facts that do not agree:
 - A Defender update was downloaded and installed from 14:54:25 to 14:54:33, during VM start 1. That start had begun at 14:53:22; whether the update played a part in the hang is not known.
 
 Next: the user checks the update setting, closes the open apps and runs the official five rounds alone. The official run has not started.
+
+### windows-20261231-150912: not official, started with apps open, stopped by the user
+
+The user made this decision. All files are kept, with a `NOT-OFFICIAL.txt` label. It has no results: no `starts.csv` and no `raw_results.csv`.
+
+- Started 15:09:12 with VS Code, Claude Code, Edge and Chrome open. Stopped with Ctrl+C at 15:10:27, 71 s into round 1, VM trial 1, so the script's own 180 s limit and recovery were never reached.
+- The VM was left running, hung at `Loading essential drivers`. This hang is not in the script's logs.
+- **Shutdown signals:** the user's own command never reached VirtualBox, because Git Bash rejected the `&`. Claude then sent the signal from PowerShell three times. VirtualBox accepted each one (exit code 0), but the hung guest did not react, the last time for 120 s. `VBox.log` has no line for these signals.
+- **One forced power-off** of `benchmark-vbox` at 15:25:10, approved by the user (`windows/metadata/forced-poweroffs.txt`).
+
+VM check after the forced power-off (one start, 15:27, as the user asked): **not verified.**
+
+- No correct page in 180 s, so the page, the hashes and the disk could not be checked.
+- `VBox.log` gives up on a 134 s timer lag at 2 min 57 s, which fits the known timer problem. The VM then shut down cleanly 27 s after the request. No second forced power-off.
+- The VM was not started again, because only one start was approved.
+
+At 15:40: VM and container off, ports 8080, 8081 and 2222 free, no benchmark process running. The registry still shows no update pause, and `IsContinuousInnovationOptedIn` is still 1.
+
+Evidence: `windows/metadata/stopped-run-20261231-150912/`.
+
+Next: one more VM start to verify the page, hashes and disk, with the user's approval. The official run has not started.

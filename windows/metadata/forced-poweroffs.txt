@@ -1,3 +1,4 @@
 2026-12-31T12:28:30.2564448+06:00 benchmark-vbox: frozen since kicker-test boot 4 (12:16), page=000, ACPI and pause/resume had no effect; forced off once, approved by user
 2026-12-31T12:59:00.983427+06:00 benchmark-vbox: confirmed boot hang at Loading essential drivers (GUI start 12:54:54, 2 vCPU baseline); 30 s clean shutdown failed; forced off
 2026-12-31T13:12:42.936089+06:00 benchmark-vbox: confirmed boot hang, 3 vCPU test boot 7 (never served the page, screen unchanged for minutes); 30 s clean shutdown failed; forced off
+2026-12-31T15:25:10.1287018+06:00 benchmark-vbox: boot hang at Loading essential drivers (run windows-20261231-150912, VM started 15:09:25, run stopped by the user 15:10:27); page=000, clean shutdown accepted by VirtualBox three times without effect, last one 120 s; forced off once, approved by user

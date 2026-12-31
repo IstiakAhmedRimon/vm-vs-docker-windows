@@ -1,0 +1,3 @@
+windows-20261231-150912 summary
+VirtualBox: starts=0 failed=0 failure_rate=0.0% valid_trials=0 invalid_trials=0
+DockerDesktop: starts=0 failed=0 failure_rate=0.0% valid_trials=0 invalid_trials=0
