@@ -1,0 +1,16 @@
+DIAGNOSTIC ONLY, NOT A RESULT
+mode=idle started=2026-12-31T11:09:36.417083+06:00
+guest before: {"clocksource": "tsc", "available": "tsc kvm-clock acpi_pm", "ntp": ["NTP=yes", "NTPSynchronized=yes"], "uptime": "345.24", "load": "0.18 0.13 0.08 1/139 1523", "swap": "/swap.img file   2G   0B   -2", "lockups": []}
+t=60s last 10 s: windows=9.9970s guest_raw=9.9970s drift raw=-0.0002% mono=-0.0105% real=-0.0105% (error bound 0.8 ms) cpu=10% free_ram=2845MiB
+t=120s last 10 s: windows=9.9997s guest_raw=9.9997s drift raw=-0.0002% mono=-0.0072% real=-0.0072% (error bound 0.7 ms) cpu=9% free_ram=2665MiB
+t=180s last 10 s: windows=10.0002s guest_raw=10.0002s drift raw=+0.0002% mono=-0.0056% real=-0.0055% (error bound 0.7 ms) cpu=11% free_ram=4213MiB
+t=240s last 10 s: windows=10.0021s guest_raw=10.0021s drift raw=+0.0004% mono=+0.0197% real=+0.0197% (error bound 0.7 ms) cpu=6% free_ram=4394MiB
+t=300s last 10 s: windows=10.0014s guest_raw=10.0014s drift raw=-0.0007% mono=+0.0110% real=+0.0110% (error bound 0.6 ms) cpu=3% free_ram=4760MiB
+whole period: windows=300.0037s guest_raw=300.0036s drift raw=-0.0001% mono=+0.0018% real=+0.0018% (error bound 0.8 ms)
+worst drift in any interval or clock: 0.0269% (limit 1.0%)
+windows cpu: median=12% max=19%; free RAM min=2486 MiB
+guest pauses over 0.5 s: []
+guest kernel lockup/clock lines this boot: before=0 new=0
+VBox.log timer lines this boot: before=0 new=0
+guest after: {"clocksource": "tsc", "available": "tsc kvm-clock acpi_pm", "ntp": ["NTP=yes", "NTPSynchronized=yes"], "uptime": "645.36", "load": "0.00 0.05 0.05 1/139 1549", "swap": "/swap.img file   2G   0B   -2", "lockups": []}
+VERDICT: CLEAN

@@ -1,0 +1,37 @@
+# Captured 2026-12-31T11:18:23.4094743+06:00
+swap active: []
+# disabled for the benchmark: /swap.img	none	swap	sw	0	0
+Swap:              0           0           0
+sysbench	1.0.20+ds-6build2
+## candidates
+nginx:
+  Installed: (none)
+  Candidate: 1.24.0-2ubuntu7.23
+curl:
+  Installed: 8.5.0-2ubuntu10.18
+  Candidate: 8.5.0-2ubuntu10.18
+## upgradable (not upgraded)
+45
+0
+systemd/noble-updates 255.4-1ubuntu8.19 amd64 [upgradable from: 255.4-1ubuntu8.18]
+## automatic updates now
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";
+NEXT                            LEFT LAST PASSED UNIT                    ACTIVATES
+Thu 2026-12-31 06:46:42 UTC 1h 28min -         - apt-daily-upgrade.timer apt-daily-upgrade.service
+Thu 2026-12-31 14:05:04 UTC       8h -         - apt-daily.timer         apt-daily.service
+
+2 timers listed.
+Unattended-Upgrade::Allowed-Origins {
+	"${distro_id}:${distro_codename}";
+	"${distro_id}:${distro_codename}-security";
+	"${distro_id}ESMApps:${distro_codename}-apps-security";
+	"${distro_id}ESM:${distro_codename}-infra-security";
+};
+Unattended-Upgrade::Package-Blacklist {
+};
+Unattended-Upgrade::DevRelease "auto";
+## network adapter
+00:03.0 Ethernet controller: Intel Corporation 82540EM Gigabit Ethernet Controller (rev 02)
+e1000
+6.8.0-163-generic

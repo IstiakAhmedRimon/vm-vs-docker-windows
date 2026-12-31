@@ -1,0 +1,72 @@
+{
+ "diagnostic_only": true,
+ "mode": "idle",
+ "intervals": [
+  {
+   "windows_s": 10.003952250000111,
+   "error_bound_s": 0.0009792500004550675,
+   "raw_s": 10.003856778999989,
+   "raw_drift_pct": -0.0009543328250333727,
+   "mono_s": 10.001523113999951,
+   "mono_drift_pct": -0.024281763241720673,
+   "real_s": 10.0015230178833,
+   "real_drift_pct": -0.0242827240285001
+  },
+  {
+   "windows_s": 10.001423800000339,
+   "error_bound_s": 0.0010620000002745655,
+   "raw_s": 10.001386153999988,
+   "raw_drift_pct": -0.00037640641076355037,
+   "mono_s": 9.99932190200002,
+   "mono_drift_pct": -0.021015987746855137,
+   "real_s": 9.999322175979614,
+   "real_drift_pct": -0.02101324834094608
+  }
+ ],
+ "whole": {
+  "windows_s": 20.00537605000045,
+  "error_bound_s": 0.0010027500002252054,
+  "raw_s": 20.005242932999977,
+  "raw_drift_pct": -0.0006654061395324058,
+  "mono_s": 20.00084501599997,
+  "mono_drift_pct": -0.022649081872564137,
+  "real_s": 20.000845193862915,
+  "real_drift_pct": -0.022648192796830276
+ },
+ "gaps": [],
+ "guest_before": {
+  "clocksource": "tsc",
+  "available": "tsc kvm-clock acpi_pm",
+  "ntp": [
+   "NTP=yes",
+   "NTPSynchronized=yes"
+  ],
+  "uptime": "317.92",
+  "load": "0.03 0.11 0.07 1/141 1443",
+  "swap": "/swap.img file   2G   0B   -2",
+  "lockups": []
+ },
+ "guest_after": {
+  "clocksource": "tsc",
+  "available": "tsc kvm-clock acpi_pm",
+  "ntp": [
+   "NTP=yes",
+   "NTPSynchronized=yes"
+  ],
+  "uptime": "338.00",
+  "load": "0.02 0.10 0.07 1/139 1458",
+  "swap": "/swap.img file   2G   0B   -2",
+  "lockups": []
+ },
+ "new_timer_lines": [],
+ "new_lockups": [],
+ "windows_cpu_pct": [
+  10.820312499999996,
+  14.687499999999998
+ ],
+ "windows_free_ram_mib": [
+  3167.9921875,
+  3223.5859375
+ ],
+ "clean": true
+}

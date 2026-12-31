@@ -1,0 +1,17 @@
+DIAGNOSTIC ONLY, NOT A RESULT
+mode=sysbench started=2026-12-31T11:17:31.324108+06:00
+guest before: {"clocksource": "tsc", "available": "tsc kvm-clock acpi_pm", "ntp": ["NTP=yes", "NTPSynchronized=yes"], "uptime": "820.70", "load": "0.17 0.10 0.07 1/143 2308", "swap": "", "lockups": []}
+run 1: windows=10.0213s guest_raw=10.0212s drift raw=-0.0003% mono=+0.0017% real=+0.0017% (error bound 0.7 ms)
+  sysbench total time=10.0009s; command guest=10.0132s windows=10.0145s; diagnostic events/s=1237.35; cpu=17% free_ram=4141MiB
+run 2: windows=10.0221s guest_raw=10.0222s drift raw=+0.0006% mono=+0.0023% real=+0.0023% (error bound 0.9 ms)
+  sysbench total time=10.0015s; command guest=10.0139s windows=10.0152s; diagnostic events/s=1242.37; cpu=15% free_ram=4189MiB
+run 3: windows=10.0192s guest_raw=10.0193s drift raw=+0.0006% mono=+0.0019% real=+0.0019% (error bound 1.0 ms)
+  sysbench total time=10.0013s; command guest=10.0139s windows=10.0153s; diagnostic events/s=1237.59; cpu=14% free_ram=4198MiB
+whole period: windows=40.0787s guest_raw=40.0786s drift raw=-0.0003% mono=+0.0013% real=+0.0013% (error bound 1.1 ms)
+worst drift in any interval or clock: 0.0023% (limit 1.0%)
+windows cpu: median=15% max=17%; free RAM min=4141 MiB
+guest pauses over 0.5 s: [9.655, 9.642, 8.875]
+guest kernel lockup/clock lines this boot: before=0 new=0
+VBox.log timer lines this boot: before=0 new=0
+guest after: {"clocksource": "tsc", "available": "tsc kvm-clock acpi_pm", "ntp": ["NTP=yes", "NTPSynchronized=yes"], "uptime": "866.08", "load": "0.08 0.08 0.06 1/143 2388", "swap": "", "lockups": []}
+VERDICT: NOT CLEAN

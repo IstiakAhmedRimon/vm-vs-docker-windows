@@ -50,7 +50,7 @@ Nothing was installed, deleted or reconfigured. Raw output: `windows/metadata/` 
 
 1. URL of the user's own repository (still open).
 2. Docker image: decided, matched Ubuntu (see Phase 2).
-3. VM disk location: SSD (C:, tight on space) or HDD (D:, slower, could affect startup time).
+3. VM disk location: decided, SSD (C:). Stop if C: free space goes below 25 GiB.
 4. WSL global CPU/memory budget, and the memory/disk measurement methods.
 
 ### Do not touch
@@ -63,7 +63,7 @@ The user chose to finish the Docker part before the VM. VirtualBox and `ab.exe` 
 
 ## Phase 2: Docker setup (31 December 2026)
 
-Status: **all Docker gate checks pass, waiting for user OK.** No official measurement has been made.
+Status: **Docker gate passed and approved by the user.** No official measurement has been made.
 
 ### Project files
 
@@ -93,4 +93,98 @@ The image is the Ubuntu 24.04 recipe in `docker/Dockerfile`, to match the Linux 
 
 Evidence in `windows/metadata/`: `docker-precheck.txt`, `docker-build.txt`, `docker-verify.txt`, `docker-smoke-sysbench.txt`, `docker-stop-start.txt`, `docker-inspect-container.json`, `docker-inspect-image.json`, `docker-untouched-check.txt`.
 
-`benchmark-container-win` was left running after the check. It must be stopped before any VM measurement.
+`benchmark-container-win` was stopped cleanly (exit 0) before the VM work and kept. Docker Desktop stays running.
+
+### First commit
+
+Commit `a5410ea` on `main`, then branch `windows-experiment`. Not pushed; no remote is set. The scan found no keys, passwords, disk images or Windows username. The files do contain both students' names and IDs (part of the original page) and the teammate's Linux path; the user approved committing them unchanged.
+
+## Phase 1 (continued) and Phase 3: VirtualBox and VM (31 December 2026)
+
+Status: **VM created; Ubuntu installed later the same day by autoinstall (next section).**
+
+| Item | Value |
+|---|---|
+| VirtualBox | 7.2.24r175303 from download.virtualbox.org; SHA-256 matches the published value; valid Oracle signature; silent install, exit 0 |
+| After install | Docker page HTTP 200 with matching hash, container stopped again; both WSL distros running; hypervisor, VBS and Memory Integrity still on |
+| ISO | `D:\iso\ubuntu-24.04.5-live-server-amd64.iso`, SHA-256 matches the published value |
+| VM | `benchmark-vbox`, 2 vCPU, 2048 MiB RAM, BIOS, 12 GiB dynamic VDI on C: (SSD) |
+| Network | NAT; 127.0.0.1:8081 to 80, 127.0.0.1:2222 to 22 |
+| Extras | No shared folders, clipboard and drag-and-drop disabled, audio off |
+| C: free | 40.25 GiB after creating the VM |
+
+`ab.exe` is still not installed. Execution backend: `VBox.log` shows VT-x is not available to VirtualBox and it falls back to NEM (Windows Hypervisor Platform), as expected beside WSL 2.
+
+Evidence in `windows/metadata/`: `docker-stopped-before-vm.txt`, `virtualbox-installer.txt`, `virtualbox-version.txt`, `ubuntu-iso.txt`, `docker-after-virtualbox.txt`, `vbox-showvminfo-before-install.txt`.
+
+### Ubuntu installation by autoinstall (31 December 2026)
+
+Status: **Ubuntu installed, SSH works, approved by the user.** Nginx, Sysbench and the web page are not on the VM yet.
+
+Deviation: the handover describes a manual install. The user chose Ubuntu's official autoinstall instead.
+
+1. The VM was in a saved state at the installer's language screen with a 2 MiB VDI, so nothing was installed. It was resumed to confirm this, then powered off with the user's approval.
+2. A dedicated ED25519 key was created (`vm_benchmark_win`, no passphrase, for automated tests). Only the public key went to the VM.
+3. The user typed the VM password in their own window; only its SHA-512 crypt hash was saved.
+4. A small `CIDATA` seed ISO (`user-data`, `meta-data`) was built with Windows' built-in IMAPI2 and attached as a second DVD. No extra tool was installed.
+5. The installer's "Continue with autoinstall?" prompt was answered `yes` with VBoxManage keyboard input, as the user asked. Enter was also sent once at the GRUB menu.
+6. The install ran from 10:47:54 to about 11:03 and ended with a power-off. The Ubuntu ISO and seed were then detached and the VM booted from its own disk.
+
+| Check | Result |
+|---|---|
+| System | Ubuntu 24.04.5 LTS, kernel 6.8.0-163-generic, standard server, not minimized |
+| Resources | 2 vCPU, 2048 MiB configured (1967 MiB visible) |
+| Disk | 12 GiB, ext4 root, no LVM; VDI file 4208 MiB |
+| SSH | Key login as `ubuntu` on 127.0.0.1:2222 works; password login over SSH disabled in the autoinstall file |
+| Sudo | Needs a password (`sudo -n` fails) |
+| Snaps | None installed |
+| C: free | 36.07 GiB |
+
+The seed files and password hash were in `D:\vm-seed`, outside the repo. Deleted with the user's approval on 31 December. The Ubuntu ISO and SSH key are kept.
+
+Points to settle before measuring:
+
+- **Swap:** the installer created a 2 GiB swap file. Now turned off, see the next section.
+- **Clock and CPU stalls:** during the install `VBox.log` recorded 12 abandoned clock catch-ups, about 1,051 s in total, and the guest reported CPU soft lockups of 23 to 57 s. Followed up in the next section.
+- **Kernel:** the Linux study's VM used 6.8.0-155-generic; this one has 6.8.0-163-generic.
+
+Evidence in `windows/metadata/`: `vm-guest-check.txt`, `vbox-showvminfo-after-install.txt`, `VBox-install.log`.
+
+### Stall and clock check (31 December 2026)
+
+Status: **NOT CLEAN. Stopped before Nginx; waiting for the user's decision.** All numbers here are diagnostics, not results.
+
+Swap was turned off permanently in the VM (user ran `windows/scripts/vm-step-a.sh` with sudo): the `/etc/fstab` line is commented out, a backup is in `/etc/fstab.before-swap-off`, and `/swap.img` is left on disk unused. The same script installed Sysbench 1.0.20+ds-6build2, the same version as the container.
+
+| Check (VM clock against Windows clock) | Windows | VM | Drift |
+|---|---|---|---|
+| Idle, 5 minutes | 300.0037 s | 300.0036 s | -0.0001% |
+| Sysbench diagnostic 1 | 10.0213 s | 10.0212 s | -0.0003% |
+| Sysbench diagnostic 2 | 10.0221 s | 10.0222 s | +0.0006% |
+| Sysbench diagnostic 3 | 10.0192 s | 10.0193 s | +0.0006% |
+
+- Clock: good. Worst drift in any interval or clock was 0.0269%, limit 1%. Clock source `tsc`.
+- No soft lockups in the VM and no new timer messages in `VBox.log` since the install finished.
+- Windows during the sysbench runs: CPU 14-17%, at least 4141 MiB RAM free. During idle: CPU median 12%, at least 2486 MiB free.
+- **Problem:** in each sysbench run, a small watcher that should wake every 0.05 s did not run for 8.9 to 9.7 s.
+
+A second test (`stall-diagnosis.txt`) separated the cause:
+
+| Load | Longest gap in the VM | Timer interrupts on the busiest vCPU |
+|---|---|---|
+| Idle, 5 s | 0.055 s | 6344 |
+| Sysbench, 1 thread, 5 s | 4.999 s | 1081 |
+| Sysbench, 2 threads, 10 s | 9.022 s | 1269 |
+| Plain busy loop, 2 vCPUs, 5 s | 4.008 s | 1218 |
+
+The same busy-loop test in WSL Ubuntu on the same PC had a longest gap of 0.054 s, so neither the test nor the PC in general is the cause.
+
+Reading: while a VM program keeps the CPU busy, timer interrupts mostly do not reach the VM, so other work in the VM waits. The stalls therefore still happen under CPU load, not only during the installation. Likely cause, not proven: VirtualBox runs on the Windows hypervisor (NEM) here and `VBox.log` says `APIC emulation mode: VirtualBox`, so VirtualBox itself has to deliver the timer interrupts. A web search found no matching known issue.
+
+Effect: the sysbench figure uses a correct clock, but one program can block the others in the VM. Web tests, SSH and shutdown could be affected; this has not been measured.
+
+### Other differences to report
+
+- **Kernel:** 6.8.0-155-generic in the Linux study's VM, 6.8.0-163-generic here.
+- **Network adapter:** VirtIO in the Linux study's VM, emulated Intel PRO/1000 (82540EM, `e1000`) here.
+- **Updates:** 45 packages are upgradable and were left alone; none come from the security pocket. Automatic updates are on (package lists and unattended upgrades). No change made; decision needed.

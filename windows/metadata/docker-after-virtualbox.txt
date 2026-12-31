@@ -1,0 +1,19 @@
+# Captured 2026-12-31T09:47:04.2358690+06:00 (after VirtualBox install)
+## docker
+server=29.10.1 os=linux kernel=6.18.58.1-microsoft-standard-WSL2 containers=1 images=19
+volumes=186
+benchmark-container-win
+http=200 match=True
+benchmark-container-win
+state=exited exitcode=0
+## wsl
+  NAME              STATE           VERSION
+* Ubuntu            Running         2
+  docker-desktop    Running         2
+## hypervisor and VBS
+HypervisorPresent=True
+VBS=2 running=2
+VirtualMachinePlatform=1 (1=enabled)
+Microsoft-Windows-Subsystem-Linux=1 (1=enabled)
+HypervisorPlatform=1 (1=enabled)
+internet: 200

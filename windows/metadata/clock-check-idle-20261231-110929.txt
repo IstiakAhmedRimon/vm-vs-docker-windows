@@ -1,0 +1,11 @@
+DIAGNOSTIC ONLY, NOT A RESULT
+mode=idle started=2026-12-31T11:09:08.546130+06:00
+guest before: {"clocksource": "tsc", "available": "tsc kvm-clock acpi_pm", "ntp": ["NTP=yes", "NTPSynchronized=yes"], "uptime": "317.92", "load": "0.03 0.11 0.07 1/141 1443", "swap": "/swap.img file   2G   0B   -2", "lockups": []}
+whole period: windows=20.0054s guest_raw=20.0052s drift raw=-0.0007% mono=-0.0226% real=-0.0226% (error bound 1.0 ms)
+worst drift in any interval or clock: 0.0243% (limit 1.0%)
+windows cpu: median=13% max=15%; free RAM min=3168 MiB
+guest pauses over 0.5 s: []
+guest kernel lockup/clock lines this boot: before=0 new=0
+VBox.log timer lines this boot: before=0 new=0
+guest after: {"clocksource": "tsc", "available": "tsc kvm-clock acpi_pm", "ntp": ["NTP=yes", "NTPSynchronized=yes"], "uptime": "338.00", "load": "0.02 0.10 0.07 1/139 1458", "swap": "/swap.img file   2G   0B   -2", "lockups": []}
+VERDICT: CLEAN

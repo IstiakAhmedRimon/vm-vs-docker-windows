@@ -1,0 +1,46 @@
+# Captured 2026-12-31T11:06:39.4806685+06:00; host UTC 2026-12-31T05:06:39Z; ssh exit=0
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+login: ubuntu@benchmark-vbox
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+6.8.0-163-generic
+vcpu=2
+               total        used        free      shared  buff/cache   available
+Mem:            1967         309        1559           0         245        1658
+Swap:           2047           0        2047
+## disk (no LVM expected)
+NAME   TYPE SIZE FSTYPE MOUNTPOINTS
+sda    disk  12G        
+├─sda1 part   1M        
+└─sda2 part  12G ext4   /
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        12G  4.8G  6.4G  43% /
+NAME      TYPE SIZE USED PRIO
+/swap.img file   2G   0B   -2
+## cloud-init
+2026-12-31 05:06:32,417 - util.py[WARNING]: REDACTED config part /etc/cloud/cloud.cfg.d/99-installer.cfg, insufficient permissions
+2026-12-31 05:06:32,419 - util.py[WARNING]: REDACTED config part /etc/cloud/cloud.cfg.d/90-installer-network.cfg, insufficient permissions
+status: disabled
+## ssh
+active
+openssh-server	1:9.6p1-3ubuntu13.20
+## passwordless sudo (must fail)
+sudo: a password is required
+sudo -n exit=1
+uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),101(lxd)
+## minimized?
+not minimized
+## snaps
+No snaps are installed yet. Try 'snap install hello-world'.
+## packages not installed yet
+dpkg-query: no packages found matching nginx
+dpkg-query: no packages found matching sysbench
+## keyboard/locale
+XKBLAYOUT="us"
+LANG=en_US.UTF-8
+## clock
+2026-12-31T05:06:33Z
+tsc
+oracle
+## failed units
+## host key
+256 SHA256:lRo0JBN+kjqAXxVbU7x6lCatqQa1tXzg1vt/1epmQG4 [127.0.0.1]:2222 (ED25519)
