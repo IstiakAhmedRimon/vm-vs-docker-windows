@@ -574,4 +574,14 @@ Evidence: `windows/metadata/security-20261231/security-config.txt`.
 - `D:\send-to-claude.zip` holds the official folder, `security-config.txt`, this file, `VIRTUALBOX_FINDING.md` and `screenshots/windows/`.
 - VM and container are off.
 
+## Results document (31 December 2026)
+
+Status: **done, waiting for the user's review.** Made from the official run `windows-20261231-160907` only.
+
+- `docs/Windows_Results.docx` and `docs/Windows_Results.pdf` (12 pages, the PDF is exported from the DOCX), graphs in `graphs/windows/`.
+- Built by `windows/scripts/make_results_doc.py`: results, versions and counts are read from `raw_results.csv` and the logs. The reasons in the table of excluded runs are written text.
+- Checked by `windows/scripts/verify_results_doc.py`: the 234 numbers in the two result tables agree with `raw_results.csv`, in the DOCX and in the PDF. Every page was looked at. The DOCX was opened in WPS Office, not in Microsoft Word.
+- Nothing was installed. No raw file changed (167 of 167 hashes equal).
+- The files are in `docs/` because the user asked for that place.
+
 **Still open:** the teacher has not been told about the Ubuntu image; VM automatic updates are still off (`vm-updates.sh on` when no more VM work is needed); the Linux `raw_results.csv` is needed for Phase 9.
