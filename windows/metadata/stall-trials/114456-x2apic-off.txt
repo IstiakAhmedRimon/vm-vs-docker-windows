@@ -1,0 +1,8 @@
+DIAGNOSTIC ONLY, NOT A RESULT
+trial=x2apic-off change=['--x2apic', 'off'] started=2026-12-31T11:44:56.227178+06:00
+already off
+baseline confirmed before change
+settings that differ from the baseline: ['apic="off"', 'apic="on"', 'x2apic="off"', 'x2apic="on"']
+ERROR: ('startvm', 'benchmark-vbox', '--type', 'headless'): VBoxManage.exe: error: Cannot disable the APIC for a 64-bit guest. (VERR_INVALID_PARAMETER)
+VBoxManage.exe: error: Details: code E_FAIL (0x80004005), component ConsoleWrap, interface IConsole
+TRIAL FAIL {"name": "x2apic-off", "change": ["--x2apic", "off"], "started": "2026-12-31T11:44:56.227178+06:00", "passed": false, "error": "('startvm', 'benchmark-vbox', '--type', 'headless'): VBoxManage.exe: error: Cannot disable the APIC for a 64-bit guest. (VERR_INVALID_PARAMETER)\nVBoxManage.exe: error: Details: code E_FAIL (0x80004005), component ConsoleWrap, interface IConsole"}

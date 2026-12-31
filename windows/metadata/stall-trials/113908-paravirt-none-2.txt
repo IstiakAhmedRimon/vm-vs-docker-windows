@@ -1,0 +1,7 @@
+DIAGNOSTIC ONLY, NOT A RESULT
+trial=paravirt-none-2 change=['--paravirt-provider', 'none'] started=2026-12-31T11:39:08.879699+06:00
+already off
+baseline confirmed before change
+settings that differ from the baseline: ['effparavirtprovider="kvm"', 'effparavirtprovider="none"', 'paravirtprovider="default"', 'paravirtprovider="none"']
+ERROR: boot hang: SSH did not answer within 75 s
+TRIAL FAIL {"name": "paravirt-none-2", "change": ["--paravirt-provider", "none"], "started": "2026-12-31T11:39:08.879699+06:00", "passed": false, "error": "boot hang: SSH did not answer within 75 s"}

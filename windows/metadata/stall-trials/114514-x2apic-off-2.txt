@@ -1,0 +1,28 @@
+DIAGNOSTIC ONLY, NOT A RESULT
+trial=x2apic-off-2 change=['--x2apic', 'off'] started=2026-12-31T11:45:14.753746+06:00
+already off
+baseline confirmed before change
+settings that differ from the baseline: ['x2apic="off"', 'x2apic="on"']
+SSH ready after 55 s; settling 20 s
+idle: wakeups=109 longest_pause=0.102s timer_interrupts=[889, 90]
+1 thread: wakeups=36 longest_pause=3.116s timer_interrupts=[750, 106]
+2 threads: wakeups=20 longest_pause=8.473s timer_interrupts=[262, 81]
+busy loop: wakeups=21 longest_pause=4.778s timer_interrupts=[378, 93]
+guest before: {"clocksource": "tsc", "available": "tsc kvm-clock acpi_pm", "ntp": ["NTP=yes", "NTPSynchronized=yes"], "uptime": "67.17", "load": "0.68 0.17 0.06 1/141 1086", "swap": "", "lockups": []}
+run 1: windows=10.0321s guest_raw=10.0320s drift raw=-0.0010% mono=-0.0010% real=-0.0010% (error bound 0.7 ms)
+  sysbench total time=10.0075s; command guest=10.0258s windows=10.0271s; diagnostic events/s=1164.63; cpu=21% free_ram=4834MiB
+run 2: windows=10.0386s guest_raw=10.0386s drift raw=-0.0001% mono=-0.1318% real=-0.1318% (error bound 0.6 ms)
+  sysbench total time=10.0036s; command guest=10.0329s windows=10.0340s; diagnostic events/s=1143.32; cpu=22% free_ram=4832MiB
+run 3: windows=10.0330s guest_raw=10.0330s drift raw=+0.0005% mono=-0.0495% real=-0.0495% (error bound 0.8 ms)
+  sysbench total time=10.0052s; command guest=10.0238s windows=10.0250s; diagnostic events/s=1151.52; cpu=20% free_ram=4866MiB
+whole period: windows=40.1170s guest_raw=40.1170s drift raw=-0.0000% mono=-0.0700% real=-0.0700% (error bound 0.9 ms)
+worst drift in any interval or clock: 0.1318% (limit 1.0%)
+windows cpu: median=21% max=22%; free RAM min=4832 MiB
+longest guest pause: 9.987 s; pauses over 0.5 s: [9.987, 9.186, 0.854, 9.685]
+guest kernel lockup/clock lines this boot: before=0 new=0
+VBox.log timer lines this boot: before=0 new=1
+  00:02:12.033245 TM: Giving up catch-up attempt at a 63 983 784 677 ns lag; new total: 63 983 784 677 ns
+guest after: {"clocksource": "tsc", "available": "tsc kvm-clock acpi_pm", "ntp": ["NTP=yes", "NTPSynchronized=yes"], "uptime": "112.59", "load": "0.78 0.27 0.09 1/141 1166", "swap": "", "lockups": []}
+VERDICT: NOT CLEAN
+saved clock-check-sysbench-20261231-114750
+TRIAL FAIL {"name": "x2apic-off-2", "change": ["--x2apic", "off"], "started": "2026-12-31T11:45:14.753746+06:00", "passed": false, "ssh_ready_s": 54.5, "longest_pause_s": 9.987332644000006, "worst_drift_pct": 0.13176017094167033, "lockups": 0, "timer_lines": 1, "clocksource": "tsc"}

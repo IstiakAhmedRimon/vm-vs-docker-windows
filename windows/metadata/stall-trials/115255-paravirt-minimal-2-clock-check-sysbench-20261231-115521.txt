@@ -1,0 +1,18 @@
+DIAGNOSTIC ONLY, NOT A RESULT
+mode=sysbench started=2026-12-31T11:54:39.316824+06:00
+guest before: {"clocksource": "tsc-early", "available": "tsc-early acpi_pm refined-jiffies jiffies", "ntp": ["NTP=yes", "NTPSynchronized=yes"], "uptime": "68.38", "load": "0.32 0.10 0.03 1/149 1078", "swap": "", "lockups": ["[    1.395935] benchmark-vbox kernel: clocksource: wd-tsc-early-wd read-back delay of 571022ns, clock-skew test skipped!"]}
+run 1: windows=8.9692s guest_raw=10.0258s drift raw=+11.7799% mono=+11.7799% real=+11.7799% (error bound 0.9 ms)
+  sysbench total time=10.0019s; command guest=10.0167s windows=8.9633s; diagnostic events/s=1109.25; cpu=17% free_ram=5036MiB
+run 2: windows=8.9690s guest_raw=10.0254s drift raw=+11.7783% mono=+11.7783% real=+11.7783% (error bound 0.7 ms)
+  sysbench total time=10.0043s; command guest=10.0200s windows=8.9652s; diagnostic events/s=1052.15; cpu=24% free_ram=4954MiB
+run 3: windows=8.9771s guest_raw=10.0346s drift raw=+11.7801% mono=+11.7801% real=+11.7801% (error bound 0.8 ms)
+  sysbench total time=10.0022s; command guest=10.0230s windows=8.9678s; diagnostic events/s=1035.98; cpu=25% free_ram=5356MiB
+whole period: windows=36.9391s guest_raw=41.2903s drift raw=+11.7795% mono=+11.7795% real=+1.7544% (error bound 0.9 ms)
+worst drift in any interval or clock: 11.7801% (limit 1.0%)
+windows cpu: median=24% max=25%; free RAM min=4954 MiB
+longest guest pause: 10.036 s; pauses over 0.5 s: [10.036, 10.013, 10.02]
+guest kernel lockup/clock lines this boot: before=1 new=0
+VBox.log timer lines this boot: before=0 new=0
+  [    1.395935] benchmark-vbox kernel: clocksource: wd-tsc-early-wd read-back delay of 571022ns, clock-skew test skipped!
+guest after: {"clocksource": "tsc", "available": "tsc acpi_pm", "ntp": ["NTP=yes", "NTPSynchronized=yes"], "uptime": "115.64", "load": "0.09 0.08 0.03 1/149 1163", "swap": "", "lockups": ["[    1.395935] benchmark-vbox kernel: clocksource: wd-tsc-early-wd read-back delay of 571022ns, clock-skew test skipped!"]}
+VERDICT: NOT CLEAN

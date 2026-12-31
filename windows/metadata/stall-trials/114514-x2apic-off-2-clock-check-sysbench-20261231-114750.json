@@ -1,0 +1,108 @@
+{
+ "diagnostic_only": true,
+ "mode": "sysbench",
+ "intervals": [
+  {
+   "windows_s": 10.032126699999935,
+   "error_bound_s": 0.000741300000299816,
+   "raw_s": 10.032026993999992,
+   "raw_drift_pct": -0.0009938670326349397,
+   "mono_s": 10.032026801,
+   "mono_drift_pct": -0.0009957908519493419,
+   "real_s": 10.032026529312134,
+   "real_drift_pct": -0.0009984990301352365,
+   "command_windows_s": 10.027104799999506,
+   "command_guest_s": 10.025801727000001,
+   "sysbench_total_s": 10.0075,
+   "diagnostic_events_per_s": 1164.63,
+   "output": "sysbench 1.0.20 (using system LuaJIT 2.1.0-beta3)\n\nRunning the test with following options:\nNumber of threads: 2\nInitializing random number generator from current time\n\n\nPrime numbers limit: 20000\n\nInitializing worker threads...\n\nThreads started!\n\nCPU speed:\n    events per second:  1164.63\n\nGeneral statistics:\n    total time:                          10.0075s\n    total number of events:              11657\n\nLatency (ms):\n         min:                                    1.58\n         avg:                                    1.71\n         max:                                    7.34\n         95th percentile:                        2.30\n         sum:                                19991.01\n\nThreads fairness:\n    events (avg/stddev):           5828.5000/16.50\n    execution time (avg/stddev):   9.9955/0.00\n\n"
+  },
+  {
+   "windows_s": 10.038629700000456,
+   "error_bound_s": 0.0006406000002243672,
+   "raw_s": 10.03862053799999,
+   "raw_drift_pct": -9.126744127980277e-05,
+   "mono_s": 10.025403119000003,
+   "mono_drift_pct": -0.13175683729475543,
+   "real_s": 10.025402784347534,
+   "real_drift_pct": -0.13176017094167033,
+   "command_windows_s": 10.033964099999139,
+   "command_guest_s": 10.032856697,
+   "sysbench_total_s": 10.0036,
+   "diagnostic_events_per_s": 1143.32,
+   "output": "sysbench 1.0.20 (using system LuaJIT 2.1.0-beta3)\n\nRunning the test with following options:\nNumber of threads: 2\nInitializing random number generator from current time\n\n\nPrime numbers limit: 20000\n\nInitializing worker threads...\n\nThreads started!\n\nCPU speed:\n    events per second:  1143.32\n\nGeneral statistics:\n    total time:                          10.0036s\n    total number of events:              11441\n\nLatency (ms):\n         min:                                    1.58\n         avg:                                    1.75\n         max:                                    8.93\n         95th percentile:                        2.35\n         sum:                                19993.53\n\nThreads fairness:\n    events (avg/stddev):           5720.5000/0.50\n    execution time (avg/stddev):   9.9968/0.00\n\n"
+  },
+  {
+   "windows_s": 10.032972150000205,
+   "error_bound_s": 0.0008441499994660262,
+   "raw_s": 10.033020664999995,
+   "raw_drift_pct": 0.00048355561108551014,
+   "mono_s": 10.028005622999999,
+   "mono_drift_pct": -0.04950205109665842,
+   "real_s": 10.028005599975586,
+   "real_drift_pct": -0.049502280584114926,
+   "command_windows_s": 10.025005500001498,
+   "command_guest_s": 10.023796933,
+   "sysbench_total_s": 10.0052,
+   "diagnostic_events_per_s": 1151.52,
+   "output": "sysbench 1.0.20 (using system LuaJIT 2.1.0-beta3)\n\nRunning the test with following options:\nNumber of threads: 2\nInitializing random number generator from current time\n\n\nPrime numbers limit: 20000\n\nInitializing worker threads...\n\nThreads started!\n\nCPU speed:\n    events per second:  1151.52\n\nGeneral statistics:\n    total time:                          10.0052s\n    total number of events:              11524\n\nLatency (ms):\n         min:                                    1.58\n         avg:                                    1.73\n         max:                                    4.80\n         95th percentile:                        2.35\n         sum:                                19992.05\n\nThreads fairness:\n    events (avg/stddev):           5762.0000/4.00\n    execution time (avg/stddev):   9.9960/0.00\n\n"
+  }
+ ],
+ "whole": {
+  "windows_s": 40.11698620000061,
+  "error_bound_s": 0.0009413999996468192,
+  "raw_s": 40.11697653099999,
+  "raw_drift_pct": -2.410201147868905e-05,
+  "mono_s": 40.088896452,
+  "mono_drift_pct": -0.07001958686669724,
+  "real_s": 40.08889651298523,
+  "real_drift_pct": -0.07001943484822554
+ },
+ "gaps": [
+  9.987,
+  9.186,
+  0.854,
+  9.685
+ ],
+ "longest_pause_s": 9.987332644000006,
+ "worst_drift_pct": 0.13176017094167033,
+ "guest_before": {
+  "clocksource": "tsc",
+  "available": "tsc kvm-clock acpi_pm",
+  "ntp": [
+   "NTP=yes",
+   "NTPSynchronized=yes"
+  ],
+  "uptime": "67.17",
+  "load": "0.68 0.17 0.06 1/141 1086",
+  "swap": "",
+  "lockups": []
+ },
+ "guest_after": {
+  "clocksource": "tsc",
+  "available": "tsc kvm-clock acpi_pm",
+  "ntp": [
+   "NTP=yes",
+   "NTPSynchronized=yes"
+  ],
+  "uptime": "112.59",
+  "load": "0.78 0.27 0.09 1/141 1166",
+  "swap": "",
+  "lockups": []
+ },
+ "new_timer_lines": [
+  "00:02:12.033245 TM: Giving up catch-up attempt at a 63 983 784 677 ns lag; new total: 63 983 784 677 ns"
+ ],
+ "new_lockups": [],
+ "windows_cpu_pct": [
+  20.86380033148094,
+  22.352024922118385,
+  20.41930765480253
+ ],
+ "windows_free_ram_mib": [
+  4834.23046875,
+  4832.12109375,
+  4866.00390625
+ ],
+ "clean": false
+}

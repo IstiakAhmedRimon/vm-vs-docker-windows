@@ -1,0 +1,4 @@
+DIAGNOSTIC ONLY, NOT A RESULT
+trial=paravirt-none change=['--paravirt-provider', 'none'] started=2026-12-31T11:33:02.479895+06:00
+ERROR: no clean shutdown within 150 s; VM left as it is
+TRIAL FAIL {"name": "paravirt-none", "change": ["--paravirt-provider", "none"], "started": "2026-12-31T11:33:02.479895+06:00", "passed": false, "error": "no clean shutdown within 150 s; VM left as it is"}

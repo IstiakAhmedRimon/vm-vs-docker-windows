@@ -152,7 +152,7 @@ Evidence in `windows/metadata/`: `vm-guest-check.txt`, `vbox-showvminfo-after-in
 
 ### Stall and clock check (31 December 2026)
 
-Status: **NOT CLEAN. Stopped before Nginx; waiting for the user's decision.** All numbers here are diagnostics, not results.
+Status: **NOT CLEAN.** The user chose to try VM-only settings; see the next section. All numbers here are diagnostics, not results.
 
 Swap was turned off permanently in the VM (user ran `windows/scripts/vm-step-a.sh` with sudo): the `/etc/fstab` line is commented out, a backup is in `/etc/fstab.before-swap-off`, and `/swap.img` is left on disk unused. The same script installed Sysbench 1.0.20+ds-6build2, the same version as the container.
 
@@ -187,4 +187,33 @@ Effect: the sysbench figure uses a correct clock, but one program can block the 
 
 - **Kernel:** 6.8.0-155-generic in the Linux study's VM, 6.8.0-163-generic here.
 - **Network adapter:** VirtIO in the Linux study's VM, emulated Intel PRO/1000 (82540EM, `e1000`) here.
-- **Updates:** 45 packages are upgradable and were left alone; none come from the security pocket. Automatic updates are on (package lists and unattended upgrades). No change made; decision needed.
+- **Updates:** 45 packages are upgradable and were left alone; none come from the security pocket. Automatic updates are on (package lists and unattended upgrades). The user decided to turn them off until the benchmark is finished and then turn them on again (`windows/scripts/vm-updates.sh off|on`, run by the user with sudo).
+
+### VM setting trials for the stalls (31 December 2026, 11:22 to 12:05)
+
+Status: **no setting passed. Baseline restored and verified identical.** All numbers are diagnostics, not results.
+
+Method: one setting at a time on `benchmark-vbox`, always from the saved baseline, same test each time (`windows/scripts/stall_trial.py`). PASS needed, in three 2-thread sysbench runs, a longest pause under 0.5 s, drift under 1% and no new lockups.
+
+| Setting | Boots tried | Boot hangs | Longest pause under load | Worst drift | Result |
+|---|---|---|---|---|---|
+| Baseline (`default` = kvm, x2apic on) | 5 | 3 | 9.7 s (measured before the trials) | 0.0023% | FAIL |
+| paravirt `hyperv` | 2 | 2 | not reached | not reached | FAIL |
+| paravirt `none` | 2 | 2 | not reached | not reached | FAIL |
+| paravirt `minimal` | 2 | 1 | 10.036 s | 11.78% | FAIL |
+| paravirt `legacy` (same as `none` on this VM) | 1 | 1 | not reached | not reached | FAIL |
+| x2apic off, plain APIC on | 1 | 0 | 9.987 s | 0.1318% | FAIL |
+
+Notes:
+
+- **New finding: the VM often hangs while booting**, at `Loading essential drivers`, also with the baseline. A good boot gave SSH in 20 to 55 s. A hung one was stuck for about 210 s in one case and still stuck after more than 5 minutes in others. This would spoil the startup-time metric.
+- "Not reached" means the VM never got far enough to run the load test. Those settings failed the rule, but their pause under load is unknown.
+- Baseline boots counted: `baseline`, `baseline-2`, `baseline-3`, and two boots after restoring it.
+- Two entries in `summary.jsonl` are not real tests: `paravirt-none` (the previous hang could not be shut down) and `x2apic-off` (VirtualBox also turned the plain APIC off and refused to start). Both were repeated under a new name.
+- In the first hang the VM continued after Shift key events were sent, but that did not work the second time, so it proves nothing.
+- `minimal` reports one kernel line (`clock-skew test skipped`); it is a clock notice, not a lockup.
+- Forced power-off was used only for boot hangs, after a clean shutdown was tried and with the user's approval; each one is listed in `forced-poweroffs.txt`.
+
+Next: turn automatic updates off, install Nginx (`windows/scripts/vm-step-b.sh`), and check whether web serving is stable before deciding on another VirtualBox version.
+
+Evidence: `windows/metadata/stall-trials/`, including every failed output and screenshot.

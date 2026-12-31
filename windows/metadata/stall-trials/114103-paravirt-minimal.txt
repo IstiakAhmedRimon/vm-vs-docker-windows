@@ -1,0 +1,7 @@
+DIAGNOSTIC ONLY, NOT A RESULT
+trial=paravirt-minimal change=['--paravirt-provider', 'minimal'] started=2026-12-31T11:41:03.814187+06:00
+already off
+baseline confirmed before change
+settings that differ from the baseline: ['effparavirtprovider="kvm"', 'effparavirtprovider="minimal"', 'paravirtprovider="default"', 'paravirtprovider="minimal"']
+ERROR: boot hang: SSH did not answer within 75 s
+TRIAL FAIL {"name": "paravirt-minimal", "change": ["--paravirt-provider", "minimal"], "started": "2026-12-31T11:41:03.814187+06:00", "passed": false, "error": "boot hang: SSH did not answer within 75 s"}

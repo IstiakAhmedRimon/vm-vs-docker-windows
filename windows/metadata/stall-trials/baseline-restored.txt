@@ -1,0 +1,18 @@
+# Captured 2026-12-31T11:48:12.7478171+06:00
+clean shutdown in 4 s
+baseline restored and verified: no differences
+memory=2048
+cpus=2
+apic="on"
+x2apic="on"
+paravirtprovider="default"
+effparavirtprovider="kvm"
+"SATA-0-0"="C:\\Users\\<USER>\\VirtualBox VMs\\benchmark-vbox\\benchmark-vbox.vdi"
+"SATA-1-0"="none"
+"SATA-2-0"="none"
+nic1="nat"
+Forwarding(0)="ssh,tcp,127.0.0.1,2222,,22"
+Forwarding(1)="web,tcp,127.0.0.1,8081,,80"
+# Final check 2026-12-31T12:04:26.8863901+06:00
+already off
+baseline restored and verified: no differences

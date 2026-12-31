@@ -1,0 +1,7 @@
+DIAGNOSTIC ONLY, NOT A RESULT
+trial=paravirt-legacy change=['--paravirt-provider', 'legacy'] started=2026-12-31T11:43:03.787367+06:00
+already off
+baseline confirmed before change
+settings that differ from the baseline: ['effparavirtprovider="kvm"', 'effparavirtprovider="none"', 'paravirtprovider="default"', 'paravirtprovider="legacy"']
+ERROR: boot hang: SSH did not answer within 75 s
+TRIAL FAIL {"name": "paravirt-legacy", "change": ["--paravirt-provider", "legacy"], "started": "2026-12-31T11:43:03.787367+06:00", "passed": false, "error": "boot hang: SSH did not answer within 75 s"}

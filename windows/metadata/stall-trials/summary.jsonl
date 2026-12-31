@@ -1,0 +1,13 @@
+{"name": "baseline", "change": [], "started": "2026-12-31T11:22:17.461889+06:00", "passed": false, "error": "SSH did not answer within 120 s"}
+{"name": "baseline-2", "change": [], "started": "2026-12-31T11:27:15.296086+06:00", "passed": false, "error": "SSH did not answer within 120 s"}
+{"name": "paravirt-hyperv", "change": ["--paravirt-provider", "hyperv"], "started": "2026-12-31T11:31:28.711204+06:00", "passed": false, "error": "boot hang: SSH did not answer within 75 s"}
+{"name": "paravirt-none", "change": ["--paravirt-provider", "none"], "started": "2026-12-31T11:33:02.479895+06:00", "passed": false, "error": "no clean shutdown within 150 s; VM left as it is"}
+{"name": "paravirt-none-2", "change": ["--paravirt-provider", "none"], "started": "2026-12-31T11:39:08.879699+06:00", "passed": false, "error": "boot hang: SSH did not answer within 75 s"}
+{"name": "paravirt-minimal", "change": ["--paravirt-provider", "minimal"], "started": "2026-12-31T11:41:03.814187+06:00", "passed": false, "error": "boot hang: SSH did not answer within 75 s"}
+{"name": "paravirt-legacy", "change": ["--paravirt-provider", "legacy"], "started": "2026-12-31T11:43:03.787367+06:00", "passed": false, "error": "boot hang: SSH did not answer within 75 s"}
+{"name": "x2apic-off", "change": ["--x2apic", "off"], "started": "2026-12-31T11:44:56.227178+06:00", "passed": false, "error": "('startvm', 'benchmark-vbox', '--type', 'headless'): VBoxManage.exe: error: Cannot disable the APIC for a 64-bit guest. (VERR_INVALID_PARAMETER)\nVBoxManage.exe: error: Details: code E_FAIL (0x80004005), component ConsoleWrap, interface IConsole"}
+{"name": "x2apic-off-2", "change": ["--x2apic", "off"], "started": "2026-12-31T11:45:14.753746+06:00", "passed": false, "ssh_ready_s": 54.5, "longest_pause_s": 9.987332644000006, "worst_drift_pct": 0.13176017094167033, "lockups": 0, "timer_lines": 1, "clocksource": "tsc"}
+{"name": "paravirt-hyperv-2", "change": ["--paravirt-provider", "hyperv"], "started": "2026-12-31T11:48:54.103105+06:00", "passed": false, "error": "boot hang: SSH did not answer within 75 s"}
+{"name": "paravirt-none-3", "change": ["--paravirt-provider", "none"], "started": "2026-12-31T11:51:03.178453+06:00", "passed": false, "error": "boot hang: SSH did not answer within 75 s"}
+{"name": "paravirt-minimal-2", "change": ["--paravirt-provider", "minimal"], "started": "2026-12-31T11:52:55.714730+06:00", "passed": false, "ssh_ready_s": 52.0, "longest_pause_s": 10.036309771000006, "worst_drift_pct": 11.780111627063096, "lockups": 1, "timer_lines": 0, "clocksource": "tsc"}
+{"name": "baseline-3", "change": [], "started": "2026-12-31T11:55:32.324683+06:00", "passed": false, "error": "boot hang: SSH did not answer within 75 s"}

@@ -1,0 +1,7 @@
+DIAGNOSTIC ONLY, NOT A RESULT
+trial=paravirt-hyperv change=['--paravirt-provider', 'hyperv'] started=2026-12-31T11:31:28.711204+06:00
+clean shutdown in 4 s
+baseline confirmed before change
+settings that differ from the baseline: ['effparavirtprovider="hyperv"', 'effparavirtprovider="kvm"', 'paravirtprovider="default"', 'paravirtprovider="hyperv"']
+ERROR: boot hang: SSH did not answer within 75 s
+TRIAL FAIL {"name": "paravirt-hyperv", "change": ["--paravirt-provider", "hyperv"], "started": "2026-12-31T11:31:28.711204+06:00", "passed": false, "error": "boot hang: SSH did not answer within 75 s"}

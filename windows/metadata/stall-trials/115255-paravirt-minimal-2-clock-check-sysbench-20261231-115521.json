@@ -1,0 +1,109 @@
+{
+ "diagnostic_only": true,
+ "mode": "sysbench",
+ "intervals": [
+  {
+   "windows_s": 8.969225700000607,
+   "error_bound_s": 0.0009144000005107955,
+   "raw_s": 10.025790962999992,
+   "raw_drift_pct": 11.77989380955497,
+   "mono_s": 10.025790975999996,
+   "mono_drift_pct": 11.77989395449507,
+   "real_s": 10.025790929794312,
+   "real_drift_pct": 11.77989343933706,
+   "command_windows_s": 8.963274200001251,
+   "command_guest_s": 10.016685461999998,
+   "sysbench_total_s": 10.0019,
+   "diagnostic_events_per_s": 1109.25,
+   "output": "sysbench 1.0.20 (using system LuaJIT 2.1.0-beta3)\n\nRunning the test with following options:\nNumber of threads: 2\nInitializing random number generator from current time\n\n\nPrime numbers limit: 20000\n\nInitializing worker threads...\n\nThreads started!\n\nCPU speed:\n    events per second:  1109.25\n\nGeneral statistics:\n    total time:                          10.0019s\n    total number of events:              11096\n\nLatency (ms):\n         min:                                    1.77\n         avg:                                    1.80\n         max:                                    3.18\n         95th percentile:                        1.86\n         sum:                                19994.68\n\nThreads fairness:\n    events (avg/stddev):           5548.0000/2.00\n    execution time (avg/stddev):   9.9973/0.00\n\n"
+  },
+  {
+   "windows_s": 8.969013650001216,
+   "error_bound_s": 0.000715449999916018,
+   "raw_s": 10.025414788999996,
+   "raw_drift_pct": 11.77834241559702,
+   "mono_s": 10.02541476799999,
+   "mono_drift_pct": 11.778342181457504,
+   "real_s": 10.02541470527649,
+   "real_drift_pct": 11.778341482121952,
+   "command_windows_s": 8.965232399999877,
+   "command_guest_s": 10.019978239000011,
+   "sysbench_total_s": 10.0043,
+   "diagnostic_events_per_s": 1052.15,
+   "output": "sysbench 1.0.20 (using system LuaJIT 2.1.0-beta3)\n\nRunning the test with following options:\nNumber of threads: 2\nInitializing random number generator from current time\n\n\nPrime numbers limit: 20000\n\nInitializing worker threads...\n\nThreads started!\n\nCPU speed:\n    events per second:  1052.15\n\nGeneral statistics:\n    total time:                          10.0043s\n    total number of events:              10528\n\nLatency (ms):\n         min:                                    1.77\n         avg:                                    1.90\n         max:                                   18.91\n         95th percentile:                        2.48\n         sum:                                19991.79\n\nThreads fairness:\n    events (avg/stddev):           5264.0000/4.00\n    execution time (avg/stddev):   9.9959/0.00\n\n"
+  },
+  {
+   "windows_s": 8.977089350000824,
+   "error_bound_s": 0.0008453500004179659,
+   "raw_s": 10.034600471999994,
+   "raw_drift_pct": 11.780111356461799,
+   "mono_s": 10.03460045,
+   "mono_drift_pct": 11.78011111139356,
+   "real_s": 10.034600496292114,
+   "real_drift_pct": 11.780111627063096,
+   "command_windows_s": 8.967799199999718,
+   "command_guest_s": 10.023019026,
+   "sysbench_total_s": 10.0022,
+   "diagnostic_events_per_s": 1035.98,
+   "output": "sysbench 1.0.20 (using system LuaJIT 2.1.0-beta3)\n\nRunning the test with following options:\nNumber of threads: 2\nInitializing random number generator from current time\n\n\nPrime numbers limit: 20000\n\nInitializing worker threads...\n\nThreads started!\n\nCPU speed:\n    events per second:  1035.98\n\nGeneral statistics:\n    total time:                          10.0022s\n    total number of events:              10366\n\nLatency (ms):\n         min:                                    1.77\n         avg:                                    1.93\n         max:                                    9.33\n         95th percentile:                        2.71\n         sum:                                19988.27\n\nThreads fairness:\n    events (avg/stddev):           5183.0000/7.00\n    execution time (avg/stddev):   9.9941/0.00\n\n"
+  }
+ ],
+ "whole": {
+  "windows_s": 36.93906524999875,
+  "error_bound_s": 0.0008735500005059293,
+  "raw_s": 41.29031288799999,
+  "raw_drift_pct": 11.779528281380612,
+  "mono_s": 41.290312717000006,
+  "mono_drift_pct": 11.779527818456113,
+  "real_s": 37.58711361885071,
+  "real_drift_pct": 1.7543713260366862
+ },
+ "gaps": [
+  10.036,
+  10.013,
+  10.02
+ ],
+ "longest_pause_s": 10.036309771000006,
+ "worst_drift_pct": 11.780111627063096,
+ "guest_before": {
+  "clocksource": "tsc-early",
+  "available": "tsc-early acpi_pm refined-jiffies jiffies",
+  "ntp": [
+   "NTP=yes",
+   "NTPSynchronized=yes"
+  ],
+  "uptime": "68.38",
+  "load": "0.32 0.10 0.03 1/149 1078",
+  "swap": "",
+  "lockups": [
+   "[    1.395935] benchmark-vbox kernel: clocksource: wd-tsc-early-wd read-back delay of 571022ns, clock-skew test skipped!"
+  ]
+ },
+ "guest_after": {
+  "clocksource": "tsc",
+  "available": "tsc acpi_pm",
+  "ntp": [
+   "NTP=yes",
+   "NTPSynchronized=yes"
+  ],
+  "uptime": "115.64",
+  "load": "0.09 0.08 0.03 1/149 1163",
+  "swap": "",
+  "lockups": [
+   "[    1.395935] benchmark-vbox kernel: clocksource: wd-tsc-early-wd read-back delay of 571022ns, clock-skew test skipped!"
+  ]
+ },
+ "new_timer_lines": [],
+ "new_lockups": [],
+ "windows_cpu_pct": [
+  16.893881557421754,
+  23.976480836236934,
+  24.520905923344948
+ ],
+ "windows_free_ram_mib": [
+  5035.98828125,
+  4953.859375,
+  5356.34765625
+ ],
+ "clean": false
+}

@@ -1,0 +1,6 @@
+DIAGNOSTIC ONLY, NOT A RESULT
+trial=baseline-3 change=[] started=2026-12-31T11:55:32.324683+06:00
+clean shutdown in 4 s
+baseline confirmed before change
+ERROR: boot hang: SSH did not answer within 75 s
+TRIAL FAIL {"name": "baseline-3", "change": [], "started": "2026-12-31T11:55:32.324683+06:00", "passed": false, "error": "boot hang: SSH did not answer within 75 s"}

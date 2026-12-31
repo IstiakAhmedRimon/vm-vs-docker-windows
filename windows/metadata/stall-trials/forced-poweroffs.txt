@@ -1,0 +1,7 @@
+2026-12-31T11:39:08.7649672+06:00 paravirt-hyperv: hung at 'Loading essential drivers', ACPI ignored, approved by user
+2026-12-31T11:41:00.7210127+06:00 paravirt-none: hung at 'Loading essential drivers' (screenshot checked), ACPI ignored for 15 s, approved by user
+2026-12-31T11:43:00.6830378+06:00 paravirt-minimal: hung at 'Loading essential drivers' (screenshot checked), ACPI ignored for 15 s, approved by user
+2026-12-31T11:44:53.1181978+06:00 paravirt-legacy: hung at 'Loading essential drivers' (screenshot checked), ACPI ignored for 15 s, approved by user
+2026-12-31T11:51:00.0551161+06:00 paravirt-hyperv-2: hung at 'Loading essential drivers' (screenshot checked), ACPI ignored for 15 s, approved by user
+2026-12-31T11:52:52.5780877+06:00 paravirt-none-3: hung at 'Loading essential drivers' (screenshot checked), ACPI ignored for 15 s, approved by user
+2026-12-31T12:04:23.6232911+06:00 baseline-3: hung at 'Loading essential drivers' (screenshot checked), ACPI ignored for 15 s, approved by user

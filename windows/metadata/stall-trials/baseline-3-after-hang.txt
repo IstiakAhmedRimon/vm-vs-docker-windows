@@ -1,0 +1,5 @@
+# Captured 2026-12-31T12:01:17.9689624+06:00. DIAGNOSTIC ONLY. Continues trial baseline-3 after its boot hang
+ssh ok=False
+
+VBox.log timer lines this boot:
+

@@ -1,0 +1,6 @@
+DIAGNOSTIC ONLY, NOT A RESULT
+trial=baseline-2 change=[] started=2026-12-31T11:27:15.296086+06:00
+clean shutdown in 5 s
+baseline confirmed before change
+ERROR: SSH did not answer within 120 s
+TRIAL FAIL {"name": "baseline-2", "change": [], "started": "2026-12-31T11:27:15.296086+06:00", "passed": false, "error": "SSH did not answer within 120 s"}

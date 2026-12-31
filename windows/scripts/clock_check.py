@@ -39,11 +39,13 @@ AGENT = r'''
 import json, os, subprocess, sys, threading, time
 RAW = time.CLOCK_MONOTONIC_RAW
 gaps = []
+longest = [0.0]
 def watch():
     last = time.clock_gettime(RAW)
     while True:
         time.sleep(0.05)
         now = time.clock_gettime(RAW)
+        longest[0] = max(longest[0], now - last)
         if now - last > 0.5:
             gaps.append(round(now - last, 3))
         last = now
@@ -72,7 +74,7 @@ for line in sys.stdin:
             "lockups": sh("journalctl -k -b --no-pager -o short-monotonic | grep -iE 'soft lockup|rcu.*stall|clocksource.*(unstable|skew)|hrtimer: interrupt took'").splitlines(),
         }
     elif cmd == "G":
-        r = {"gaps": gaps}
+        r = {"gaps": gaps, "longest": longest[0]}
     else:
         break
     print(json.dumps(r), flush=True)
@@ -220,17 +222,18 @@ def main():
                 time.sleep(5)
         whole = drift(first, prev)
         after = guest.ask("I")[2]
-        gaps = guest.ask("G")[2]["gaps"]
+        pauses = guest.ask("G")[2]
     finally:
         guest.close()
 
+    gaps = pauses["gaps"]
     new_log = timer_lines()[len(before_log):]
     new_lock = after["lockups"][len(info["lockups"]):]
     worst = max(abs(d[c + "_drift_pct"]) for d in record["intervals"] + [whole] for c in ("raw", "mono", "real"))
     log(show("whole period", whole))
     log(f"worst drift in any interval or clock: {worst:.4f}% (limit {DRIFT_LIMIT}%)")
     log(f"windows cpu: median={statistics.median(load):.0f}% max={max(load):.0f}%; free RAM min={min(ram):.0f} MiB")
-    log(f"guest pauses over 0.5 s: {gaps}")
+    log(f"longest guest pause: {pauses['longest']:.3f} s; pauses over 0.5 s: {gaps}")
     log(f"guest kernel lockup/clock lines this boot: before={len(info['lockups'])} new={len(new_lock)}")
     log(f"VBox.log timer lines this boot: before={len(before_log)} new={len(new_log)}")
     for x in info["lockups"] + new_lock + before_log + new_log:
@@ -238,7 +241,7 @@ def main():
     log("guest after: " + json.dumps(after))
     clean = worst <= DRIFT_LIMIT and not new_lock and not new_log and not gaps
     log("VERDICT: " + ("CLEAN" if clean else "NOT CLEAN"))
-    record.update(whole=whole, gaps=gaps, guest_before=info, guest_after=after, new_timer_lines=new_log,
+    record.update(whole=whole, gaps=gaps, longest_pause_s=pauses["longest"], worst_drift_pct=worst, guest_before=info, guest_after=after, new_timer_lines=new_log,
                   new_lockups=new_lock, windows_cpu_pct=load, windows_free_ram_mib=ram, clean=clean)
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
     base = OUT / f"clock-check-{args.mode}-{stamp}"
