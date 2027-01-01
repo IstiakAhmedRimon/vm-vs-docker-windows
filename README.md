@@ -26,6 +26,38 @@ From the official run `windows-20261231-160907` on 31 December 2026: 5 rounds, m
 
 All 150,000 measured web requests were answered without an error.
 
+### Graphs
+
+The lines show ±1 sample SD and the small dots show the 5 rounds. Some axes are logarithmic: each step is 10 times the step before.
+
+<img src="graphs/windows/01-startup.png" alt="Startup time, successful starts only" width="700">
+
+*Startup time, successful starts only. 7 of 12 VM starts failed and are not in this graph.*
+
+<img src="graphs/windows/02-memory.png" alt="Change in Windows free memory" width="700">
+
+*Change in Windows free memory. The Docker rounds vary by more than their mean.*
+
+<img src="graphs/windows/03-disk.png" alt="Disk use" width="700">
+
+*Disk use. The VM and Docker values use different methods.*
+
+<img src="graphs/windows/04-cpu.png" alt="CPU speed" width="700">
+
+*CPU speed. The VM rounds form two groups: 2 without a stall and 3 with a stall.*
+
+<img src="graphs/windows/05-web-throughput.png" alt="Web speed" width="700">
+
+*Web speed. All VM runs with 50 and 100 clients were stalled.*
+
+<img src="graphs/windows/06-web-mean-latency.png" alt="Mean web latency" width="700">
+
+*Mean web latency. Lower is better.*
+
+<img src="graphs/windows/07-web-p95-latency.png" alt="p95 web latency: 95% of the requests were at least this fast" width="700">
+
+*p95 web latency: 95% of the requests were at least this fast.*
+
 ### Limitations
 
 - **VirtualBox had a problem on this PC.** With WSL 2 on, VirtualBox runs on top of the Windows hypervisor. The VM then often stalled or got stuck while starting. The VM numbers include this problem, so they do not show that VMs are always slower.
@@ -38,6 +70,106 @@ All 150,000 measured web requests were answered without an error.
 - **Security** was only compared as configuration. It is not proof of which one is safer.
 
 More about the VirtualBox problem: [windows/VIRTUALBOX_FINDING.md](windows/VIRTUALBOX_FINDING.md)
+
+## Screenshots
+
+Real screenshots from 31 December 2026, not edited. Click a title to open or close a group. Times and details are in [screenshots/windows/README.md](screenshots/windows/README.md).
+
+**The same web page from both environments**
+
+| Container, port 8080 | VM, port 8081 |
+|---|---|
+| <img src="screenshots/windows/04a-web-page-docker-8080.png" alt="Container, port 8080" width="420"> | <img src="screenshots/windows/04b-web-page-vm-8081.png" alt="VM, port 8081" width="420"> |
+
+**The end of the official run**
+
+<img src="screenshots/windows/07a-official-run-window-20261231-160234.png" alt="The window of the run itself: FINISHED, failure rates and summary" width="700">
+
+*The window of the run itself: FINISHED, failure rates and summary.*
+
+<details>
+<summary><b>PC and setup (7 pictures)</b></summary>
+
+<img src="screenshots/windows/01-pc-windows-wsl-docker.png" alt="PC, Windows, WSL, Docker and VirtualBox versions" width="700">
+
+*PC, Windows, WSL, Docker and VirtualBox versions.*
+
+<img src="screenshots/windows/02a-docker-containers-list.png" alt="Docker Desktop: the container list" width="500">
+
+*Docker Desktop: the container list.*
+
+<img src="screenshots/windows/02b-docker-container-stats.png" alt="Docker Desktop: the running container and its 2 GB memory limit" width="700">
+
+*Docker Desktop: the running container and its 2 GB memory limit.*
+
+<img src="screenshots/windows/03a-virtualbox-manager.png" alt="VirtualBox: the running VM with 2 processors and 2048 MB" width="500">
+
+*VirtualBox: the running VM with 2 processors and 2048 MB.*
+
+<img src="screenshots/windows/03b-virtualbox-settings-nat.png" alt="VM settings and both port forwards" width="700">
+
+*VM settings and both port forwards.*
+
+<img src="screenshots/windows/05a-docker-hashes-versions.png" alt="Container: file hashes, versions and limits" width="700">
+
+*Container: file hashes, versions and limits.*
+
+<img src="screenshots/windows/05b-vm-hashes-versions.png" alt="VM: the same file hashes and versions, 2 CPUs, swap off" width="700">
+
+*VM: the same file hashes and versions, 2 CPUs, swap off.*
+
+</details>
+
+<details>
+<summary><b>Official run: results and logs (7 pictures)</b></summary>
+
+<img src="screenshots/windows/07c-official-results-table.png" alt="All 5 values, mean, sample SD, minimum and maximum" width="700">
+
+*All 5 values, mean, sample SD, minimum and maximum.*
+
+<img src="screenshots/windows/07b-official-status-failed-starts.png" alt="All 17 starts: 7 of 12 VM starts failed, 0 of 5 Docker starts failed" width="700">
+
+*All 17 starts: 7 of 12 VM starts failed, 0 of 5 Docker starts failed.*
+
+<img src="screenshots/windows/06c-official-sysbench-all-rounds.png" alt="CPU results of all rounds" width="700">
+
+*CPU results of all rounds. The VM stalled in rounds 2, 4 and 5.*
+
+<img src="screenshots/windows/06a-official-vm-sysbench-round2.png" alt="VM CPU log, round 2, a stalled run" width="700">
+
+*VM CPU log, round 2, a stalled run.*
+
+<img src="screenshots/windows/06b-official-docker-sysbench-round2.png" alt="Container CPU log, round 2" width="700">
+
+*Container CPU log, round 2.*
+
+<img src="screenshots/windows/06d-official-vm-ab-c50-round2.png" alt="VM web log with 50 clients, round 2" width="700">
+
+*VM web log with 50 clients, round 2. No request failed, but half of them took 509 ms or more.*
+
+<img src="screenshots/windows/06e-official-docker-ab-c50-round2.png" alt="Container web log with 50 clients, round 2" width="700">
+
+*Container web log with 50 clients, round 2.*
+
+</details>
+
+<details>
+<summary><b>The VirtualBox problem (3 pictures)</b></summary>
+
+<img src="screenshots/windows/07d-official-vm-failed-start-3.png" alt="Official run, failed start 3: the VM is stuck at “Loading essential drivers”" width="700">
+
+*Official run, failed start 3: the VM is stuck at “Loading essential drivers”.*
+
+<img src="screenshots/windows/08a-vm-boot-hang.png" alt="The same kind of hang before the official run" width="700">
+
+*The same kind of hang before the official run.*
+
+<img src="screenshots/windows/08b-timer-lag-log.png" alt="VirtualBox log of another start: it runs on the Windows hypervisor and shows a 134 s timer lag" width="700">
+
+*VirtualBox log of another start: it runs on the Windows hypervisor and shows a 134 s timer lag.*
+
+</details>
+
 
 ## Setup
 
