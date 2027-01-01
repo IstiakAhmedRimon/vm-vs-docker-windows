@@ -395,7 +395,7 @@ p("Windows Results: VirtualBox VM and Docker Desktop", "Title")
 p(title, "Subtitle")
 p("Cloud Computing, United International University (UIU), Department of CSE", "Subtitle")
 p("; ".join(f"**{n}** (ID {i})" for n, i in team), "Subtitle")
-p(f"Date of the test and of this document: {run_date.day} {run_date:%B %Y}", "Subtitle")
+p(f"Date of the test: {run_date.day} {run_date:%B %Y}. Document updated: 1 January 2027", "Subtitle")
 h("1. Purpose")
 p(f"We compare one Linux virtual machine (VirtualBox) and one Linux container (Docker Desktop) on the same Windows 11 PC. Both serve the same web page with the "
   f"same limits: {find(r'^cpus=(\d+)', vinfo)} CPUs and {int(find(r'^memory=(\d+)', vinfo)) // 1024} GiB of memory. This document shows only the official run {RUN_ID}.")
@@ -524,7 +524,41 @@ table("How sure we are", ["Level", "Statement"], [
     ["", "The boots that got stuck, the slow web runs and the uneven CPU threads come from this stall. This was not tested separately."],
     ["Unknown", "The cause of the boot freeze."]], [20, 80], merge=True)
 
-h("9. Limitations")
+h("9. Security configuration")
+# every value is read from security-config.txt; a changed or missing line stops the script
+sec_dk, sec_vm = sec.split("2. DOCKER ENGINE AND CONTAINER")[1].split("3. VIRTUALBOX VM (")
+insp = find(r"^(Privileged=.+)$", sec_dk)
+opt = lambda k: find(rf"(?:^| ){k}=(\S*)", insp)
+caps = {k: find(r"^CapEff:\s+(\w+)$", x) for k, x in (("vm", sec_vm), ("dk", sec_dk))}
+ncap = {k: bin(int(v, 16)).count("1") for k, v in caps.items()}
+ns = {k: dict(re.findall(r" (\w+) -> \w+:\[(\d+)\]", x)) for k, x in (("vm", sec_vm), ("dk", sec_dk))}
+worker = lambda x: (find(r"^\s*(\d+) root nginx$", x), find(r"^\s*(\d+) www-data nginx$", x))
+assert [find(r"^Seccomp:\s+(\d)$", x) for x in (sec_vm, sec_dk)] == ["0", "2"] and "name=seccomp,profile=builtin" in sec_dk
+assert [find(r"apparmor/parameters/enabled\"\n(\w)$", x) for x in (sec_vm, sec_dk)] == ["Y", "N"] and opt("AppArmor") == ""
+assert find(r"/proc/1/attr/current\"\n(\w+)", sec_vm) == "unconfined"
+assert (opt("Privileged"), opt("CapAdd"), opt("CapDrop"), opt("UsernsMode"), opt("Mounts"), opt("ReadonlyRootfs")) == ("false", "null", "null", '""', "[]", "false")
+assert worker(sec_vm) == worker(sec_dk) == ("1", "2") and "uid=0(root)" in sec_dk and "uid=1000(ubuntu)" in sec_vm
+assert set(ns["vm"]) == set(ns["dk"]) and ns["dk"]["user"] == ns["vm"]["user"]      # the fixed number of a kernel's first user namespace
+assert "SharedFolder" not in sec_vm and 'draganddrop="disabled"' in sec_vm and 'usb="off"' in sec_vm and 'clipboard="disabled"' in sec_vm
+fwd = {k: re.search(rf'"{k},tcp,([\d.]+),(\d+),,(\d+)"', sec_vm).groups() for k in ("web", "ssh")}
+pub = json.loads(opt("Ports"))["80/tcp"][0]
+p(f"These settings were read on {datetime.fromisoformat(find(r'inspection, (\S+)', sec)):%d %B %Y at %H:%M}, after the official run. Nothing was changed for it and no attack was tried. "
+  "**This is a comparison of the configuration. It is not proof of which one is safer.**", keep=True)
+table("Security configuration of the VM and the container", ["Item", "VM", "Container"], [
+    ["Kernel", f"its own kernel, {find(r'uname -r\"\n(\S+)$', sec_vm)}", f"the WSL 2 kernel, {find(r'exec \S+ sh -c \"uname -r\"\n(\S+)$', sec_dk)}, shared with Docker Desktop"],
+    ["AppArmor", "enabled in the kernel; process 1 is unconfined", "not enabled in the WSL 2 kernel, no profile"],
+    ["Seccomp", "no filter on process 1", "filter on process 1, Docker\u2019s built-in profile"],
+    ["Capabilities of process 1", f"{ncap['vm']} ({caps['vm']}), inside the VM", f"{ncap['dk']} ({caps['dk']}), none added or dropped by us"],
+    ["Namespaces", "the normal ones of its own kernel", "its own cgroup, IPC, mount, network, PID, time and UTS namespaces; no separate user namespace"],
+    ["User", "login as ubuntu (uid 1000), sudo asks for a password; Nginx master root, 2 workers www-data", "default user root (uid 0); Nginx master root, 2 workers www-data"],
+    ["Privileged mode", "does not apply, this is a Docker setting", "off"],
+    ["Mounts and sharing", "no shared folders; clipboard, drag-and-drop and USB off", "no mounts; its own file system is writable"],
+    ["Network", f"{find(r'^nic1=\"(.+)\"', sec_vm).upper()}; {fwd['web'][0]}:{fwd['web'][1]} to port {fwd['web'][2]} and {fwd['ssh'][0]}:{fwd['ssh'][1]} to port {fwd['ssh'][2]} (SSH)",
+     f"Docker {opt('NetworkMode')}; {pub['HostIp']}:{pub['HostPort']} to port 80"]], [20, 40, 40])
+p(f"Process 1 is {find(r'/proc/1/comm\"\n(\w+)', sec_vm)} in the VM and {find(r'/proc/1/comm\"\n(\w+)', sec_dk)} in the container, so these lines do not compare the same program. "
+  "Both web addresses are open only on this PC (127.0.0.1).")
+
+h("10. Limitations")
 bullets(
     "**One PC, one setup.** The results describe this PC with these versions. Another PC, another VirtualBox version or a PC without WSL 2 can behave differently. This is not proof that VMs are always slower or less reliable.",
     f"**Stalled runs are included.** {len(STALL)} VM runs stalled and none was removed. The VM means therefore show VirtualBox with this problem. In the {len(cpu_ok)} CPU rounds without a stall the VM was slightly faster than Docker ({f(st.mean(ok_cpu), 2)} and {f(st.mean(dk_cpu), 2)} events/s).",
@@ -554,7 +588,7 @@ table("Earlier runs that are not used", ["Run", "Finished parts", "Why it is not
 p(f"One finished part is one full measurement of the VM or of Docker; the official run has {len(trials)}. All files of the earlier runs are kept. "
   "The run at 13:41 was excluded because of the disturbances, but some of its values had already appeared on the screen when this was decided.")
 
-h("10. Screenshots", new_page=True)
+h("11. Screenshots", new_page=True)
 p("Real screenshots from this PC. They are only made smaller to fit the page. Figures 8 to 10 were taken shortly before the official run. Figures 11 to 14 show the official run.")
 figure(f"Settings: VirtualBox Manager with the running VM, {find(r'^memory=(\d+)', vinfo)} MB and {find(r'^cpus=(\d+)', vinfo)} processors.", 10.6, SHOTS / "03a-virtualbox-manager.png")
 figure(f"Settings: Docker Desktop with the running container and its {c['Memory'] // 2**30} GB memory limit.", 15, SHOTS / "02b-docker-container-stats.png")

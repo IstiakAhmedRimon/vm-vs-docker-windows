@@ -1,4 +1,4 @@
-"""Compare docs/Windows_Results.docx and .pdf with raw_results.csv and the start log. Reads only.
+"""Compare docs/Windows_Results.docx and .pdf with raw_results.csv, the start log and security-config.txt. Reads only.
 
     python windows/scripts/verify_results_doc.py
 
@@ -86,6 +86,19 @@ count = lambda e, res=None: str(sum(r["environment"] == e and res in (None, r["r
 rel = {r[0]: r[1:] for r in next(x for x in tables if x[1][0] == "Start attempts")}
 need(rel["Start attempts"] == [count("VirtualBox"), count("DockerDesktop")] and rel["Failed"] == [count("VirtualBox", "failure"), count("DockerDesktop", "failure")],
      f"DOCX: starts {rel['Start attempts']} and failures {rel['Failed']} agree with starts.csv")
+
+# the security table: the values must be in security-config.txt, in the part for that environment
+sec = (ROOT / "windows/metadata/security-20261231/security-config.txt").read_text(encoding="utf-8")
+part = dict(zip(("VM", "Container"), reversed(sec.split("2. DOCKER ENGINE AND CONTAINER")[1].split("3. VIRTUALBOX VM ("))))
+st_tab = next(x for x in tables if x[0] == ["Item", "VM", "Container"])
+need([r[0].split()[0] for r in st_tab[1:]] == ["Kernel", "AppArmor", "Seccomp", "Capabilities", "Namespaces", "User", "Privileged", "Mounts", "Network"], "DOCX: the security table has the 9 items")
+for c, env in enumerate(("VM", "Container"), 1):
+    row = {r[0].split()[0]: r[c] for r in st_tab[1:]}
+    mask = re.search(r"\((\w{16})\)", row["Capabilities"]).group(1)
+    ok = f"CapEff:\t{mask}" in part[env] and int(row["Capabilities"].split()[0]) == f"{int(mask, 16):b}".count("1")
+    ok &= re.search(r"\d\.\d+\.\S+?(?=,|$)", row["Kernel"]).group(0) in part[env].splitlines()
+    ok &= all(f"127.0.0.1,{x}," in part[env] or f'"HostIp":"127.0.0.1","HostPort":"{x}"' in part[env] for x in re.findall(r"127\.0\.0\.1:(\d+)", row["Network"]))
+    need(ok, f"DOCX: kernel, capabilities and ports of the {env} agree with security-config.txt")
 
 # embedded screenshots and graphs must be byte-identical to the originals
 files = {p.read_bytes() for d in ("screenshots/windows", "graphs/windows") for p in (ROOT / d).glob("*.png")}
