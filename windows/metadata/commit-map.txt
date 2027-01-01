@@ -1,0 +1,20 @@
+# On 1 January 2027 the Co-Authored-By lines were removed from all commit messages, before the first push.
+# This changed every commit id, but no file, author, date or order.
+# The raw logs (git_commit in methodology.json) still hold the old ids. old id, new id, subject:
+a5410ea3e78684d5a05761eb4e74af1f7b66915a c0f2690275399a7bd4d151c0103f84e6c43d9a41 Add project files and Windows Docker setup
+8680d524eea21781d1b22a6d87c8668cb74a8114 cf89e0073c78a7407eee434794b431bee137caaf Add VirtualBox VM setup and clock stall diagnostics
+9d085a5553c3709e31b19a7b08ab70b354034534 fceed7de50dcd462adfdccd6d2adad2e1ae8b734 Record VM setting trials for the CPU stalls
+211118386358e42c1adae497d2dc5d00a5a13c9a b8835c9c850e4e3ddd3aca1a0a3a03455662a010 Add VM web setup and timer workaround test
+d5f6c2df433032f7108b6dbe6560e5ba74aecfc0 3fc46add5e6eda41eec96b6543f7e0fb2abd8a8b Add Windows benchmark script, parser tests and pilot round
+393a7c2455158a5d96731c0dde8fb90713bdc4d6 4b6145792af3609aac784f5324ba5cbda7e60a4e Record third vCPU test (failed) and tighten the VM CPU check
+0b3fcf2da5a292f668ee7a65edd4f435a2d5cb2d 9ee637058cf1285f6e094432548d1f781ac8dbc7 Add second pilot, final settings check and VirtualBox finding
+85c6b106085aedf5998ede8a53f8d9979b3179d1 c2183e136fb166b8207b57cef4863eefd4b2e12f Describe both VirtualBox problems and every fix tried
+7905cec17ca7edfd3c6c142825576714f2641370 23117a43eca31276e7513b5f05b219378616de27 Label the first full run as not official and record the readiness check
+5c743eaff609d3a22162fa342fbd5056624c54e6 81aef235701793197ebd0ed6e0b068e546262b14 Record the readiness check after the Windows update
+6bf2a0efa0a6bf386d24b44770049eb13b616fa5 c1e40c09c52ee2ae0ed6f5e80670d5006c5e0819 Label the 15:09 run as not official and log the forced power-off
+4ea56dfc8c6aff935990eef1946f631331c825a9 f9921186dbd16bcbc995830fa00c154c402079b8 Refuse to start with apps open, add the start file and record the VM check
+a3ad42c399d241d5d88696e84ce37a2de5c78003 ee3d989e55f3447d1d7cac3346c3cce1cd4c8b46 Label the 15:44 run as not official and update the boot counts
+c99c0447f22e7d1376bdbfc326f247d89a182151 64a68982078b9d581c2d5d08cc61e4ee0ba7bebf Add Windows screenshots of the setup and the saved hang evidence
+cc8af6d568aa44c6a1df243c22c9c9d2213e9cd7 1f502973c205bd4a5b0679706e2c3ce9fe8f1f14 Add the one-time automatic start of the official run
+86114b351c9f53792b09b2569d5afa1602e9133f 0e50a27bb3b7df33497105c52fb5489bfdec12d7 Add the official Windows run, its validation and the security inspection
+eea480646ffb01c94fcc0cf5c0d081fd6fcb7966 1b52e0358a7b359e1c0f272621938b15310d58b8 Add the Windows results document, its graphs and the scripts that build and check it

@@ -585,3 +585,13 @@ Status: **done, waiting for the user's review.** Made from the official run `win
 - The files are in `docs/` because the user asked for that place.
 
 **Still open:** the teacher has not been told about the Ubuntu image; VM automatic updates are still off (`vm-updates.sh on` when no more VM work is needed); the Linux `raw_results.csv` is needed for Phase 9.
+
+## Changes before the first push (1 January 2027)
+
+Asked for by the user. No raw result, number or screenshot changed and no benchmark was run.
+
+- **Commit messages:** the `Co-Authored-By` lines were removed from all 17 commits on `main` and `windows-experiment`. Files, authors, dates and order are the same. Backup with the old history: `D:\results-backup\vm-vs-docker-before-message-rewrite-20270101.bundle`.
+- **Commit ids changed because of this.** `git_commit` in the raw `methodology.json` files and `a5410ea` in this file are old ids. `windows/metadata/commit-map.txt` gives the new ones; the official run used `cc8af6d`, now `1f50297`.
+- **Results document:** new section 9 "Security configuration", read from `security-config.txt`. Limitations and Screenshots are now sections 10 and 11, and the table of earlier runs is Table 12. 13 pages, every page looked at. All checks of `verify_results_doc.py` pass, now also for the security table.
+- **README:** rewritten for the Windows study. The old Linux commands are in `docs/LINUX_COMMANDS.md`.
+- `__pycache__/` is in `.gitignore`.
